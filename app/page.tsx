@@ -2370,224 +2370,126 @@ export default function Page() {
     {/* =========================================================================
         Final CTA Section - 2 Clear Pathways (App vs Engine)
         ========================================================================= */}
-    <section className="final-cta-v2" id="rejoindre">
-      <div className="final-cta-glow-bg" />
-      <div className="final-cta-grid-pattern" />
+    {/* =========================================================================
+        Final CTA Section - Unified Minimalist Closing Pathway
+        Palette: #012456, #008080, #0fdce2, #f2f2f2
+        ========================================================================= */}
+    <section className="closing-cta-section" id="rejoindre">
+      <div className="container">
+        <div className="closing-cta-card">
+          <div className="closing-cta-badge">
+            <span className="closing-badge-dot" />
+            <span>TRANSACTION SECURITY FOR ALGERIA</span>
+          </div>
 
-      <div className="container final-cta-container">
-        <div className="final-cta-badge">
-          <ShieldCheck className="final-cta-badge-icon" />
-          <span>TRANSACTION SECURITY FOR ALGERIA</span>
-        </div>
+          <h2 className="closing-cta-title">
+            A modern foundation for<br />
+            <em>digital commerce trust.</em>
+          </h2>
 
-        <h2 className="final-cta-title">
-          A modern foundation for <br />
-          <em>digital commerce trust.</em>
-        </h2>
+          <p className="closing-cta-desc">
+            Whether you are an individual buying online, a merchant securing receivables, or a marketplace building custom workflows: Dinari protects every transaction.
+          </p>
 
-        <p className="final-cta-lead">
-          Whether you are an individual buying online, a merchant securing receivables, or a marketplace building custom workflows: Dinari protects every transaction.
-        </p>
+          <div className="closing-pathways-grid">
+            <a className="closing-pathway-card app-path" href="#download">
+              <div className="closing-path-icon teal">
+                <Smartphone className="w-5 h-5" />
+              </div>
+              <div className="closing-path-body">
+                <strong>Discover the App</strong>
+                <span>For buyers &amp; local merchants</span>
+              </div>
+              <ArrowRight className="closing-path-arrow" />
+            </a>
 
-        {/* 2 Main Pathways: App vs Engine */}
-        <div className="final-cta-actions" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', maxWidth: '780px', margin: '0 auto 40px' }}>
-          <a className="final-btn final-btn-gold" href="#download">
-            <div className="final-btn-icon-wrap">
-              <Smartphone className="final-btn-icon" />
-            </div>
-            <div className="final-btn-text">
-              <strong>Discover the App</strong>
-              <small>For buyers &amp; merchants</small>
-            </div>
-            <ArrowRight className="final-btn-arrow" />
-          </a>
+            <a className="closing-pathway-card engine-path" href="/engine">
+              <div className="closing-path-icon cyan">
+                <Code2 className="w-5 h-5" />
+              </div>
+              <div className="closing-path-body">
+                <strong>Explore Dinari Engine</strong>
+                <span>For platforms, marketplaces &amp; APIs</span>
+              </div>
+              <ArrowUpRight className="closing-path-arrow" />
+            </a>
+          </div>
 
-          <a className="final-btn final-btn-glass" href="/engine">
-            <div className="final-btn-icon-wrap">
-              <Code2 className="final-btn-icon" />
-            </div>
-            <div className="final-btn-text">
-              <strong>Explore Dinari Engine</strong>
-              <small>For platforms &amp; marketplaces</small>
-            </div>
-            <ArrowUpRight className="final-btn-arrow" />
-          </a>
+          <div className="closing-direct-support">
+            <span className="closing-support-dot" />
+            <span>Direct engineering &amp; institutional support:</span>
+            <a href="mailto:contact@dinari.com">contact@dinari.com</a>
+          </div>
         </div>
       </div>
     </section>
 
     {/* =========================================================================
-        Institutional Footer - Multi-Column FinTech Structure
+        Minimalist FinTech Footer
         ========================================================================= */}
-    <footer className="footer-v2" id="footer">
-      <div className="container footer-v2-container">
-        {/* Top Status & Fast Contact Bar */}
-        <div className="footer-v2-status-bar">
-          <div className="footer-quick-email">
-            <Mail className="footer-quick-email-icon" />
-            <span>Direct support:</span>
-            <a href="mailto:contact@dinari.com" className="footer-email-link">contact@dinari.com</a>
-          </div>
-        </div>
-
-        {/* 4 Multi-Column Grid */}
-        <div className="footer-v2-grid">
-          {/* Column 1: Identity & Algérie HQ */}
-          <div className="footer-col footer-col-brand">
+    <footer className="site-footer" id="footer">
+      <div className="container">
+        <div className="footer-main-row">
+          {/* Identity & Mission */}
+          <div className="footer-brand-col">
             <Brand />
-            <p className="footer-brand-mission">
+            <p className="footer-mission-text">
               The trust and transaction-protection platform for digital commerce in Algeria. Protecting buyers and guaranteeing merchant settlement.
             </p>
-            <div className="footer-contact-box">
-              <div className="footer-contact-row">
-                <MapPin className="footer-contact-icon" />
-                <span>Algiers, Algeria</span>
-              </div>
-              <div className="footer-contact-row">
-                <Mail className="footer-contact-icon" />
-                <a href="mailto:contact@dinari.com">contact@dinari.com</a>
-              </div>
-              <div className="footer-contact-row">
-                <Activity className="footer-contact-icon" />
-                <span>Customer Support & Mediation</span>
-              </div>
+            <div className="footer-hq-meta">
+              <span>Algiers, Algeria</span>
+              <span className="footer-meta-sep">•</span>
+              <a href="mailto:contact@dinari.com">contact@dinari.com</a>
             </div>
           </div>
 
-          {/* Column 2: Écosystème & Produit */}
-          <div className={`footer-col ${footerGroupMobile === 'eco' ? 'is-open' : ''}`}>
-            <h4 
-              className="footer-col-title footer-mobile-toggle" 
-              onClick={() => setFooterGroupMobile(footerGroupMobile === 'eco' ? null : 'eco')}
-            >
-              <span>Ecosystem &amp; Products</span>
-              <ChevronDown className="footer-toggle-chevron mobile-only" />
-            </h4>
-            <ul className={`footer-link-list ${footerGroupMobile === 'eco' ? 'is-expanded' : ''}`}>
-              <li>
-                <a href="#download">
-                  <span>Dinari Mobile App</span>
-                  <span className="footer-tag-hot">v1.0.5</span>
-                </a>
-              </li>
-              <li>
-                <a href="/engine">
-                  <span>Dinari Engine (B2B)</span>
-                  <ArrowUpRight className="footer-sub-arrow" />
-                </a>
-              </li>
-              <li>
-                <a href="#fonctionnement">How It Works</a>
-              </li>
-              <li>
-                <a href="#avantages">Buyer &amp; Seller Protection</a>
-              </li>
-              <li>
-                <a href="#cycle">Transaction Lifecycle</a>
-              </li>
-            </ul>
-          </div>
+          {/* Clean 3-Column Navigation Grid */}
+          <div className="footer-links-grid">
+            <div className="footer-nav-col">
+              <h4>Ecosystem</h4>
+              <ul>
+                <li><a href="#download">Dinari Mobile App <span className="footer-version-pill">v1.0.5</span></a></li>
+                <li><a href="/engine">Dinari Engine (B2B)</a></li>
+                <li><a href="#fonctionnement">How It Works</a></li>
+                <li><a href="#produit">Escrow Workflow</a></li>
+              </ul>
+            </div>
 
-          {/* Column 3: Sécurité & Confiance */}
-          <div className={`footer-col ${footerGroupMobile === 'sec' ? 'is-open' : ''}`}>
-            <h4 
-              className="footer-col-title footer-mobile-toggle" 
-              onClick={() => setFooterGroupMobile(footerGroupMobile === 'sec' ? null : 'sec')}
-            >
-              <span>Security &amp; Trust</span>
-              <ChevronDown className="footer-toggle-chevron mobile-only" />
-            </h4>
-            <ul className={`footer-link-list ${footerGroupMobile === 'sec' ? 'is-expanded' : ''}`}>
-              <li>
-                <a href="#securite">
-                  <ShieldCheck className="footer-mini-icon" />
-                  <span>Escrow Mechanism</span>
-                </a>
-              </li>
-              <li>
-                <a href="#securite">
-                  <Lock className="footer-mini-icon" />
-                  <span>Transaction Security</span>
-                </a>
-              </li>
-              <li>
-                <a href="#securite">
-                  <BadgeCheck className="footer-mini-icon" />
-                  <span>Delivery Tracking</span>
-                </a>
-              </li>
-              <li>
-                <a href="#faq">
-                  <Scale className="footer-mini-icon" />
-                  <span>Dispute Resolution</span>
-                </a>
-              </li>
-              <li>
-                <a href="#securite">Data Privacy</a>
-              </li>
-            </ul>
-          </div>
+            <div className="footer-nav-col">
+              <h4>Security &amp; Trust</h4>
+              <ul>
+                <li><a href="#securite">Escrow Mechanism</a></li>
+                <li><a href="#securite">Carrier Tracking</a></li>
+                <li><a href="#faq">Dispute Resolution</a></li>
+                <li><a href="#securite">Data Privacy</a></li>
+              </ul>
+            </div>
 
-          {/* Column 4: Développeurs & Assistance */}
-          <div className={`footer-col ${footerGroupMobile === 'dev' ? 'is-open' : ''}`}>
-            <h4 
-              className="footer-col-title footer-mobile-toggle" 
-              onClick={() => setFooterGroupMobile(footerGroupMobile === 'dev' ? null : 'dev')}
-            >
-              <span>Developers &amp; Support</span>
-              <ChevronDown className="footer-toggle-chevron mobile-only" />
-            </h4>
-            <ul className={`footer-link-list ${footerGroupMobile === 'dev' ? 'is-expanded' : ''}`}>
-              <li>
-                <a href="/engine#api">
-                  <Terminal className="footer-mini-icon" />
-                  <span>API Documentation</span>
-                </a>
-              </li>
-              <li>
-                <a href="/engine#sandbox">
-                  <Code2 className="footer-mini-icon" />
-                  <span>Sandbox Environment</span>
-                </a>
-              </li>
-              <li>
-                <a href="#faq">Frequently Asked Questions (FAQ)</a>
-              </li>
-              <li>
-                <a href="mailto:contact@dinari.com">
-                  <Mail className="footer-mini-icon" />
-                  <span>Technical &amp; B2B Support</span>
-                </a>
-              </li>
-              <li>
-                <a href="mailto:contact@dinari.com">
-                  <span>Talk with our team</span>
-                  <ExternalLink className="footer-sub-arrow" />
-                </a>
-              </li>
-            </ul>
+            <div className="footer-nav-col">
+              <h4>Developers</h4>
+              <ul>
+                <li><a href="/engine#api">API Documentation</a></li>
+                <li><a href="/engine#sandbox">Sandbox DZD</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="mailto:contact@dinari.com">Partner Support</a></li>
+              </ul>
+            </div>
           </div>
         </div>
 
         {/* Bottom Bar: Copyright, Legal & Back to Top */}
-        <div className="footer-v2-bottom">
-          <div className="footer-bottom-copy">
-            © 2026 Dinari. All rights reserved. Trusted transaction infrastructure in Algeria.
-          </div>
-
-          <div className="footer-bottom-links">
-            <a href="#footer">Terms of Service</a>
+        <div className="footer-sub-row">
+          <p>© 2026 Dinari Technologies Inc. All rights reserved.</p>
+          <div className="footer-legal-links">
+            <a href="#footer">Terms</a>
             <span className="footer-sep">•</span>
-            <a href="#footer">Privacy Policy</a>
+            <a href="#footer">Privacy</a>
             <span className="footer-sep">•</span>
             <a href="#footer">Arbitration Charter</a>
-            <span className="footer-sep">•</span>
-            <a href="mailto:contact@dinari.com">contact@dinari.com</a>
           </div>
-
-          <a href="#top" className="footer-back-to-top" aria-label="Remonter en haut de la page">
+          <a href="#top" className="footer-top-btn" aria-label="Back to top">
             <span>Back to top</span>
-            <ArrowUp className="footer-top-icon" />
+            <ArrowUp className="w-3.5 h-3.5" />
           </a>
         </div>
       </div>
