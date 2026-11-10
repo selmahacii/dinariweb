@@ -81,34 +81,34 @@ const featureItems = [
   },
   {
     icon: Wallet,
-    tag: 'Gestion DZD',
-    title: 'Wallet digital en dinars (DZD)',
+    tag: 'DZD Management',
+    title: 'Digital Wallet in Dinars (DZD)',
     desc: 'A digital wallet to manage balances, pay for purchases, and receive settlements transparently.',
-    badge: 'Solde DZD immédiat',
+    badge: 'Instant DZD Balance',
     accent: 'teal',
   },
   {
     icon: Activity,
-    tag: 'Traçabilité',
-    title: 'Suivi transparent des étapes',
-    desc: 'Chaque statut est synchronisé en temps réel avec le transporteur, du premier scan jusqu’à la confirmation finale.',
-    badge: 'Statuts synchronisés',
+    tag: 'Traceability',
+    title: 'Transparent Milestone Tracking',
+    desc: 'Every status is synchronized in real time with the logistics carrier, from initial dispatch scan to final inspection.',
+    badge: 'Synchronized Statuses',
     accent: 'teal',
   },
   {
     icon: BadgeCheck,
-    tag: 'Transparence',
-    title: 'Conditions de règlement définies',
-    desc: 'Les modalités de libération et les délais d’inspection sont convenus à l’avance pour éviter tout malentendu.',
+    tag: 'Deterministic',
+    title: 'Predefined Settlement Rules',
+    desc: 'Disbursement terms and inspection windows are agreed upfront, eliminating unexpected delays.',
     badge: 'Deterministic Terms',
     accent: 'gold',
   },
   {
     icon: Scale,
-    tag: 'Résolution',
-    title: 'Gestion des anomalies & litiges',
+    tag: 'Resolution',
+    title: 'Dispute & Exception Management',
     desc: 'In case of damaged goods or logistics issues, our mediation team resolves claims objectively.',
-    badge: 'Médiation dédiée',
+    badge: 'Dedicated Mediation',
     accent: 'teal',
   },
 ]
@@ -198,8 +198,8 @@ const transactionSteps = [
     desc: 'The transaction amount is safely locked in escrow: protected from early disbursement and shielded against order loss.',
     amount: '25 000 DZD',
     escrow: 'Funds Held in Escrow',
-    carrier: 'Bordereau d’expédition émis',
-    guarantee: 'Garantie bilatérale Dinari',
+    carrier: 'Shipping Waybill Issued',
+    guarantee: 'Dinari Bilateral Guarantee',
     points: [
       'Amount locked until delivery inspection',
       'Seller notified that payout is secured',
@@ -208,17 +208,17 @@ const transactionSteps = [
   },
   {
     num: '04',
-    title: 'Expédition',
-    status: 'EXPÉDITION',
-    badge: 'Colis en route',
+    title: 'Shipment in Transit',
+    status: 'IN TRANSIT',
+    badge: 'Parcel in Transit',
     desc: 'The seller fulfills and hands over the parcel to the logistics carrier with synchronized tracking.',
     amount: '25 000 DZD',
     escrow: 'Active Escrow (In Transit)',
-    carrier: 'Carrier · En acheminement',
-    guarantee: 'Suivi transparent',
+    carrier: 'Carrier · In Transit',
+    guarantee: 'Transparent Tracking',
     points: [
-      'Prise en charge par le transporteur avec numéro de suivi',
-      'Mises à jour d’état consultables par les deux parties',
+      'Carrier pickup with tracking number assigned',
+      'Real-time status updates accessible to both parties',
       'Arrival notification pushed to buyer',
     ],
   },
@@ -242,16 +242,16 @@ const transactionSteps = [
     num: '06',
     title: 'Settlement',
     status: 'RÈGLEMENT',
-    badge: 'Transaction clôturée',
+    badge: 'Transaction Completed',
     desc: 'Upon verified delivery validation, escrowed funds are instantly released and credited to the seller balance.',
     amount: '25 000 DZD',
     escrow: 'Released & Disbursed',
     carrier: 'Delivery Completed',
-    guarantee: 'Settlement effectué',
+    guarantee: 'Settlement Completed',
     points: [
       'Instant credit to merchant balance',
-      'Reçu numérique récapitulatif délivré aux deux parties',
-      'Clôture définitive de la transaction',
+      'Digital receipt summary delivered to both parties',
+      'Final closure of the transaction',
     ],
   },
 ]
@@ -1292,52 +1292,31 @@ export default function Page() {
     <section className="section engine-section" id="engine">
       <div className="engine-ambient-glow" />
       <div className="container">
-        {/* Section Header */}
-        <div className="engine-intro">
-          <div className="engine-intro-col-left">
-            <div className="kicker kicker-gold">
-              <span className="pulse-dot" />
-              B2B TRANSACTION INFRASTRUCTURE &amp; API
-            </div>
-            <h2>
-              Dinari<br />
-              <em>Engine.</em>
-            </h2>
-            <div className="engine-header-cta">
-              <a className="button button-gold-glow" href="/engine">
-                Explore Dinari Engine <ArrowUpRight />
-              </a>
-              <span className="engine-latency-tag">
-                <span className="latency-indicator" /> Programmable Infrastructure
-              </span>
-            </div>
+        {/* Streamlined Minimalist Header */}
+        <div className="section-head centered light-head">
+          <div className="kicker kicker-gold">
+            <span className="pulse-dot" /> B2B TRANSACTION INFRASTRUCTURE &amp; API
           </div>
-          <div className="engine-intro-col-right">
-            <p className="engine-lead">
-              The programmable escrow and trust infrastructure for digital commerce.
-            </p>
-            <p className="engine-description">
-              Dinari Engine enables marketplaces, platforms, and fintechs to embed programmatic escrow, automated inspection, and split-settlement directly via unified APIs.
-            </p>
-            
-            {/* Architectural Positioning Callout */}
-            <div className="engine-positioning-card">
-              <div className="positioning-badge-icon">
-                <span className="not-symbol">≠</span>
-              </div>
-              <div className="positioning-copy">
-                <b>Dedicated transaction orchestration infrastructure for platforms.</b>
-                <p>
-                  Embed fund locks, multi-party releases, and logistics synchronization into your existing software stack.
-                </p>
-              </div>
-            </div>
+          <h2>
+            Dinari Engine.<br />
+            <em>Programmable Trust Infrastructure.</em>
+          </h2>
+          <p className="section-desc max-w-2xl mx-auto">
+            The programmable escrow and ledger kernel for digital commerce. Embed automated fund locks, carrier-verified releases, and split-settlements via unified APIs.
+          </p>
+          <div className="flex items-center justify-center gap-3 pt-2">
+            <a className="button button-gold-glow" href="/engine">
+              Explore Dinari Engine <ArrowUpRight className="w-4 h-4 ml-1" />
+            </a>
+            <a className="button button-outline-dark" href="/engine#sandbox">
+              Developer Sandbox <ArrowRight className="w-4 h-4 ml-1" />
+            </a>
           </div>
         </div>
 
-        {/* High-Tech 3-Tier Architecture Diagram */}
+        {/* Clean, Structured 3-Tier Architecture Flow */}
         <div className="architecture">
-          {/* Column 1: Clients & Sources */}
+          {/* Column 1: Client Sources & Apps */}
           <div className="arch-column clients">
             <div className="arch-column-header">
               <span className="arch-tier-num">01</span>
@@ -1345,21 +1324,21 @@ export default function Page() {
             </div>
             <div className="arch-boxes">
               <div className="arch-box">
-                <div className="arch-box-icon"><Smartphone /></div>
+                <div className="arch-box-icon"><Smartphone className="w-5 h-5 text-teal" /></div>
                 <div className="arch-box-text">
                   <b>Dinari Mobile</b>
                   <small>iOS &amp; Android consumer app</small>
                 </div>
               </div>
               <div className="arch-box">
-                <div className="arch-box-icon"><Code2 /></div>
+                <div className="arch-box-icon"><Code2 className="w-5 h-5 text-teal" /></div>
                 <div className="arch-box-text">
                   <b>Your Marketplace</b>
                   <small>REST APIs &amp; Merchant Webhooks</small>
                 </div>
               </div>
               <div className="arch-box">
-                <div className="arch-box-icon"><Truck /></div>
+                <div className="arch-box-icon"><Truck className="w-5 h-5 text-teal" /></div>
                 <div className="arch-box-text">
                   <b>Logistics Carriers</b>
                   <small>Tracking events &amp; proof-of-delivery</small>
@@ -1369,26 +1348,23 @@ export default function Page() {
             <div className="arch-column-foot">Signed requests HTTPS / TLS 1.3</div>
           </div>
 
-          {/* Left Connector (animated pulse toward Engine) */}
+          {/* Connector 1 */}
           <div className="arch-connector" title="Request flow">
-            <div className="connector-line">
-              <span className="connector-particle" />
-            </div>
+            <div className="connector-line" />
             <div className="connector-badge">
-              <ArrowRight />
+              <ArrowRight className="w-3.5 h-3.5 text-teal" />
             </div>
           </div>
 
-          {/* Column 2: Central Engine Matrix (The Heart) */}
+          {/* Column 2: Central Engine Matrix */}
           <div className="arch-engine">
             <div className="arch-engine-header">
               <div className="engine-brand-pill">
-                <span className="engine-pulse" />
-                <span className="gold-label">DINARI ENGINE</span>
-                <span className="engine-chip-role">ORCHESTRATION KERNEL</span>
+                <span className="gold-label font-mono font-bold text-xs tracking-wider">DINARI ENGINE</span>
+                <span className="engine-chip-role text-xs text-slate-400">ORCHESTRATION KERNEL</span>
               </div>
               <span className="engine-status-pill">
-                <span className="engine-status-dot" /> OS OPÉRATIONNEL · v1.4
+                <span className="engine-status-dot" /> OPERATIONAL · v1.4
               </span>
             </div>
 
@@ -1402,12 +1378,12 @@ export default function Page() {
                   onClick={() => setActiveArch(i)}
                 >
                   <div className="arch-card-top">
-                    <span className="arch-slot-num">0{i + 1}</span>
-                    <span className="arch-tag">{item.tag}</span>
+                    <span className="arch-slot-num font-mono text-xs opacity-60">0{i + 1}</span>
+                    <span className="arch-tag text-[10px] tracking-wider uppercase">{item.tag}</span>
                   </div>
                   <div className="arch-card-body">
-                    <b className="arch-item-title">{item.title}</b>
-                    <ArrowUpRight className="arch-item-arrow" />
+                    <b className="arch-item-title text-sm">{item.title}</b>
+                    <ArrowUpRight className="arch-item-arrow w-3 h-3 opacity-60" />
                   </div>
                   <div className="arch-card-indicator" />
                 </button>
@@ -1418,36 +1394,34 @@ export default function Page() {
             <div className="arch-detail">
               <div className="arch-detail-header">
                 <div className="arch-detail-title-group">
-                  <span className="arch-detail-badge">PILIER ACTIVE · 0{activeArch + 1}</span>
-                  <h4>{architectureItems[activeArch]?.title}</h4>
+                  <span className="arch-detail-badge font-mono text-[11px] text-gold uppercase tracking-wider">ACTIVE MODULE · 0{activeArch + 1}</span>
+                  <h4 className="text-base font-semibold text-white mt-0.5">{architectureItems[activeArch]?.title}</h4>
                 </div>
                 <div className="arch-detail-code">
-                  <code>{architectureItems[activeArch]?.endpoint}</code>
+                  <code className="text-xs font-mono bg-slate-900/90 text-teal px-2.5 py-1 rounded border border-teal/20">{architectureItems[activeArch]?.endpoint}</code>
                 </div>
               </div>
-              <p className="arch-detail-desc">{architectureItems[activeArch]?.desc}</p>
-              <div className="arch-detail-foot">
-                <span className="arch-status-live">
-                  <span className="arch-live-led" /> Processed in real-time by Dinari Kernel
+              <p className="arch-detail-desc text-sm text-slate-300 my-2">{architectureItems[activeArch]?.desc}</p>
+              <div className="arch-detail-foot flex items-center justify-between text-xs pt-1 border-t border-slate-800/60">
+                <span className="arch-status-live flex items-center gap-1.5 text-slate-400">
+                  <span className="arch-live-led w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> Processed in real-time by Dinari Kernel
                 </span>
-                <a href="/engine" className="arch-detail-link">
-                  Explore API Documentation <ArrowRight />
+                <a href="/engine" className="arch-detail-link text-teal hover:underline flex items-center gap-1">
+                  API Documentation <ArrowRight className="w-3 h-3" />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Right Connector (animated pulse toward Partners) */}
-          <div className="arch-connector" title="Exécution & Settlements">
-            <div className="connector-line">
-              <span className="connector-particle" />
-            </div>
+          {/* Connector 2 */}
+          <div className="arch-connector" title="Settlement & Clearing">
+            <div className="connector-line" />
             <div className="connector-badge">
-              <ArrowRight />
+              <ArrowRight className="w-3.5 h-3.5 text-gold" />
             </div>
           </div>
 
-          {/* Column 3: Partner Infrastructure & Settlements */}
+          {/* Column 3: Payment Networks & Settlement */}
           <div className="arch-column external">
             <div className="arch-column-header">
               <span className="arch-tier-num">03</span>
@@ -1455,123 +1429,28 @@ export default function Page() {
             </div>
             <div className="arch-boxes">
               <div className="arch-box">
-                <div className="arch-box-icon"><Network /></div>
+                <div className="arch-box-icon"><Network className="w-5 h-5 text-gold" /></div>
                 <div className="arch-box-text">
                   <b>CIB &amp; Edahabia Networks</b>
                   <small>GIE Monétique, SATIM &amp; Acquirers</small>
                 </div>
               </div>
               <div className="arch-box">
-                <div className="arch-box-icon"><Server /></div>
+                <div className="arch-box-icon"><Server className="w-5 h-5 text-gold" /></div>
                 <div className="arch-box-text">
                   <b>Dedicated Fiduciary Accounts</b>
                   <small>Licensed Partner Custody Banks</small>
                 </div>
               </div>
               <div className="arch-box">
-                <div className="arch-box-icon"><GitBranch /></div>
+                <div className="arch-box-icon"><GitBranch className="w-5 h-5 text-gold" /></div>
                 <div className="arch-box-text">
                   <b>Clearing &amp; Reconciliation</b>
                   <small>Final wire settlement &amp; audit trail</small>
                 </div>
               </div>
             </div>
-            <div className="arch-column-foot">Settlements sécurisés &amp; audités</div>
-          </div>
-        </div>
-
-        {/* Mobile-Only Brief Dinari Engine Section */}
-        <div className="engine-mobile-brief">
-          <div className="engine-mobile-card">
-            <div className="kicker kicker-gold">
-              <span className="pulse-dot" /> INFRASTRUCTURE &amp; API B2B
-            </div>
-
-            <h2 className="engine-mobile-title">
-              Dinari <em>Engine.</em>
-            </h2>
-
-            <p className="engine-mobile-lead">
-              The programmable escrow and trust infrastructure for digital commerce.
-            </p>
-
-            {/* 6 Key Modules Grid (Compact 2 columns) */}
-            <div className="engine-mobile-perks">
-              <div className="engine-perk-item">
-                <ShieldCheck className="perk-icon" />
-                <span>Escrow</span>
-              </div>
-              <div className="engine-perk-item">
-                <Scale className="perk-icon" />
-                <span>Business Rules</span>
-              </div>
-              <div className="engine-perk-item">
-                <Activity className="perk-icon" />
-                <span>Ledger</span>
-              </div>
-              <div className="engine-perk-item">
-                <BadgeCheck className="perk-icon" />
-                <span>Settlement</span>
-              </div>
-              <div className="engine-perk-item">
-                <Repeat className="perk-icon" />
-                <span>Reconciliation</span>
-              </div>
-              <div className="engine-perk-item">
-                <Zap className="perk-icon" />
-                <span>Webhooks</span>
-              </div>
-            </div>
-
-            {/* Programmable default summary */}
-            <div className="engine-mobile-specs-summary">
-              <div className="engine-spec-chip">API programmable</div>
-              <div className="engine-spec-chip">REST + Webhooks</div>
-              <div className="engine-spec-chip">Sandbox DZD</div>
-            </div>
-
-            {/* Collapsible Architecture Details */}
-            <div className="mobile-arch-toggle-wrap">
-              <button
-                type="button"
-                className="mobile-details-btn"
-                onClick={() => setShowEngineArchMobile(!showEngineArchMobile)}
-                aria-expanded={showEngineArchMobile}
-                style={{ margin: '10px auto' }}
-              >
-                <span>{showEngineArchMobile ? 'Hide architecture' : 'View architecture'}</span>
-                {showEngineArchMobile ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-              </button>
-            </div>
-
-            {showEngineArchMobile && (
-              <div className="engine-mobile-arch-detail">
-                <div className="mobile-arch-item">
-                  <strong>01. Votre Application</strong>
-                  <p>Consomme l’API Engine via HTTPS / TLS 1.3</p>
-                </div>
-                <div className="mobile-arch-item">
-                  <strong>02. Dinari Engine</strong>
-                  <p>Orchestrates finite state machines, escrow locks, and HMAC webhooks</p>
-                </div>
-                <div className="mobile-arch-item">
-                  <strong>03. Réseaux &amp; Settlements</strong>
-                  <p>Dedicated bank custody accounts and automated clearing channels</p>
-                </div>
-              </div>
-            )}
-
-            {/* Direct Link Actions to Dinari Engine */}
-            <div className="engine-mobile-actions">
-              <a className="button button-gold-glow engine-mobile-btn-primary" href="/engine">
-                <span>Explore Dinari Engine</span>
-                <ArrowUpRight />
-              </a>
-              <a className="button button-outline-dark engine-mobile-btn-secondary" href="/engine#sandbox">
-                <span>Access Sandbox DZD</span>
-                <ArrowRight />
-              </a>
-            </div>
+            <div className="arch-column-foot">Secure &amp; audited bank settlement</div>
           </div>
         </div>
       </div>
@@ -1591,12 +1470,12 @@ export default function Page() {
             <em>Engine is the API kernel.</em>
           </h2>
           <p className="ecosystem-intro">
-            A digital wallet app for daily protected transactions. An API infrastructure for platforms and marketplaces.
+            A digital wallet app for daily protected transactions, backed by an API infrastructure for modern marketplaces.
           </p>
         </div>
 
         {/* Mobile Segmented Switcher */}
-        <div className="eco-mobile-tabs" role="tablist" aria-label="Faces de l’écosystème">
+        <div className="eco-mobile-tabs" role="tablist" aria-label="Ecosystem Sides">
           <button
             type="button"
             role="tab"
@@ -1619,12 +1498,6 @@ export default function Page() {
           </button>
         </div>
 
-        {/* Mobile Live Sync Banner */}
-        <div className="eco-bridge-mobile-sync">
-          <span className="sync-pulse-dot" />
-          <span>Flux unifié · Orchestré en temps réel sur le même grand livre</span>
-        </div>
-
         {/* Dual Cards + Interactive Synergy Hub */}
         <div className="ecosystem-showcase">
           {/* Card 1: Consumer & Merchant Experience */}
@@ -1645,27 +1518,27 @@ export default function Page() {
               </div>
 
               <p className="eco-desc">
-                The intuitive consumer app: automatic escrow holds, carrier tracking, and secure delivery OTPs.
+                The intuitive consumer wallet with automatic escrow holds, carrier tracking, and secure delivery OTP release.
               </p>
 
               {/* Micro UI Preview Box */}
               <div className="eco-preview-box">
                 <div className="eco-preview-header">
-                  <span className="eco-preview-title">SECURE APPLICATION</span>
-                  <span className="eco-preview-status">● ACTIVE</span>
+                  <span className="eco-preview-title">SECURE WALLET</span>
+                  <span className="eco-preview-status text-emerald-400 font-mono text-xs">● ACTIVE</span>
                 </div>
                 <div className="eco-preview-stats">
                   <div className="eco-stat-item">
                     <small>ESCROW</small>
-                    <b>100% Guaranteed</b>
+                    <b>100% Protected</b>
                   </div>
                   <div className="eco-stat-item">
                     <small>VALIDATION</small>
-                    <b>OTP / QR PIN</b>
+                    <b>OTP / QR Code</b>
                   </div>
                   <div className="eco-stat-item">
-                    <small>WALLET</small>
-                    <b>Instant Top-up</b>
+                    <small>PAYOUT</small>
+                    <b>Instant DZD</b>
                   </div>
                 </div>
               </div>
@@ -1676,35 +1549,28 @@ export default function Page() {
                   <div className="eco-check-icon"><CheckCircle2 /></div>
                   <div>
                     <b>Protected Buying &amp; Selling</b>
-                    <span>Protected funds held until delivery confirmation.</span>
+                    <span>Funds held safely until parcel inspection confirmation.</span>
                   </div>
                 </li>
                 <li>
                   <div className="eco-check-icon"><CheckCircle2 /></div>
                   <div>
                     <b>Algerian Dinar (DZD) Digital Wallet</b>
-                    <span>Top up seamlessly via CIB, Edahabia, or bank transfer.</span>
+                    <span>Top up easily via CIB, Edahabia card, or bank transfer.</span>
                   </div>
                 </li>
                 <li>
                   <div className="eco-check-icon"><CheckCircle2 /></div>
                   <div>
-                    <b>Real-Time Order Tracking</b>
-                    <span>Transparent, timestamped statuses at every step.</span>
-                  </div>
-                </li>
-                <li>
-                  <div className="eco-check-icon"><CheckCircle2 /></div>
-                  <div>
-                    <b>Tamper-Proof Audit History</b>
-                    <span>Digital receipts and irrevocable final settlement.</span>
+                    <b>Real-Time Carrier Tracking</b>
+                    <span>Live status updates synchronized with delivery providers.</span>
                   </div>
                 </li>
               </ul>
 
               <div className="eco-action-row">
                 <a className="button eco-btn-consumer" href="#download">
-                  Discover the App <ArrowRight />
+                  Get the App <ArrowRight />
                 </a>
               </div>
             </div>
@@ -1727,9 +1593,9 @@ export default function Page() {
             <div className="eco-bridge-info">
               <div className="bridge-tag">
                 <Zap className="bridge-tag-icon" />
-                <span>ORCHESTRATED IN REAL TIME</span>
+                <span>REAL-TIME SYNC</span>
               </div>
-              <small>Single immutable ledger · Synchronized state</small>
+              <small>Single immutable ledger &amp; audit trail</small>
             </div>
 
             <div className="eco-bridge-line bottom-line">
@@ -1751,11 +1617,11 @@ export default function Page() {
 
               <div className="eco-brand-title">
                 <h3 className="gold-title">Dinari Engine</h3>
-                <span className="eco-brand-subtitle">Programmable Escrow &amp; Ledger Layer</span>
+                <span className="eco-brand-subtitle">Programmable Escrow &amp; Ledger API</span>
               </div>
 
               <p className="eco-desc">
-                The complete developer API to orchestrate escrow holds and automate payouts directly inside your software.
+                The developer API to orchestrate programmatic escrow holds, split-payouts, and carrier handshakes directly in your stack.
               </p>
 
               {/* Micro Code Preview Box */}
@@ -1776,21 +1642,14 @@ export default function Page() {
                   <div className="eco-check-icon gold"><CheckCircle2 /></div>
                   <div>
                     <b>Smart Escrow &amp; Business Rules</b>
-                    <span>Lock and release funds based on dynamic logistics events.</span>
+                    <span>Lock and release funds triggered by logistics webhooks.</span>
                   </div>
                 </li>
                 <li>
                   <div className="eco-check-icon gold"><CheckCircle2 /></div>
                   <div>
                     <b>Multi-Party Double-Entry Ledger</b>
-                    <span>Cryptographic audit trails and flawless accounting balance.</span>
-                  </div>
-                </li>
-                <li>
-                  <div className="eco-check-icon gold"><CheckCircle2 /></div>
-                  <div>
-                    <b>Automated Split-Settlement</b>
-                    <span>Automate platform commission splits and bank disbursements.</span>
+                    <span>Cryptographic audit trails and automated split fees.</span>
                   </div>
                 </li>
                 <li>
@@ -1804,7 +1663,7 @@ export default function Page() {
 
               <div className="eco-action-row">
                 <a className="button eco-btn-engine" href="/engine">
-                  Explore API Documentation <ArrowUpRight />
+                  Explore API Docs <ArrowUpRight />
                 </a>
               </div>
             </div>
