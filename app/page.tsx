@@ -1289,384 +1289,263 @@ export default function Page() {
       </div>
     </section>
 
-    <section className="section engine-section" id="engine">
-      <div className="engine-ambient-glow" />
+    <section className="unified-engine-section" id="engine">
       <div className="container">
-        {/* Streamlined Minimalist Header */}
-        <div className="section-head centered light-head">
-          <div className="kicker kicker-gold">
-            <span className="pulse-dot" /> B2B TRANSACTION INFRASTRUCTURE &amp; API
+        {/* Section Header */}
+        <div className="unified-section-head">
+          <div className="unified-badge">
+            <span className="unified-badge-dot" />
+            <span>UNIFIED INFRASTRUCTURE &amp; TRUST PROTOCOL</span>
           </div>
           <h2>
-            Dinari Engine.<br />
-            <em>Programmable Trust Infrastructure.</em>
+            Two Sides of One Platform.<br />
+            <em>Engineered for Seamless Trust.</em>
           </h2>
-          <p className="section-desc max-w-2xl mx-auto">
-            The programmable escrow and ledger kernel for digital commerce. Embed automated fund locks, carrier-verified releases, and split-settlements via unified APIs.
+          <p>
+            A high-grade consumer wallet for everyday transactions, synchronized via an immutable double-entry ledger with an enterprise API kernel for digital commerce.
           </p>
-          <div className="flex items-center justify-center gap-3 pt-2">
-            <a className="button button-gold-glow" href="/engine">
+          <div className="unified-head-actions">
+            <a className="button button-unified-primary" href="/engine">
               Explore Dinari Engine <ArrowUpRight className="w-4 h-4 ml-1" />
             </a>
-            <a className="button button-outline-dark" href="/engine#sandbox">
+            <a className="button button-unified-secondary" href="/engine#sandbox">
               Developer Sandbox <ArrowRight className="w-4 h-4 ml-1" />
             </a>
           </div>
         </div>
 
-        {/* Clean, Structured 3-Tier Architecture Flow */}
-        <div className="architecture">
-          {/* Column 1: Client Sources & Apps */}
-          <div className="arch-column clients">
-            <div className="arch-column-header">
-              <span className="arch-tier-num">01</span>
-              <span className="arch-label">CLIENT SOURCES &amp; APPS</span>
-            </div>
-            <div className="arch-boxes">
-              <div className="arch-box">
-                <div className="arch-box-icon"><Smartphone className="w-5 h-5 text-teal" /></div>
-                <div className="arch-box-text">
-                  <b>Dinari Mobile</b>
-                  <small>iOS &amp; Android consumer app</small>
-                </div>
-              </div>
-              <div className="arch-box">
-                <div className="arch-box-icon"><Code2 className="w-5 h-5 text-teal" /></div>
-                <div className="arch-box-text">
-                  <b>Your Marketplace</b>
-                  <small>REST APIs &amp; Merchant Webhooks</small>
-                </div>
-              </div>
-              <div className="arch-box">
-                <div className="arch-box-icon"><Truck className="w-5 h-5 text-teal" /></div>
-                <div className="arch-box-text">
-                  <b>Logistics Carriers</b>
-                  <small>Tracking events &amp; proof-of-delivery</small>
-                </div>
-              </div>
-            </div>
-            <div className="arch-column-foot">Signed requests HTTPS / TLS 1.3</div>
-          </div>
-
-          {/* Connector 1 */}
-          <div className="arch-connector" title="Request flow">
-            <div className="connector-line" />
-            <div className="connector-badge">
-              <ArrowRight className="w-3.5 h-3.5 text-teal" />
-            </div>
-          </div>
-
-          {/* Column 2: Central Engine Matrix */}
-          <div className="arch-engine">
-            <div className="arch-engine-header">
-              <div className="engine-brand-pill">
-                <span className="gold-label font-mono font-bold text-xs tracking-wider">DINARI ENGINE</span>
-                <span className="engine-chip-role text-xs text-slate-400">ORCHESTRATION KERNEL</span>
-              </div>
-              <span className="engine-status-pill">
-                <span className="engine-status-dot" /> OPERATIONAL · v1.4
-              </span>
+        {/* Unified Diagram Canvas - matching the minimal workflow schematic style */}
+        <div className="unified-diagram-wrap">
+          <div className="unified-diagram-canvas">
+            
+            {/* TIER 1: Top Row - Sources & Trigger Layer */}
+            <div className="ud-layer-label">
+              <span className="ud-step-badge">TIER 01</span>
+              <span className="ud-label-text">CLIENT SOURCES &amp; TRANSACTION INITIATION</span>
             </div>
 
-            {/* 8-Card Micro-Services Grid */}
-            <div className="arch-engine-grid">
-              {architectureItems.map((item, i) => (
-                <button
-                  key={item.title}
-                  type="button"
-                  className={`arch-card-btn ${activeArch === i ? 'active' : ''}`}
-                  onClick={() => setActiveArch(i)}
-                >
-                  <div className="arch-card-top">
-                    <span className="arch-slot-num font-mono text-xs opacity-60">0{i + 1}</span>
-                    <span className="arch-tag text-[10px] tracking-wider uppercase">{item.tag}</span>
+            <div className="ud-tier-grid ud-tier-3">
+              <div className="ud-node-card">
+                <div className="ud-node-icon teal">
+                  <Smartphone className="w-5 h-5" />
+                </div>
+                <div className="ud-node-body">
+                  <div className="ud-node-top">
+                    <span className="ud-pill-tag">CONSUMER</span>
+                    <span className="ud-mono-code">APP CLIENT</span>
                   </div>
-                  <div className="arch-card-body">
-                    <b className="arch-item-title text-sm">{item.title}</b>
-                    <ArrowUpRight className="arch-item-arrow w-3 h-3 opacity-60" />
+                  <strong>Dinari Mobile App</strong>
+                  <p>iOS &amp; Android wallet for instant P2P payments and delivery inspection.</p>
+                </div>
+              </div>
+
+              <div className="ud-node-card">
+                <div className="ud-node-icon cyan">
+                  <Code2 className="w-5 h-5" />
+                </div>
+                <div className="ud-node-body">
+                  <div className="ud-node-top">
+                    <span className="ud-pill-tag">B2B PLATFORM</span>
+                    <span className="ud-mono-code">REST API</span>
                   </div>
-                  <div className="arch-card-indicator" />
-                </button>
-              ))}
-            </div>
-
-            {/* Live Interactive Detail Inspector */}
-            <div className="arch-detail">
-              <div className="arch-detail-header">
-                <div className="arch-detail-title-group">
-                  <span className="arch-detail-badge font-mono text-[11px] text-gold uppercase tracking-wider">ACTIVE MODULE · 0{activeArch + 1}</span>
-                  <h4 className="text-base font-semibold text-white mt-0.5">{architectureItems[activeArch]?.title}</h4>
-                </div>
-                <div className="arch-detail-code">
-                  <code className="text-xs font-mono bg-slate-900/90 text-teal px-2.5 py-1 rounded border border-teal/20">{architectureItems[activeArch]?.endpoint}</code>
+                  <strong>Marketplaces &amp; Fintechs</strong>
+                  <p>Platforms embedding programmatic escrow locks, webhooks &amp; split payouts.</p>
                 </div>
               </div>
-              <p className="arch-detail-desc text-sm text-slate-300 my-2">{architectureItems[activeArch]?.desc}</p>
-              <div className="arch-detail-foot flex items-center justify-between text-xs pt-1 border-t border-slate-800/60">
-                <span className="arch-status-live flex items-center gap-1.5 text-slate-400">
-                  <span className="arch-live-led w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> Processed in real-time by Dinari Kernel
-                </span>
-                <a href="/engine" className="arch-detail-link text-teal hover:underline flex items-center gap-1">
-                  API Documentation <ArrowRight className="w-3 h-3" />
-                </a>
-              </div>
-            </div>
-          </div>
 
-          {/* Connector 2 */}
-          <div className="arch-connector" title="Settlement & Clearing">
-            <div className="connector-line" />
-            <div className="connector-badge">
-              <ArrowRight className="w-3.5 h-3.5 text-gold" />
-            </div>
-          </div>
-
-          {/* Column 3: Payment Networks & Settlement */}
-          <div className="arch-column external">
-            <div className="arch-column-header">
-              <span className="arch-tier-num">03</span>
-              <span className="arch-label">PAYMENT NETWORKS &amp; SETTLEMENT</span>
-            </div>
-            <div className="arch-boxes">
-              <div className="arch-box">
-                <div className="arch-box-icon"><Network className="w-5 h-5 text-gold" /></div>
-                <div className="arch-box-text">
-                  <b>CIB &amp; Edahabia Networks</b>
-                  <small>GIE Monétique, SATIM &amp; Acquirers</small>
+              <div className="ud-node-card">
+                <div className="ud-node-icon blue">
+                  <Truck className="w-5 h-5" />
                 </div>
-              </div>
-              <div className="arch-box">
-                <div className="arch-box-icon"><Server className="w-5 h-5 text-gold" /></div>
-                <div className="arch-box-text">
-                  <b>Dedicated Fiduciary Accounts</b>
-                  <small>Licensed Partner Custody Banks</small>
-                </div>
-              </div>
-              <div className="arch-box">
-                <div className="arch-box-icon"><GitBranch className="w-5 h-5 text-gold" /></div>
-                <div className="arch-box-text">
-                  <b>Clearing &amp; Reconciliation</b>
-                  <small>Final wire settlement &amp; audit trail</small>
-                </div>
-              </div>
-            </div>
-            <div className="arch-column-foot">Secure &amp; audited bank settlement</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section className="section ecosystem-section" id="ecosystem">
-      <div className="eco-ambient-orb orb-left" />
-      <div className="eco-ambient-orb orb-right" />
-      <div className="container">
-        {/* Section Header */}
-        <div className="section-head centered light-head eco-head">
-          <div className="kicker kicker-gold">
-            <span className="pulse-dot" /> TWO SIDES OF ONE ECOSYSTEM
-          </div>
-          <h2>
-            Dinari is the trust platform.<br />
-            <em>Engine is the API kernel.</em>
-          </h2>
-          <p className="ecosystem-intro">
-            A digital wallet app for daily protected transactions, backed by an API infrastructure for modern marketplaces.
-          </p>
-        </div>
-
-        {/* Mobile Segmented Switcher */}
-        <div className="eco-mobile-tabs" role="tablist" aria-label="Ecosystem Sides">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={ecoTab === 'consumer'}
-            className={`eco-tab-btn ${ecoTab === 'consumer' ? 'active' : ''}`}
-            onClick={() => setEcoTab('consumer')}
-          >
-            <Smartphone className="eco-tab-icon" />
-            <span>01 · Dinari App</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={ecoTab === 'engine'}
-            className={`eco-tab-btn ${ecoTab === 'engine' ? 'active' : ''}`}
-            onClick={() => setEcoTab('engine')}
-          >
-            <Code2 className="eco-tab-icon" />
-            <span>02 · Dinari Engine</span>
-          </button>
-        </div>
-
-        {/* Dual Cards + Interactive Synergy Hub */}
-        <div className="ecosystem-showcase">
-          {/* Card 1: Consumer & Merchant Experience */}
-          <div className={`eco-card-v2 consumer-v2 ${ecoTab === 'consumer' ? 'is-active-mobile' : 'is-hidden-mobile'}`}>
-            <div className="eco-card-ambient" />
-            <div className="eco-card-inner">
-              <div className="eco-top-row">
-                <div className="eco-pill-badge">
-                  <Smartphone className="eco-pill-icon" />
-                  <span>01 · CONSUMER WALLET</span>
-                </div>
-                <span className="eco-target-tag">BUYERS &amp; MERCHANTS</span>
-              </div>
-
-              <div className="eco-brand-title">
-                <h3>Dinari App</h3>
-                <span className="eco-brand-subtitle">Everyday protected transactions</span>
-              </div>
-
-              <p className="eco-desc">
-                The intuitive consumer wallet with automatic escrow holds, carrier tracking, and secure delivery OTP release.
-              </p>
-
-              {/* Micro UI Preview Box */}
-              <div className="eco-preview-box">
-                <div className="eco-preview-header">
-                  <span className="eco-preview-title">SECURE WALLET</span>
-                  <span className="eco-preview-status text-emerald-400 font-mono text-xs">● ACTIVE</span>
-                </div>
-                <div className="eco-preview-stats">
-                  <div className="eco-stat-item">
-                    <small>ESCROW</small>
-                    <b>100% Protected</b>
+                <div className="ud-node-body">
+                  <div className="ud-node-top">
+                    <span className="ud-pill-tag">LOGISTICS</span>
+                    <span className="ud-mono-code">TELEMETRY</span>
                   </div>
-                  <div className="eco-stat-item">
-                    <small>VALIDATION</small>
-                    <b>OTP / QR Code</b>
+                  <strong>Logistics Carriers</strong>
+                  <p>Real-time parcel tracking events, barcode scans &amp; proof-of-delivery signals.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Transition Connector */}
+            <div className="ud-connector-row">
+              <div className="ud-connector-line" />
+              <div className="ud-connector-pill">
+                <span>Signed HTTPS / TLS 1.3 Requests &amp; Dynamic Webhooks</span>
+                <ArrowDown className="w-3.5 h-3.5" />
+              </div>
+              <div className="ud-connector-line" />
+            </div>
+
+            {/* TIER 2: Center Core - Dinari Engine Orchestration Kernel */}
+            <div className="ud-layer-label">
+              <span className="ud-step-badge gold">TIER 02</span>
+              <span className="ud-label-text">DINARI ENGINE · TRANSACTION KERNEL &amp; PROTOCOL</span>
+            </div>
+
+            <div className="ud-kernel-container">
+              <div className="ud-kernel-header">
+                <div className="ud-kernel-brand">
+                  <div className="ud-kernel-indicator" />
+                  <strong>DINARI ENGINE ORCHESTRATION KERNEL</strong>
+                  <span className="ud-kernel-version">v1.4 ACTIVE</span>
+                </div>
+                <div className="ud-kernel-status-badge">
+                  <span>SINGLE IMMUTABLE LEDGER · ZERO-TRUST</span>
+                </div>
+              </div>
+
+              {/* 8 Operational Pillars Matrix */}
+              <div className="ud-modules-grid">
+                {architectureItems.map((item, idx) => (
+                  <button
+                    key={item.title}
+                    type="button"
+                    className={`ud-module-btn ${activeArch === idx ? 'active' : ''}`}
+                    onClick={() => setActiveArch(idx)}
+                  >
+                    <div className="ud-mod-head">
+                      <span className="ud-mod-num">0{idx + 1}</span>
+                      <span className="ud-mod-tag">{item.tag}</span>
+                    </div>
+                    <strong className="ud-mod-title">{item.title}</strong>
+                    <div className="ud-mod-endpoint">
+                      <code>{item.endpoint.split(' ')[1] || item.endpoint}</code>
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              {/* Active Module Live Inspector */}
+              <div className="ud-kernel-inspector">
+                <div className="ud-inspector-left">
+                  <div className="ud-inspect-tag">
+                    <span className="ud-pulse-teal" />
+                    <span>ACTIVE INSPECTION MODULE · 0{activeArch + 1} ({architectureItems[activeArch]?.tag})</span>
                   </div>
-                  <div className="eco-stat-item">
-                    <small>PAYOUT</small>
-                    <b>Instant DZD</b>
+                  <h4>{architectureItems[activeArch]?.title}</h4>
+                  <p>{architectureItems[activeArch]?.desc}</p>
+                </div>
+                <div className="ud-inspector-right">
+                  <div className="ud-code-snippet-box">
+                    <div className="ud-code-head">
+                      <span className="ud-method">{architectureItems[activeArch]?.endpoint.split(' ')[0]}</span>
+                      <span className="ud-path">{architectureItems[activeArch]?.endpoint.split(' ')[1]}</span>
+                    </div>
+                    <div className="ud-code-meta">
+                      <span>Status: 200 OK</span>
+                      <span>Latency: &lt;14ms</span>
+                    </div>
                   </div>
                 </div>
               </div>
+            </div>
 
-              {/* Feature Checklist */}
-              <ul className="eco-feature-list">
-                <li>
-                  <div className="eco-check-icon"><CheckCircle2 /></div>
-                  <div>
-                    <b>Protected Buying &amp; Selling</b>
-                    <span>Funds held safely until parcel inspection confirmation.</span>
-                  </div>
-                </li>
-                <li>
-                  <div className="eco-check-icon"><CheckCircle2 /></div>
-                  <div>
-                    <b>Algerian Dinar (DZD) Digital Wallet</b>
-                    <span>Top up easily via CIB, Edahabia card, or bank transfer.</span>
-                  </div>
-                </li>
-                <li>
-                  <div className="eco-check-icon"><CheckCircle2 /></div>
-                  <div>
-                    <b>Real-Time Carrier Tracking</b>
-                    <span>Live status updates synchronized with delivery providers.</span>
-                  </div>
-                </li>
-              </ul>
-
-              <div className="eco-action-row">
-                <a className="button eco-btn-consumer" href="#download">
-                  Get the App <ArrowRight />
-                </a>
+            {/* Transition Connector */}
+            <div className="ud-connector-row">
+              <div className="ud-connector-line" />
+              <div className="ud-connector-pill">
+                <span>Deterministic Clearing Rules &amp; Settlement Trigger</span>
+                <ArrowDown className="w-3.5 h-3.5" />
               </div>
-            </div>
-          </div>
-
-          {/* Central Synergy Bridge */}
-          <div className="eco-bridge">
-            <div className="eco-bridge-line top-line">
-              <span className="bridge-stream stream-down" />
+              <div className="ud-connector-line" />
             </div>
 
-            <div className="eco-hub-node">
-              <div className="hub-core-ring" />
-              <div className="hub-center-symbol">
-                <Repeat className="hub-icon" />
-              </div>
-              <span className="hub-label">UNIFIED LEDGER</span>
+            {/* TIER 3: Bottom Dual Outcomes - Consumer Wallet vs Enterprise Settlements */}
+            <div className="ud-layer-label">
+              <span className="ud-step-badge teal">TIER 03</span>
+              <span className="ud-label-text">TWO SIDES IN ACTION · CONSUMER EXPERIENCE &amp; BANK SETTLEMENT</span>
             </div>
 
-            <div className="eco-bridge-info">
-              <div className="bridge-tag">
-                <Zap className="bridge-tag-icon" />
-                <span>REAL-TIME SYNC</span>
-              </div>
-              <small>Single immutable ledger &amp; audit trail</small>
-            </div>
-
-            <div className="eco-bridge-line bottom-line">
-              <span className="bridge-stream stream-up" />
-            </div>
-          </div>
-
-          {/* Card 2: Enterprise & API Engine */}
-          <div className={`eco-card-v2 engine-v2 ${ecoTab === 'engine' ? 'is-active-mobile' : 'is-hidden-mobile'}`}>
-            <div className="eco-card-ambient" />
-            <div className="eco-card-inner">
-              <div className="eco-top-row">
-                <div className="eco-pill-badge gold">
-                  <Code2 className="eco-pill-icon" />
-                  <span>02 · INFRASTRUCTURE ENGINE</span>
+            <div className="ud-tier-grid ud-tier-2">
+              {/* Left Side: Consumer & Merchant Experience */}
+              <div className="ud-outcome-card consumer-side">
+                <div className="ud-outcome-head">
+                  <div className="ud-outcome-pill">
+                    <Smartphone className="w-4 h-4" />
+                    <span>CONSUMER WALLET (APP)</span>
+                  </div>
+                  <span className="ud-status-live">● LIVE DZD</span>
                 </div>
-                <span className="eco-target-tag gold">PLATFORMS &amp; ENTERPRISES</span>
-              </div>
+                <h3>Everyday Protected Wallet</h3>
+                <p>Designed for buyers and local merchants who need guarantee before sending or paying.</p>
 
-              <div className="eco-brand-title">
-                <h3 className="gold-title">Dinari Engine</h3>
-                <span className="eco-brand-subtitle">Programmable Escrow &amp; Ledger API</span>
-              </div>
-
-              <p className="eco-desc">
-                The developer API to orchestrate programmatic escrow holds, split-payouts, and carrier handshakes directly in your stack.
-              </p>
-
-              {/* Micro Code Preview Box */}
-              <div className="eco-code-box">
-                <div className="eco-code-header">
-                  <span className="eco-code-dots"><i /><i /><i /></span>
-                  <code>POST /v1/escrow/create</code>
-                  <span className="eco-code-badge">200 OK</span>
+                <div className="ud-outcome-checklist">
+                  <div className="ud-check-item">
+                    <CheckCircle2 className="w-4 h-4 text-teal" />
+                    <div>
+                      <strong>Conditional Escrow Lock</strong>
+                      <span>Funds kept isolated until buyer confirms delivery inspection.</span>
+                    </div>
+                  </div>
+                  <div className="ud-check-item">
+                    <CheckCircle2 className="w-4 h-4 text-teal" />
+                    <div>
+                      <strong>OTP / QR Code Handover</strong>
+                      <span>Confidential inspection PIN provided directly to carrier on delivery.</span>
+                    </div>
+                  </div>
+                  <div className="ud-check-item">
+                    <CheckCircle2 className="w-4 h-4 text-teal" />
+                    <div>
+                      <strong>Instant DZD Balance</strong>
+                      <span>CIB &amp; Edahabia top-ups with immediate merchant payout release.</span>
+                    </div>
+                  </div>
                 </div>
-                <pre className="eco-code-snippet">
-                  <code>{`{\n  "status": "held_in_escrow",\n  "amount": 45000,\n  "currency": "DZD",\n  "settlement": "automatic_on_delivery"\n}`}</code>
-                </pre>
+
+                <div className="ud-card-footer">
+                  <a className="button button-outline-dark w-full text-center" href="#download">
+                    Download Dinari App <Download className="w-4 h-4 ml-1 inline" />
+                  </a>
+                </div>
               </div>
 
-              {/* Feature Checklist */}
-              <ul className="eco-feature-list">
-                <li>
-                  <div className="eco-check-icon gold"><CheckCircle2 /></div>
-                  <div>
-                    <b>Smart Escrow &amp; Business Rules</b>
-                    <span>Lock and release funds triggered by logistics webhooks.</span>
+              {/* Right Side: Enterprise Settlement & Networks */}
+              <div className="ud-outcome-card enterprise-side">
+                <div className="ud-outcome-head">
+                  <div className="ud-outcome-pill cyan">
+                    <Server className="w-4 h-4" />
+                    <span>ENGINE API &amp; BANKING RAILS</span>
                   </div>
-                </li>
-                <li>
-                  <div className="eco-check-icon gold"><CheckCircle2 /></div>
-                  <div>
-                    <b>Multi-Party Double-Entry Ledger</b>
-                    <span>Cryptographic audit trails and automated split fees.</span>
-                  </div>
-                </li>
-                <li>
-                  <div className="eco-check-icon gold"><CheckCircle2 /></div>
-                  <div>
-                    <b>Signed Webhooks &amp; Events</b>
-                    <span>HMAC-SHA256 event streams delivered to your backend.</span>
-                  </div>
-                </li>
-              </ul>
+                  <span className="ud-status-live gold">● SATIM / GIE</span>
+                </div>
+                <h3>Settlement &amp; Custody Rails</h3>
+                <p>Direct banking clearing, multi-party automated splits, and licensed partner accounts.</p>
 
-              <div className="eco-action-row">
-                <a className="button eco-btn-engine" href="/engine">
-                  Explore API Docs <ArrowUpRight />
-                </a>
+                <div className="ud-outcome-checklist">
+                  <div className="ud-check-item">
+                    <ShieldCheck className="w-4 h-4 text-cyan" />
+                    <div>
+                      <strong>CIB &amp; Edahabia Gateways</strong>
+                      <span>Compliant interoperability with Algerian national payment networks.</span>
+                    </div>
+                  </div>
+                  <div className="ud-check-item">
+                    <ShieldCheck className="w-4 h-4 text-cyan" />
+                    <div>
+                      <strong>Dedicated Fiduciary Custody</strong>
+                      <span>Ring-fenced accounts with licensed custody partner banks.</span>
+                    </div>
+                  </div>
+                  <div className="ud-check-item">
+                    <ShieldCheck className="w-4 h-4 text-cyan" />
+                    <div>
+                      <strong>Automated Commission Splits</strong>
+                      <span>Instant marketplace fee retention and seller direct wire disbursement.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="ud-card-footer">
+                  <a className="button button-unified-primary w-full text-center" href="/engine">
+                    Explore API Specs <ArrowUpRight className="w-4 h-4 ml-1 inline" />
+                  </a>
+                </div>
               </div>
             </div>
+
           </div>
         </div>
       </div>
