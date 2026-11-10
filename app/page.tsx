@@ -759,12 +759,10 @@ export default function Page() {
             <span /> WALLET DIGITAL &amp; TRANSACTION PROTECTION
           </div>
           <h1>
-            Le commerce en ligne,<br />
-            <em>sans le risque de confiance.</em>
+            Everyday Finance.<br />
+            Protected Transactions.<br />
+            <em>Smarter Business.</em>
           </h1>
-          <p className="hero-lead-text">
-            Dinari sécurise les transactions entre acheteurs et vendeurs grâce à un mécanisme de séquestre et de validation à la livraison. Achetez avec confiance. Vendez avec la certitude que votre transaction est sécurisée.
-          </p>
           <div className="hero-buttons">
             <a className="button button-gold hero-btn-main" href="#fonctionnement">
               <span>Découvrir Dinari</span> <ArrowRight />
@@ -826,235 +824,129 @@ export default function Page() {
       </div>
     </section>
 
-    {/* Section Problème / Confiance */}
-    <section className="section intro" id="produit">
+    {/* Section Schéma Visuel Minimaliste (Inspiré du Flow Workflow épuré) */}
+    <section className="flow-diagram-section" id="produit">
       <div className="container">
-        <div className="section-head centered">
-          <div className="kicker dark"><span /> LE PROBLÈME DE CONFIANCE</div>
-          <h2>Acheter en ligne<br /><span>ne devrait pas être un pari.</span></h2>
-          <p>Dans le commerce digital, l’acheteur craint de ne pas recevoir le bon produit, et le vendeur craint de ne pas être payé. Dinari élimine cette incertitude.</p>
+        <div className="section-head centered" style={{ marginBottom: '32px' }}>
+          <div className="diagram-sequence-tag">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>SÉQUENCE DE SÉQUESTRE &amp; CONFIANCE</span>
+          </div>
+          <h2>
+            La confiance en ligne,<br />
+            <span>simple comme un workflow.</span>
+          </h2>
+          <p>
+            Ni l'acheteur ni le vendeur ne prennent de risque. Les fonds sont protégés et débloqués uniquement sur validation.
+          </p>
         </div>
 
-        {/* 2 Problem Cards + Dinari Trust Solution */}
-        <div className="feature-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)', marginBottom: '32px' }}>
-          {/* Card Acheteur */}
-          <div className="feature-card">
-            <div className="feature-card-header">
-              <div className="feature-icon-box">
-                <ShoppingBag />
-              </div>
-              <span className="feature-tag">Côté Acheteur</span>
-            </div>
-            <div className="feature-card-body">
-              <h3 style={{ fontSize: '19px', marginBottom: '12px' }}>« Et si le produit ne correspond pas ? »</h3>
-              <ul style={{ paddingLeft: '18px', margin: 0, color: 'var(--muted)', fontSize: '13.5px', lineHeight: 1.8 }}>
-                <li>Et si le colis reçu ne correspond pas à ce qui a été promis ?</li>
-                <li>Et si le produit arrive endommagé ou défectueux ?</li>
-                {/* On mobile: 3rd point is disclosed */}
-                <li className={`problem-extra-point ${!mobileProblemBuyerOpen ? 'mobile-hidden' : ''}`}>
-                  Payer en avance comporte un risque d’abandon ou d’arnaque.
-                </li>
-              </ul>
-              <button
-                type="button"
-                className="mobile-details-btn mobile-only"
-                onClick={() => setMobileProblemBuyerOpen(!mobileProblemBuyerOpen)}
-                aria-expanded={mobileProblemBuyerOpen}
-              >
-                <span>{mobileProblemBuyerOpen ? 'Masquer les détails' : 'Voir les détails'}</span>
-                {mobileProblemBuyerOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-              </button>
-            </div>
-            <div className="feature-card-footer">
-              <span className="feature-pill">
-                <ShieldCheck className="feature-pill-icon" />
-                <span>Paiement bloqué jusqu’à validation</span>
-              </span>
-            </div>
-          </div>
-
-          {/* Card Vendeur */}
-          <div className="feature-card">
-            <div className="feature-card-header">
-              <div className="feature-icon-box accent-gold">
-                <Truck />
-              </div>
-              <span className="feature-tag" style={{ color: '#8c6e00', background: 'rgba(252, 203, 26, 0.15)' }}>Côté Vendeur</span>
-            </div>
-            <div className="feature-card-body">
-              <h3 style={{ fontSize: '19px', marginBottom: '12px' }}>« Et si j’expédie sans certitude d’être payé ? »</h3>
-              <ul style={{ paddingLeft: '18px', margin: 0, color: 'var(--muted)', fontSize: '13.5px', lineHeight: 1.8 }}>
-                <li>Et si j’expédie le colis et que l’acheteur refuse de payer ?</li>
-                <li>Les retours de livraison coûtent cher et bloquent la marchandise.</li>
-                {/* On mobile: 3rd point is disclosed */}
-                <li className={`problem-extra-point ${!mobileProblemSellerOpen ? 'mobile-hidden' : ''}`}>
-                  Attendre l’argent du transporteur crée de l’incertitude de trésorerie.
-                </li>
-              </ul>
-              <button
-                type="button"
-                className="mobile-details-btn mobile-only"
-                onClick={() => setMobileProblemSellerOpen(!mobileProblemSellerOpen)}
-                aria-expanded={mobileProblemSellerOpen}
-              >
-                <span>{mobileProblemSellerOpen ? 'Masquer les détails' : 'Voir les détails'}</span>
-                {mobileProblemSellerOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-              </button>
-            </div>
-            <div className="feature-card-footer">
-              <span className="feature-pill" style={{ color: '#8c6e00', borderColor: 'rgba(252, 203, 26, 0.3)' }}>
-                <CheckCircle2 className="feature-pill-icon" style={{ color: '#b38600' }} />
-                <span>Fonds garantis avant envoi</span>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Dinari Trust Banner */}
-        <div className="flow-trust-strip" style={{ marginTop: '0', background: 'linear-gradient(135deg, #f0f7f6 0%, #fff 100%)', border: '1px solid rgba(0, 128, 128, 0.2)' }}>
-          <div className="flow-trust-item" style={{ gridColumn: '1 / -1' }}>
-            <ShieldCheck style={{ width: '28px', height: '28px' }} />
-            <div>
-              <strong style={{ fontSize: '15px' }}>La couche de confiance Dinari</strong>
-              <span style={{ fontSize: '13px', color: 'var(--ink)' }}>
-                Dinari ajoute une couche de confiance entre l’acheteur et le vendeur. La transaction suit des conditions définies à l’avance avant que les fonds soient libérés.
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* Section Protection des deux côtés */}
-    <section className="section feature-section" id="avantages">
-      <div className="feature-bg-ambient" aria-hidden="true" />
-      <div className="container">
-        <div className="section-head centered">
-          <div className="kicker dark"><span /> ÉQUILIBRE &amp; SÉCURITÉ</div>
-          <h2>Une transaction.<br /><span>Deux parties protégées.</span></h2>
-          <p>Dinari protège simultanément l’acheteur et le vendeur avec des règles équitables et transparentes.</p>
-        </div>
-
-        <div className="feature-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)', gap: '26px' }}>
-          {/* Card 1: Protection Acheteur */}
-          <div className="feature-card" style={{ padding: '34px 30px' }}>
-            <div className="feature-card-header">
-              <div className="feature-icon-box">
-                <ShieldCheck />
-              </div>
-              <span className="feature-tag">POUR L’ACHETEUR</span>
-            </div>
-            <div className="feature-card-body">
-              <h3 style={{ fontSize: '20px', marginBottom: '14px' }}>Protection acheteur</h3>
-              <p style={{ marginBottom: '16px', fontSize: '14px' }}>
-                Achetez en ligne sans crainte des mauvaises surprises ou des livraisons non conformes.
-              </p>
-
-              {/* Desktop Full List */}
-              <ul className="desktop-only" style={{ paddingLeft: '18px', margin: 0, color: 'var(--muted)', fontSize: '13.5px', lineHeight: 2 }}>
-                <li><strong>Vérification des conditions :</strong> prix et termes validés avant tout débit.</li>
-                <li><strong>Fonds protégés :</strong> le montant reste sous séquestre jusqu’à la livraison.</li>
-                <li><strong>Validation à la réception :</strong> vous confirmez la bonne réception de votre commande.</li>
-                <li><strong>Gestion des anomalies :</strong> assistance dédiée en cas de colis endommagé ou non conforme.</li>
-              </ul>
-
-              {/* Mobile Accordion Items */}
-              <div className="mobile-protected-accordion mobile-only">
-                {[
-                  { title: 'Vérification des conditions', text: 'Prix et termes validés avant tout débit.' },
-                  { title: 'Fonds protégés', text: 'Le montant reste sous séquestre jusqu’à la livraison.' },
-                  { title: 'Validation à la réception', text: 'Vous confirmez la bonne réception de votre commande.' },
-                  { title: 'Gestion des anomalies', text: 'Assistance dédiée en cas de colis endommagé ou non conforme.' },
-                ].map((item, idx) => {
-                  const isOpen = mobileBuyerAccordion === idx
-                  return (
-                    <div key={item.title} className="mobile-accord-row">
-                      <button
-                        type="button"
-                        className="mobile-accord-btn"
-                        onClick={() => setMobileBuyerAccordion(isOpen ? null : idx)}
-                        aria-expanded={isOpen}
-                      >
-                        <span className="mobile-accord-title">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-teal" />
-                          <strong>{item.title}</strong>
-                        </span>
-                        {isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                      </button>
-                      {isOpen && (
-                        <p className="mobile-accord-desc">{item.text}</p>
-                      )}
-                    </div>
-                  )
-                })}
+        {/* Visual Workflow Canvas styled after the clean clean node diagram */}
+        <div className="flow-diagram-wrap">
+          <div className="diagram-canvas">
+            {/* Step 1: Top Initial Node */}
+            <div className="diagram-top-row">
+              <div className="diagram-node primary-teal">
+                <div className="diagram-node-header">
+                  <div className="diagram-node-icon teal">
+                    <FileText />
+                  </div>
+                  <div className="diagram-node-text">
+                    <strong>01. Accord de Commande</strong>
+                    <span>Termes, montant et détails convenus entre les deux parties</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="feature-card-footer" style={{ marginTop: '20px' }}>
-              <span className="feature-pill">
-                <CheckCircle2 className="feature-pill-icon" />
-                <span>Validation nécessaire avant déblocage</span>
-              </span>
-            </div>
-          </div>
 
-          {/* Card 2: Protection Vendeur */}
-          <div className="feature-card" style={{ padding: '34px 30px' }}>
-            <div className="feature-card-header">
-              <div className="feature-icon-box accent-gold">
-                <Lock />
+            {/* Connecting line */}
+            <div className="diagram-connector-label">
+              <span>Flux d'engagement bilatéral</span>
+              <ArrowDown className="w-3.5 h-3.5 text-muted" />
+            </div>
+
+            {/* Step 2: Mid Parallel Row (Acheteur vs Vendeur) */}
+            <div className="diagram-mid-row">
+              {/* Buyer Branch */}
+              <div className="diagram-node primary-blue">
+                <div className="diagram-node-header">
+                  <div className="diagram-node-icon blue">
+                    <Wallet />
+                  </div>
+                  <div className="diagram-node-text">
+                    <strong>Acheteur : Provision Sécurisée</strong>
+                    <span>Paiement consigné sous séquestre Dinari (Fonds protégés)</span>
+                  </div>
+                </div>
               </div>
-              <span className="feature-tag" style={{ color: '#8c6e00', background: 'rgba(252, 203, 26, 0.15)' }}>POUR LE VENDEUR</span>
-            </div>
-            <div className="feature-card-body">
-              <h3 style={{ fontSize: '20px', marginBottom: '14px' }}>Protection vendeur</h3>
-              <p style={{ marginBottom: '16px', fontSize: '14px' }}>
-                Expédiez vos commandes en sachant que le paiement est déjà garanti et réservé.
-              </p>
 
-              {/* Desktop Full List */}
-              <ul className="desktop-only" style={{ paddingLeft: '18px', margin: 0, color: 'var(--muted)', fontSize: '13.5px', lineHeight: 2 }}>
-                <li><strong>Paiement garanti d’avance :</strong> notification de réservation avant l’envoi.</li>
-                <li><strong>Conditions prévisibles :</strong> les règles de règlement sont convenues dès le départ.</li>
-                <li><strong>Suivi de livraison synchronisé :</strong> preuve d’acheminement partagée en temps réel.</li>
-                <li><strong>Règlement rapide :</strong> les fonds sont débloqués immédiatement après validation.</li>
-              </ul>
-
-              {/* Mobile Accordion Items */}
-              <div className="mobile-protected-accordion mobile-only">
-                {[
-                  { title: 'Paiement garanti d’avance', text: 'Notification de réservation avant l’envoi.' },
-                  { title: 'Conditions prévisibles', text: 'Les règles de règlement sont convenues dès le départ.' },
-                  { title: 'Suivi de livraison synchronisé', text: 'Preuve d’acheminement partagée en temps réel.' },
-                  { title: 'Règlement rapide', text: 'Les fonds sont débloqués immédiatement après validation.' },
-                ].map((item, idx) => {
-                  const isOpen = mobileSellerAccordion === idx
-                  return (
-                    <div key={item.title} className="mobile-accord-row">
-                      <button
-                        type="button"
-                        className="mobile-accord-btn"
-                        onClick={() => setMobileSellerAccordion(isOpen ? null : idx)}
-                        aria-expanded={isOpen}
-                      >
-                        <span className="mobile-accord-title">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-gold" />
-                          <strong>{item.title}</strong>
-                        </span>
-                        {isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                      </button>
-                      {isOpen && (
-                        <p className="mobile-accord-desc">{item.text}</p>
-                      )}
-                    </div>
-                  )
-                })}
+              {/* Seller Branch */}
+              <div className="diagram-node primary-purple">
+                <div className="diagram-node-header">
+                  <div className="diagram-node-icon purple">
+                    <Truck />
+                  </div>
+                  <div className="diagram-node-text">
+                    <strong>Vendeur : Expédition Confiante</strong>
+                    <span>Envoi du colis avec certitude que l'argent est déjà réservé</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="feature-card-footer" style={{ marginTop: '20px' }}>
-              <span className="feature-pill" style={{ color: '#8c6e00', borderColor: 'rgba(252, 203, 26, 0.3)' }}>
-                <CheckCircle2 className="feature-pill-icon" style={{ color: '#b38600' }} />
-                <span>Zéro risque d’impayé après livraison</span>
-              </span>
+
+            {/* Condition: Waiting for inspection (Amber dashed pill) */}
+            <div className="diagram-wait-row">
+              <div className="diagram-condition-pill">
+                <span className="pulse-dot-amber" />
+                <span>En attente de réception physique &amp; inspection du colis</span>
+              </div>
+            </div>
+
+            {/* Step 3: Outcomes (Accepted vs Exception / Fallback) */}
+            <div className="diagram-bottom-row">
+              {/* Fallback / Retouche Sequence (Left Amber) */}
+              <div className="diagram-fallback-card">
+                <div className="diagram-fallback-head">
+                  <Scale />
+                  <span>Si Produit Non Conforme (Protection)</span>
+                </div>
+                <div className="diagram-fallback-items">
+                  <div className="diagram-fallback-row">
+                    <span>Signalement immédiat</span>
+                    <small>Délai d'inspection</small>
+                  </div>
+                  <div className="diagram-fallback-row">
+                    <span>Médiation Dinari équitable</span>
+                    <small>Preuve d'expédition</small>
+                  </div>
+                  <div className="diagram-fallback-row">
+                    <span>Remboursement intégral de l'acheteur</span>
+                    <small>Fonds restitués</small>
+                  </div>
+                </div>
+              </div>
+
+              {/* Success Sequence (Right Green) */}
+              <div className="diagram-sequence-card">
+                <div className="diagram-sequence-head">
+                  <CheckCircle2 />
+                  <span>Validation Conforme (Standard Path)</span>
+                </div>
+                <div className="diagram-sequence-items">
+                  <div className="diagram-seq-row">
+                    <b>Colis réceptionné &amp; inspecté</b>
+                    <small>OTP secret validé</small>
+                  </div>
+                  <div className="diagram-seq-row">
+                    <b>Séquestre instantanément levé</b>
+                    <small>Temps réel</small>
+                  </div>
+                  <div className="diagram-seq-row">
+                    <b>Règlement immédiat au vendeur</b>
+                    <small>Solde DZD crédité</small>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
