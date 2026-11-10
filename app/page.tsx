@@ -308,7 +308,7 @@ const faqs = [
   {
     id: 2,
     category: 'escrow',
-    tag: 'FONCTIONNEMENT',
+    tag: 'HOW IT WORKS',
     q: 'How does an escrow transaction work?',
     a: 'The buyer funds the order, but funds are not sent directly to the seller: they are held in protected escrow. The seller ships the goods. Upon delivery, the buyer inspects the package and validates receipt with a secret OTP, instantly triggering settlement.',
     badges: ['Secured Payment', 'Guaranteed Shipping', 'Inspection Window'],
@@ -324,7 +324,7 @@ const faqs = [
   {
     id: 4,
     category: 'escrow',
-    tag: 'LITIGES & ANOMALIES',
+    tag: 'DISPUTES & CLAIMS',
     q: 'Que se passe-t-il si le produit reçu n’est pas conforme ?',
     a: 'If the delivered product is defective or does not match the order, the buyer raises a dispute. Funds remain safely frozen in escrow while Dinari mediation team resolves the claim fairly.',
     badges: ['Protected Funds', 'Procédure équitable', 'Assistance dédiée'],
@@ -332,7 +332,7 @@ const faqs = [
   {
     id: 5,
     category: 'engine',
-    tag: 'INFRASTRUCTURE B2B',
+    tag: 'B2B INFRASTRUCTURE',
     q: 'What is the difference between Dinari App and Dinari Engine?',
     a: 'Dinari App is the mobile application for individuals and merchants to manage funds, make purchases, and track orders. Dinari Engine is the B2B developer infrastructure (REST API & Webhooks) allowing marketplaces and platforms to orchestrate programmable escrow within their own applications.',
     badges: ['App for Consumers', 'Engine for Platforms', 'Unified Infrastructure'],
@@ -340,7 +340,7 @@ const faqs = [
   {
     id: 6,
     category: 'engine',
-    tag: 'INTÉGRATION',
+    tag: 'INTEGRATION',
     q: 'Does Dinari Engine replace existing payment gateways?',
     a: 'No. Dinari Engine does not replace your acquirers or bank rails. It sits as a trust and conditional settlement orchestration layer on top of CIB/Edahabia payments to manage escrow logic, milestones, and split payouts.',
     badges: ['Overlay Layer', 'Conditional Logic', 'Programmable APIs'],
@@ -348,7 +348,7 @@ const faqs = [
   {
     id: 7,
     category: 'escrow',
-    tag: 'APPLICATION MOBILE',
+    tag: 'MOBILE APP',
     q: 'How do I get started with Dinari App?',
     a: 'Download the app, create your verified account, top up your DZD balance via CIB/Edahabia, and initiate protected purchases or P2P transfers in seconds.',
     badges: ['Android App', 'Live Tracking', 'DZD Balance'],
@@ -356,7 +356,7 @@ const faqs = [
   {
     id: 8,
     category: 'engine',
-    tag: 'DEVELOPPEURS',
+    tag: 'DEVELOPERS',
     q: 'How can a business or marketplace integrate the API?',
     a: 'Engineering teams can explore the Dinari Engine developer portal, test escrow creation and webhooks in our DZD sandbox environment, and go live with licensed bank custody accounts.',
     badges: ['Complete Docs', 'Sandbox Environment', 'Fast API Integration'],
@@ -1584,7 +1584,7 @@ export default function Page() {
         {/* Section Header */}
         <div className="section-head centered light-head eco-head">
           <div className="kicker kicker-gold">
-            <span className="pulse-dot" /> DEUX FACES D’UN MÊME ÉCOOS
+            <span className="pulse-dot" /> TWO SIDES OF ONE ECOSYSTEM
           </div>
           <h2>
             Dinari is the trust platform.<br />
@@ -2105,7 +2105,7 @@ export default function Page() {
         <div className="section-head split cycle-head">
           <div>
             <div className="kicker kicker-teal">
-              <span className="pulse-dot-teal" /> WORKFLOW DE ESCROW
+              <span className="pulse-dot-teal" /> ESCROW WORKFLOW LIFECYCLE
             </div>
             <h2>
               Intuitive for users.<br />
