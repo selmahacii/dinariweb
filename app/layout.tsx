@@ -3,12 +3,12 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Dinari — Le commerce de confiance',
-  description: 'Dinari facilite les transactions entre acheteurs et vendeurs et propose une infrastructure d’orchestration financière avec Dinari Engine.',
+  title: 'Dinari — Everyday Finance. Protected Transactions. Smarter Business.',
+  description: 'Dinari connects everyday finance, business management, and trusted digital commerce with built-in programmable escrow.',
   generator: 'v0.app',
   openGraph: {
-    title: 'Dinari — Le commerce de confiance',
-    description: 'Une expérience simple et transparente pour le commerce digital.',
+    title: 'Dinari — Everyday Finance. Protected Transactions. Smarter Business.',
+    description: 'Connecting everyday finance, business management, and trusted commerce.',
     type: 'website',
   },
   icons: {
@@ -39,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="fr">
+    <html lang="en">
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

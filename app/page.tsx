@@ -57,25 +57,25 @@ const problemPointsBuyer = [
 ]
 
 const problemPointsSeller = [
-  'Et si j’expédie le colis et que l’acheteur refuse de payer ?',
-  'Les retours de livraison coûtent cher et bloquent la marchandise.',
+  'What if I ship the package and the buyer refuses to pay?',
+  'Failed deliveries incur return costs and lock up inventory.',
   'Attendre l’argent du transporteur crée de l’incertitude de trésorerie.',
 ]
 
 const featureItems = [
   {
     icon: ShieldCheck,
-    tag: 'Protection Acheteur',
+    tag: 'Buyer Protection',
     title: 'Vérification avant déblocage',
-    desc: 'L’acheteur valide les conditions et la réception de son produit avant que les fonds ne soient transmis au vendeur.',
-    badge: 'Fonds protégés',
+    desc: 'Buyers verify condition and satisfaction before funds are disbursed to the merchant.',
+    badge: 'Protected Funds',
     accent: 'teal',
   },
   {
     icon: Lock,
-    tag: 'Protection Vendeur',
+    tag: 'Merchant Protection',
     title: 'Transaction garantie à l’expédition',
-    desc: 'Le vendeur a la confirmation formelle que le montant est réservé avant de confier la marchandise au transporteur.',
+    desc: 'Sellers receive authenticated proof that payment is safely locked in escrow prior to shipping.',
     badge: 'Paiement garanti',
     accent: 'gold',
   },
@@ -83,7 +83,7 @@ const featureItems = [
     icon: Wallet,
     tag: 'Gestion DZD',
     title: 'Wallet digital en dinars (DZD)',
-    desc: 'Un portefeuille électronique pour recharger son solde, régler ses commandes et recevoir ses règlements en toute clarté.',
+    desc: 'A digital wallet to manage balances, pay for purchases, and receive settlements transparently.',
     badge: 'Solde DZD immédiat',
     accent: 'teal',
   },
@@ -100,14 +100,14 @@ const featureItems = [
     tag: 'Transparence',
     title: 'Conditions de règlement définies',
     desc: 'Les modalités de libération et les délais d’inspection sont convenus à l’avance pour éviter tout malentendu.',
-    badge: 'Conditions prévisibles',
+    badge: 'Deterministic Terms',
     accent: 'gold',
   },
   {
     icon: Scale,
     tag: 'Résolution',
     title: 'Gestion des anomalies & litiges',
-    desc: 'En cas de non-conformité constatée ou d’anomalie de livraison, notre équipe intervient pour trouver une solution équitable.',
+    desc: 'In case of damaged goods or logistics issues, our mediation team resolves claims objectively.',
     badge: 'Médiation dédiée',
     accent: 'teal',
   },
@@ -116,43 +116,43 @@ const featureItems = [
 const flowSteps = [
   {
     num: '01',
-    tag: 'Commande',
-    title: 'Commande',
-    desc: 'L’acheteur sélectionne son produit et initie sa commande avec des conditions claires.',
-    badge: 'Accord défini',
+    tag: 'Order',
+    title: 'Order Initiation',
+    desc: 'The buyer selects the item and initiates the transaction with agreed conditions.',
+    badge: 'Terms Agreed',
     Icon: ShoppingBag,
   },
   {
     num: '02',
-    tag: 'Paiement',
-    title: 'Paiement',
-    desc: 'L’acheteur provisionne la transaction via son wallet Dinari ou sa carte.',
-    badge: 'Paiement réservé',
+    tag: 'Payment',
+    title: 'Payment Escrow',
+    desc: 'The buyer funds the transaction via their Dinari wallet or debit card.',
+    badge: 'Funds Secured',
     Icon: CreditCard,
   },
   {
     num: '03',
-    tag: 'Séquestre',
-    title: 'Séquestre',
-    desc: 'Les fonds sont retenus en toute sécurité et ne sont accessibles à personne sans validation.',
-    badge: 'Fonds protégés',
+    tag: 'Escrow',
+    title: 'Escrow Hold',
+    desc: 'Funds are securely locked in custody and cannot be accessed without delivery validation.',
+    badge: 'Protected Funds',
     Icon: ShieldCheck,
     highlight: true,
   },
   {
     num: '04',
-    tag: 'Expédition',
-    title: 'Expédition',
-    desc: 'Le vendeur expédie la marchandise avec l’assurance que le paiement est déjà sécurisé.',
-    badge: 'Suivi synchronisé',
+    tag: 'Shipping',
+    title: 'Tracked Dispatch',
+    desc: 'The seller ships goods knowing payment is already guaranteed and locked.',
+    badge: 'Synced Tracking',
     Icon: Truck,
   },
   {
     num: '05',
-    tag: 'Réception',
-    title: 'Réception',
-    desc: 'L’acheteur reçoit le colis, vérifie la conformité et valide la commande.',
-    badge: 'Validation client',
+    tag: 'Inspection',
+    title: 'Delivery & Release',
+    desc: 'The buyer receives and inspects the goods, authorizing instant payout.',
+    badge: 'Instant Settlement',
     Icon: CheckCircle2,
   },
 ]
@@ -160,13 +160,13 @@ const flowSteps = [
 const transactionSteps = [
   {
     num: '01',
-    title: 'Commande',
-    status: 'COMMANDE',
-    badge: 'Accord convenu',
-    desc: 'L’acheteur et le vendeur conviennent du produit, du montant et des conditions de la transaction. La commande est enregistrée avec des termes transparents.',
+    title: 'Order Agreement',
+    status: 'ORDER',
+    badge: 'Terms Agreed',
+    desc: 'Buyer and seller agree on item details, price, and fulfillment conditions. Order is recorded with clear terms.',
     amount: '25 000 DZD',
     escrow: 'En attente de paiement',
-    carrier: 'Transporteur · Préparé',
+    carrier: 'Carrier · Préparé',
     guarantee: 'Conditions convenues',
     points: [
       'Validation claire du montant et des détails du produit',
@@ -176,34 +176,34 @@ const transactionSteps = [
   },
   {
     num: '02',
-    title: 'Paiement',
-    status: 'PAIEMENT',
-    badge: 'Provision vérifiée',
-    desc: 'L’acheteur effectue le paiement depuis son solde Dinari ou sa carte. Les fonds sont vérifiés avant toute mise en route de la commande.',
-    amount: '25 000 DZD',
-    escrow: 'Contrôle de provision OK',
-    carrier: 'En attente de prise en charge',
-    guarantee: 'Transaction protégée',
+    title: 'Secured Payment',
+    status: 'PAYMENT',
+    badge: 'Funds Verified',
+    desc: 'Buyer funds the order via Dinari balance or bank card. Available balance is checked before dispatch.',
+    amount: '25,000 DZD',
+    escrow: 'Balance Check OK',
+    carrier: 'Awaiting Carrier Pickup',
+    guarantee: 'Protected Transaction',
     points: [
-      'Contrôle de disponibilité des fonds',
-      'Authentification sécurisée de l’acheteur',
-      'Confirmation immédiate de la commande',
+      'Instant balance and limit verification',
+      'Strong buyer authentication (2FA)',
+      'Immediate order status update',
     ],
   },
   {
     num: '03',
-    title: 'Séquestre',
-    status: 'SÉQUESTRÉ',
-    badge: 'Fonds protégés',
-    desc: 'Le montant est conservé sous séquestre : il n’est débité ni au profit immédiat du vendeur, ni perdu pour l’acheteur. La transaction est sécurisée.',
+    title: 'Escrow Lock',
+    status: 'ESCROWED',
+    badge: 'Protected Funds',
+    desc: 'The transaction amount is safely locked in escrow: protected from early disbursement and shielded against order loss.',
     amount: '25 000 DZD',
-    escrow: 'Fonds conservés sous séquestre',
+    escrow: 'Funds Held in Escrow',
     carrier: 'Bordereau d’expédition émis',
     guarantee: 'Garantie bilatérale Dinari',
     points: [
-      'Montant immobilisé jusqu’à confirmation de livraison',
-      'Vendeur notifié que le paiement est garanti',
-      'Acheteur garanti que les fonds ne sont pas transmis prématurément',
+      'Amount locked until delivery inspection',
+      'Seller notified that payout is secured',
+      'Buyer guaranteed against unfulfilled orders',
     ],
   },
   {
@@ -211,45 +211,45 @@ const transactionSteps = [
     title: 'Expédition',
     status: 'EXPÉDITION',
     badge: 'Colis en route',
-    desc: 'Le vendeur prépare la commande et la confie au service de livraison. L’acheteur et le vendeur suivent ensemble l’acheminement du colis.',
+    desc: 'The seller fulfills and hands over the parcel to the logistics carrier with synchronized tracking.',
     amount: '25 000 DZD',
-    escrow: 'Séquestre actif (en transit)',
-    carrier: 'Transporteur · En acheminement',
+    escrow: 'Active Escrow (In Transit)',
+    carrier: 'Carrier · En acheminement',
     guarantee: 'Suivi transparent',
     points: [
       'Prise en charge par le transporteur avec numéro de suivi',
       'Mises à jour d’état consultables par les deux parties',
-      'Avis d’arrivée notifié à l’acheteur',
+      'Arrival notification pushed to buyer',
     ],
   },
   {
     num: '05',
-    title: 'Réception & Validation',
-    status: 'RÉCEPTION',
-    badge: 'Inspection effectuée',
-    desc: 'L’acheteur réceptionne le colis, vérifie sa conformité par rapport à la commande et confirme la réception pour autoriser le déblocage.',
-    amount: '25 000 DZD',
-    escrow: 'Validation confirmée',
-    carrier: 'Colis remis à destination',
-    guarantee: 'Contrôle à la livraison',
+    title: 'Delivery & Inspection',
+    status: 'DELIVERED',
+    badge: 'Inspection Completed',
+    desc: 'The buyer inspects the parcel upon arrival and inputs their confidential OTP to validate satisfaction.',
+    amount: '25,000 DZD',
+    escrow: 'Validation Confirmed',
+    carrier: 'Delivered to Recipient',
+    guarantee: 'Proof-of-Delivery Inspection',
     points: [
-      'Remise physique du colis à l’acheteur',
-      'Vérification de la conformité du produit reçu',
-      'Confirmation de validation par l’acheteur',
+      'Physical handover to recipient',
+      'Product conformity inspection window',
+      'Release authorization via secret OTP / QR',
     ],
   },
   {
     num: '06',
-    title: 'Règlement',
+    title: 'Settlement',
     status: 'RÈGLEMENT',
     badge: 'Transaction clôturée',
-    desc: 'Une fois la validation effectuée, les fonds sous séquestre sont débloqués et immédiatement crédités sur le solde disponible du vendeur.',
+    desc: 'Upon verified delivery validation, escrowed funds are instantly released and credited to the seller balance.',
     amount: '25 000 DZD',
-    escrow: 'Fonds débloqués & crédités',
-    carrier: 'Livraison clôturée',
-    guarantee: 'Règlement effectué',
+    escrow: 'Released & Disbursed',
+    carrier: 'Delivery Completed',
+    guarantee: 'Settlement effectué',
     points: [
-      'Crédit immédiat sur le wallet du vendeur',
+      'Instant credit to merchant balance',
       'Reçu numérique récapitulatif délivré aux deux parties',
       'Clôture définitive de la transaction',
     ],
@@ -259,50 +259,39 @@ const transactionSteps = [
 const architectureItems = [
   {
     title: 'Funding check',
-    tag: 'PROVISION',
-    desc: 'Vérifie en temps réel que les fonds et plafonds nécessaires à l’opération sont réunis avant tout engagement.',
+    tag: 'PROVISION', desc: 'Verifies in real time that buyer funds and limits are available before locking the transaction.',
     endpoint: 'POST /v1/funding/verify',
   },
   {
     title: 'Business rules',
-    tag: 'RÈGLES MÉTIER',
-    desc: 'Applique vos conditions de validation, commissions de plateforme et politiques de règlement personnalisées.',
+    tag: 'RULES', desc: 'Applies automated business logic, platform fee splits, and custom release criteria.',
     endpoint: 'POST /v1/rules/evaluate',
   },
   {
-    title: 'Journal d’opérations',
-    tag: 'REGISTRE',
-    desc: 'Enregistre de manière transparente chaque étape et mouvement pour un suivi et un audit clairs.',
+    title: 'Operation Ledger', tag: 'LEDGER', desc: 'Maintains an immutable double-entry ledger for transparent accounting balance and compliance.',
     endpoint: 'GET /v1/ledger/accounts/{id}',
   },
   {
     title: 'Escrow hold',
-    tag: 'SÉQUESTRE',
-    desc: 'Retient et protège les montants engagés tant que la livraison n’est pas confirmée.',
+    tag: 'ESCROW',
+    desc: 'Locks and protects transaction funds until delivery is verified.',
     endpoint: 'POST /v1/escrow/hold',
   },
   {
-    title: 'Settlement auto',
-    tag: 'RÈGLEMENT',
-    desc: 'Déclenche la libération et le transfert effectif des fonds vers le vendeur une fois les conditions remplies.',
+    title: 'Auto-Settlement', tag: 'SETTLEMENT', desc: 'Automates payouts and instant disbursements to merchants once fulfillment is verified.',
     endpoint: 'POST /v1/settlement/release',
   },
   {
     title: 'Reconciliation',
-    tag: 'RAPPROCHEMENT',
-    desc: 'Rapproche les écritures transactionnelles avec les flux de paiement et les statuts des transporteurs.',
+    tag: 'RECONCILIATION', desc: 'Reconciles bank entries with carrier telemetry and webhook receipts automatically.',
     endpoint: 'POST /v1/reconcile/run',
   },
   {
-    title: 'Gestion des anomalies',
-    tag: 'LITIGES',
-    desc: 'Gère les exceptions, retours de colis et suspensions de transaction selon des workflows configurables.',
+    title: 'Dispute Management', tag: 'DISPUTES', desc: 'Handles returns, frozen escrows, and claim mediation through deterministic workflows.',
     endpoint: 'POST /v1/disputes/escalate',
   },
   {
-    title: 'Webhooks & Events',
-    tag: 'ÉVÉNEMENTS',
-    desc: 'Transmet des notifications d’événements en temps réel à vos serveurs à chaque changement d’état.',
+    title: 'Webhooks & Events', tag: 'EVENTS', desc: 'Streams signed HMAC-SHA256 event notifications to platform servers on every transition.',
     endpoint: 'EVENT transaction.escrow.locked',
   },
 ]
@@ -311,66 +300,66 @@ const faqs = [
   {
     id: 1,
     category: 'escrow',
-    tag: 'SÉQUESTRE',
-    q: 'Qu’est-ce que Dinari ?',
-    a: 'Dinari est une plateforme de confiance et de sécurisation des transactions pour le commerce digital en Algérie. Elle permet aux acheteurs de payer sans risque et aux vendeurs d’expédier avec la certitude que leur transaction est garantie par un mécanisme de séquestre.',
-    badges: ['Protection acheteur', 'Protection vendeur', 'Commerce digital'],
+    tag: 'ESCROW',
+    q: 'What is Dinari?',
+    a: 'Dinari is a trust and transaction-protection platform for digital commerce in Algeria. It allows buyers to purchase with complete confidence and merchants to fulfill orders knowing payment is locked in escrow.',
+    badges: ['Buyer Protection', 'Merchant Guarantee', 'Digital Commerce'],
   },
   {
     id: 2,
     category: 'escrow',
     tag: 'FONCTIONNEMENT',
-    q: 'Comment fonctionne une transaction sous séquestre ?',
-    a: 'L’acheteur paie la commande, mais les fonds ne sont pas transmis immédiatement au vendeur : ils sont conservés sous séquestre. Le vendeur prépare et expédie le colis. À la réception, l’acheteur vérifie la marchandise et valide la transaction, ce qui déclenche le déblocage des fonds vers le vendeur.',
-    badges: ['Paiement sécurisé', 'Expédition garantie', 'Validation à réception'],
+    q: 'How does an escrow transaction work?',
+    a: 'The buyer funds the order, but funds are not sent directly to the seller: they are held in protected escrow. The seller ships the goods. Upon delivery, the buyer inspects the package and validates receipt with a secret OTP, instantly triggering settlement.',
+    badges: ['Secured Payment', 'Guaranteed Shipping', 'Inspection Window'],
   },
   {
     id: 3,
     category: 'escrow',
     tag: 'PROTECTION',
-    q: 'Pourquoi est-ce plus sûr que le paiement à la livraison (COD) ou le paiement direct ?',
-    a: 'Le paiement direct expose l’acheteur si le vendeur n’envoie pas le bon produit. Le paiement à la livraison (COD) expose le vendeur aux refus arbitraires et aux coûts de retours non justifiés. Dinari protège les deux côtés : l’argent est réservé d’avance, et débloqué uniquement après vérification.',
-    badges: ['Zéro risque de non-paiement', 'Zéro avance à l’aveugle', 'Équilibre des parties'],
+    q: 'Why is this safer than Cash on Delivery (COD) or direct wire?',
+    a: 'Direct payment exposes buyers to non-delivery or fraud. Cash on Delivery (COD) exposes sellers to high cancellation rates and costly return fees. Dinari protects both sides: funds are reserved upfront, and only released after inspection.',
+    badges: ['Zero Non-Payment Risk', 'Zero Blind Prepayment', 'Fair Bilateral Balance'],
   },
   {
     id: 4,
     category: 'escrow',
     tag: 'LITIGES & ANOMALIES',
     q: 'Que se passe-t-il si le produit reçu n’est pas conforme ?',
-    a: 'Si le produit reçu est défectueux ou ne correspond pas à la commande, l’acheteur signale une anomalie. Les fonds restent sécurisés sous séquestre et ne sont pas transférés au vendeur tant que le désaccord n’est pas examiné et résolu par notre processus de médiation.',
-    badges: ['Fonds protégés', 'Procédure équitable', 'Assistance dédiée'],
+    a: 'If the delivered product is defective or does not match the order, the buyer raises a dispute. Funds remain safely frozen in escrow while Dinari mediation team resolves the claim fairly.',
+    badges: ['Protected Funds', 'Procédure équitable', 'Assistance dédiée'],
   },
   {
     id: 5,
     category: 'engine',
     tag: 'INFRASTRUCTURE B2B',
-    q: 'Quelle est la différence entre Dinari App et Dinari Engine ?',
-    a: 'Dinari App est l’application mobile grand public et commerçants pour gérer son wallet, régler ses achats et suivre ses commandes. Dinari Engine est l’infrastructure technique (API & Webhooks) permettant aux marketplaces, sites e-commerce et entreprises d’intégrer ce mécanisme de séquestre directement dans leurs propres systèmes.',
-    badges: ['App pour utilisateurs', 'Engine pour plateformes', 'Architecture distincte'],
+    q: 'What is the difference between Dinari App and Dinari Engine?',
+    a: 'Dinari App is the mobile application for individuals and merchants to manage funds, make purchases, and track orders. Dinari Engine is the B2B developer infrastructure (REST API & Webhooks) allowing marketplaces and platforms to orchestrate programmable escrow within their own applications.',
+    badges: ['App for Consumers', 'Engine for Platforms', 'Unified Infrastructure'],
   },
   {
     id: 6,
     category: 'engine',
     tag: 'INTÉGRATION',
-    q: 'Dinari Engine remplace-t-il les solutions de paiement existantes ?',
-    a: 'Non. Dinari Engine ne remplace pas les moyens de paiement existants : il ajoute une couche de confiance et d’arbitrage conditionnel par-dessus vos flux pour gérer la réservation, la validation et le règlement final.',
-    badges: ['Couche complémentaire', 'Logique conditionnelle', 'API programmable'],
+    q: 'Does Dinari Engine replace existing payment gateways?',
+    a: 'No. Dinari Engine does not replace your acquirers or bank rails. It sits as a trust and conditional settlement orchestration layer on top of CIB/Edahabia payments to manage escrow logic, milestones, and split payouts.',
+    badges: ['Overlay Layer', 'Conditional Logic', 'Programmable APIs'],
   },
   {
     id: 7,
     category: 'escrow',
     tag: 'APPLICATION MOBILE',
-    q: 'Comment utiliser l’application Dinari ?',
-    a: 'L’application Dinari permet de créer un compte, de gérer son portefeuille en dinars (DZD), d’initier des transactions protégées, de suivre ses colis et de confirmer la réception en quelques clics.',
-    badges: ['Application Android', 'Suivi en direct', 'Gestion en dinars'],
+    q: 'How do I get started with Dinari App?',
+    a: 'Download the app, create your verified account, top up your DZD balance via CIB/Edahabia, and initiate protected purchases or P2P transfers in seconds.',
+    badges: ['Android App', 'Live Tracking', 'DZD Balance'],
   },
   {
     id: 8,
     category: 'engine',
     tag: 'DEVELOPPEURS',
-    q: 'Comment une entreprise ou une marketplace peut-elle démarrer avec l’API ?',
-    a: 'Les équipes techniques peuvent consulter la documentation de Dinari Engine, explorer les spécifications d’API et tester les flux de séquestre et webhooks dans notre environnement de démonstration avant tout déploiement.',
-    badges: ['Documentation complète', 'Environnement test', 'Intégration API'],
+    q: 'How can a business or marketplace integrate the API?',
+    a: 'Engineering teams can explore the Dinari Engine developer portal, test escrow creation and webhooks in our DZD sandbox environment, and go live with licensed bank custody accounts.',
+    badges: ['Complete Docs', 'Sandbox Environment', 'Fast API Integration'],
   },
 ]
 
@@ -396,10 +385,10 @@ function PhoneMockup({ className = '' }: { className?: string }) {
           <img
             className="dashboard-reference"
             src="/images/dinarii.png"
-            alt="Aperçu de l’application Dinari avec solde, commandes et opérations récentes"
+            alt="Dinari Mobile App overview showing wallet balance, active orders, and transactions"
           />
           <div className="phone-reflection" />
-          <span className="live-status-ping" title="Livraison en cours" />
+          <span className="live-status-ping" title="Delivery in progress" />
         </div>
       </div>
     </div>
@@ -410,63 +399,63 @@ const trustFeatures = [
   {
     num: '01',
     icon: Activity,
-    tag: 'TRAÇABILITÉ',
-    title: 'Traçabilité des opérations',
-    desc: 'Chaque étape et changement d’état d’une transaction sont documentés et consultables en direct.',
+    tag: 'AUDITABILITY',
+    title: 'End-to-End Traceability',
+    desc: 'Every status transition is cryptographically logged and publicly auditable by both parties.',
     meta: 'Historique clair & transparent',
-    metric: 'Horodatage complet',
+    metric: 'ISO Timestamped',
   },
   {
     num: '02',
     icon: ShieldCheck,
-    tag: 'SÉCURITÉ',
+    tag: 'SECURITY',
     title: 'Contrôles d’accès & d’identité',
-    desc: 'Des mécanismes d’authentification rigoureux pour garantir que seuls les utilisateurs autorisés valident les opérations.',
-    meta: 'Authentification vérifiée',
-    metric: 'Accès sécurisés',
+    desc: 'Multi-factor authentication ensuring only authorized parties trigger fund release.',
+    meta: 'Verified Authentication',
+    metric: 'Hardware Security',
   },
   {
     num: '03',
     icon: Lock,
-    tag: 'CONFIDENTIALITÉ',
-    title: 'Protection des données',
-    desc: 'Vos informations personnelles et transactionnelles sont protégées conformément aux bonnes pratiques du secteur.',
+    tag: 'DATA PRIVACY',
+    title: 'Encrypted Payload Protection',
+    desc: 'Transaction records and customer credentials are encrypted with AES-GCM at rest.',
     meta: 'Données chiffrées & isolées',
-    metric: 'Normes de protection',
+    metric: 'PCI-DSS Compliant Tier',
   },
   {
     num: '04',
     icon: Repeat,
-    tag: 'FIABILITÉ',
-    title: 'Idempotence des opérations',
-    desc: 'Un ordre de paiement ne peut pas être exécuté deux fois par erreur, même en cas de coupure réseau mobile.',
-    meta: 'Clé unique anti-doublon',
-    metric: 'Exécution unique',
+    tag: 'RELIABILITY',
+    title: 'Operation Idempotency',
+    desc: 'Payment orders cannot execute twice even in flaky 3G/4G coverage.',
+    meta: 'UUID Deduplication',
+    metric: 'Single Execution',
   },
   {
     num: '05',
     icon: CheckCircle2,
-    tag: 'TRANSPARENCE',
-    title: 'Journalisation et audit',
-    desc: 'Toutes les actions clés génèrent des enregistrements d’audit clairs pour permettre un suivi précis et incontestable.',
-    meta: 'Historique d’audit structuré',
-    metric: 'Audit continu',
+    tag: 'TRANSPARENCY',
+    title: 'Double-Entry Audit Logs',
+    desc: 'Strict financial bookkeeping ensuring every single dinar in escrow is accounted for.',
+    meta: 'Structured Audit Logs',
+    metric: 'Continuous Verification',
   },
   {
     num: '06',
     icon: Scale,
-    tag: 'ÉQUITÉ',
-    title: 'Gestion des exceptions',
-    desc: 'Des procédures encadrées pour traiter les retards, non-conformités et contestations de manière juste et équilibrée.',
+    tag: 'DISPUTE RESOLUTION',
+    title: 'Fair Dispute Escalation',
+    desc: 'Formalized resolution pathways for damaged shipments, mismatched items, and chargebacks.',
     meta: 'Médiation & résolution équitable',
-    metric: 'Support d’arbitrage',
+    metric: 'Dedicated Support SLA',
   },
 ]
 
 const apiCodeExamples = [
   {
     id: 'hold',
-    tab: '01 · Créer un séquestre',
+    tab: '01 · Create Escrow',
     method: 'POST',
     endpoint: '/v1/escrow/hold',
     status: '200 OK · 38ms',
@@ -494,7 +483,7 @@ Idempotency-Key: e7b1a204-58f2-4bc2
   },
   {
     id: 'release',
-    tab: '02 · Libérer les fonds',
+    tab: '02 · Release Funds',
     method: 'POST',
     endpoint: '/v1/escrow/release',
     status: '200 OK · 42ms',
@@ -519,7 +508,7 @@ Content-Type: application/json
   },
   {
     id: 'webhook',
-    tab: '03 · Webhook temps réel',
+    tab: '03 · Live Webhooks',
     method: 'EVENT',
     endpoint: 'transaction.escrow.locked',
     status: 'SIGNED HMAC-SHA256',
@@ -545,26 +534,26 @@ Acknowledged by your webhook receiver in 18ms`,
 const cycleSteps = [
   {
     num: '01',
-    phase: 'ÉTAPE 01',
-    stepName: 'INITIER',
-    title: 'Initier la commande',
-    tag: 'ACCORD COMMERCIAL',
+    phase: 'STEP 01',
+    stepName: 'INITIATE',
+    title: 'Initiate Order',
+    tag: 'COMMERCIAL TERMS',
     icon: FileText,
-    desc: 'L’acheteur et le vendeur conviennent du produit, du montant et des conditions de livraison. Dinari génère un récapitulatif clair de la commande.',
-    protocol: 'Accord bilatéral & modalités fixées',
-    actors: 'Acheteur ↔ Vendeur',
-    guarantee: 'Conditions claires et prévisibles',
+    desc: 'Buyer and seller agree on the product, pricing, and fulfillment timeline. Dinari generates a clear, binding transaction summary.',
+    protocol: 'Bilateral Agreement & Locked Terms',
+    actors: 'Buyer ↔ Seller',
+    guarantee: 'Deterministic Terms',
     codeEvent: 'order.created',
-    executionStatus: 'Commande enregistrée',
+    executionStatus: 'Order Created & Recorded',
     specs: [
-      { label: 'Protocole', val: 'Accord de commande' },
-      { label: 'Acteurs', val: 'Acheteur ↔ Vendeur' },
-      { label: 'Garantie', val: 'Conditions prévisibles' },
+      { label: 'Protocole', val: 'Order Terms' },
+      { label: 'Parties', val: 'Buyer ↔ Seller' },
+      { label: 'Garantie', val: 'Deterministic Terms' },
     ],
     jsonPayload: `{
   "event": "order.created",
   "order_id": "ORD-DZ-2026-8891",
-  "phase": "01_COMMANDE",
+  "phase": "01_ORDER",
   "parties": {
     "buyer": "usr_dz_9410",
     "seller": "mkt_dz_0028"
@@ -572,27 +561,27 @@ const cycleSteps = [
   "terms": {
     "amount": 25000,
     "currency": "DZD",
-    "inspection_window": "48h après livraison"
+    "inspection_window": "48h post-delivery"
   }
 }`,
   },
   {
     num: '02',
-    phase: 'ÉTAPE 02',
-    stepName: 'SÉCURISER',
-    title: 'Séquestrer les fonds',
-    tag: 'SÉQUESTRE SÉCURISÉ',
+    phase: 'STEP 02',
+    stepName: 'LOCK ESCROW',
+    title: 'Lock Escrow Funds',
+    tag: 'ESCROW SÉCURISÉ',
     icon: Lock,
-    desc: 'Le montant est provisionné et conservé sous séquestre. Le vendeur a la certitude que les fonds sont réservés avant de procéder à l’expédition.',
-    protocol: 'Séquestre conditionnel Dinari',
-    actors: 'Dinari ↔ Acheteur',
-    guarantee: 'Paiement garanti et isolé',
+    desc: 'Funds are provisioned and held safely in escrow. The seller has irrevocable certainty that payment is secured before shipping.',
+    protocol: 'Dinari Conditional Escrow',
+    actors: 'Dinari ↔ Buyer',
+    guarantee: 'Isolated Fiduciary Guarantee',
     codeEvent: 'escrow.funds_held',
-    executionStatus: 'Fonds protégés sous séquestre',
+    executionStatus: 'Funds Locked in Escrow',
     specs: [
-      { label: 'Protocole', val: 'Séquestre Dinari' },
-      { label: 'Acteurs', val: 'Dinari ↔ Acheteur' },
-      { label: 'Garantie', val: 'Paiement réservé' },
+      { label: 'Protocole', val: 'Dinari Escrow' },
+      { label: 'Parties', val: 'Dinari ↔ Buyer' },
+      { label: 'Garantie', val: 'Payment Locked' },
     ],
     jsonPayload: `{
   "event": "escrow.funds_held",
@@ -606,48 +595,48 @@ const cycleSteps = [
   },
   {
     num: '03',
-    phase: 'ÉTAPE 03',
-    stepName: 'LIVRER',
-    title: 'Expédier avec suivi',
-    tag: 'ACHEMINEMENT TRANSPARENT',
+    phase: 'STEP 03',
+    stepName: 'DISPATCH',
+    title: 'Tracked Dispatch',
+    tag: 'TRACKED LOGISTICS',
     icon: Truck,
-    desc: 'Le transporteur achemine le colis avec suivi synchronisé. Les deux parties peuvent consulter la progression de la livraison en temps réel.',
-    protocol: 'Suivi logistique synchronisé',
-    actors: 'Transporteur ↔ Destinataire',
-    guarantee: 'Traçabilité de livraison',
+    desc: 'Carrier transports the parcel with continuous webhook tracking. Both parties monitor transit status in real time.',
+    protocol: 'Synchronized Carrier Telemetry',
+    actors: 'Carrier ↔ Destinataire',
+    guarantee: 'Verified Real-Time Tracking',
     codeEvent: 'shipment.in_transit',
-    executionStatus: 'En cours d’acheminement',
+    executionStatus: 'Out for Delivery',
     specs: [
-      { label: 'Protocole', val: 'Suivi colis' },
-      { label: 'Acteurs', val: 'Transporteur ↔ Destinataire' },
-      { label: 'Garantie', val: 'Traçabilité temps réel' },
+      { label: 'Protocole', val: 'Carrier Telemetry' },
+      { label: 'Acteurs', val: 'Carrier ↔ Destinataire' },
+      { label: 'Garantie', val: 'Real-Time Tracking' },
     ],
     jsonPayload: `{
   "event": "shipment.in_transit",
   "order_id": "ORD-DZ-2026-8891",
   "phase": "03_EXPEDITION",
-  "carrier": "service_livraison",
+  "carrier": "express_logistics",
   "tracking_code": "DZ-781920-TR",
   "status": "out_for_delivery"
 }`,
   },
   {
     num: '04',
-    phase: 'ÉTAPE 04',
-    stepName: 'VALIDER',
-    title: 'Inspecter & confirmer',
-    tag: 'RÉCEPTION & CONTRÔLE',
+    phase: 'STEP 04',
+    stepName: 'INSPECT',
+    title: 'Inspect & Confirm',
+    tag: 'HANDOVER & INSPECTION',
     icon: CheckCircle2,
-    desc: 'L’acheteur reçoit le colis, examine la conformité du produit par rapport à la commande et confirme la réception pour autoriser le déblocage.',
-    protocol: 'Confirmation de réception acheteur',
-    actors: 'Acheteur ↔ Dinari',
-    guarantee: 'Droit d’inspection respecté',
+    desc: 'Buyer receives the parcel, inspects product conformity, and verifies delivery with a secret OTP code to trigger release.',
+    protocol: 'Authenticated Buyer Receipt (OTP)',
+    actors: 'Buyer ↔ Dinari',
+    guarantee: 'Enforced Inspection Window',
     codeEvent: 'order.buyer_confirmed',
-    executionStatus: 'Réception validée avec succès',
+    executionStatus: 'Receipt Validated',
     specs: [
-      { label: 'Protocole', val: 'Validation réception' },
-      { label: 'Acteurs', val: 'Acheteur ↔ Dinari' },
-      { label: 'Garantie', val: 'Inspection conforme' },
+      { label: 'Protocole', val: 'Delivery Verification' },
+      { label: 'Parties', val: 'Buyer ↔ Dinari' },
+      { label: 'Garantie', val: 'Inspection Passed' },
     ],
     jsonPayload: `{
   "event": "order.buyer_confirmed",
@@ -659,21 +648,21 @@ const cycleSteps = [
   },
   {
     num: '05',
-    phase: 'ÉTAPE 05',
-    stepName: 'RÉGLER',
-    title: 'Débloquer & clôturer',
-    tag: 'RÈGLEMENT MARCHAND',
+    phase: 'STEP 05',
+    stepName: 'SETTLE',
+    title: 'Release & Settle',
+    tag: 'MERCHANT PAYOUT',
     icon: BadgeCheck,
-    desc: 'Dès validation de la réception, le séquestre est levé et les fonds sont immédiatement transférés vers le solde disponible du vendeur.',
-    protocol: 'Règlement immédiat & reçu officiel',
-    actors: 'Dinari ↔ Vendeur',
-    guarantee: 'Règlement irrévocable',
+    desc: 'Upon verified delivery confirmation, escrow is instantly lifted and net funds are credited to the seller available balance.',
+    protocol: 'Settlement immédiat & reçu officiel',
+    actors: 'Dinari ↔ Seller',
+    guarantee: 'Settlement irrévocable',
     codeEvent: 'settlement.completed',
-    executionStatus: 'Transaction clôturée avec succès',
+    executionStatus: 'Transaction Settled Successfully',
     specs: [
-      { label: 'Protocole', val: 'Règlement' },
-      { label: 'Acteurs', val: 'Dinari ↔ Vendeur' },
-      { label: 'Garantie', val: 'Paiement débloqué' },
+      { label: 'Protocole', val: 'Settlement' },
+      { label: 'Parties', val: 'Dinari ↔ Seller' },
+      { label: 'Garantie', val: 'Disbursed Payout' },
     ],
     jsonPayload: `{
   "event": "settlement.completed",
@@ -731,17 +720,17 @@ export default function Page() {
       <div className="nav-inner">
         <Brand />
         <div id="primary-navigation" className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
-          <a href="#produit" onClick={() => setMenuOpen(false)}>Produit</a>
+          <a href="#produit" onClick={() => setMenuOpen(false)}>Product</a>
           <a href="#engine" onClick={() => setMenuOpen(false)}>Dinari Engine</a>
-          <a href="#fonctionnement" onClick={() => setMenuOpen(false)}>Comment ça marche</a>
-          <a href="#securite" onClick={() => setMenuOpen(false)}>Sécurité</a>
+          <a href="#fonctionnement" onClick={() => setMenuOpen(false)}>How It Works</a>
+          <a href="#securite" onClick={() => setMenuOpen(false)}>Security</a>
           <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
-          <a className="mobile-cta" href="#download" onClick={() => setMenuOpen(false)}>Télécharger l’application</a>
+          <a className="mobile-cta" href="#download" onClick={() => setMenuOpen(false)}>Download App</a>
         </div>
         <div className="nav-actions">
-          <a className="nav-secondary" href="/engine">Explorer Engine <ArrowUpRight /></a>
-          <a className="button button-gold nav-cta" href="#download">Télécharger l’app</a>
-          <button type="button" className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="primary-navigation" aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}>
+          <a className="nav-secondary" href="/engine">Explore Engine <ArrowUpRight /></a>
+          <a className="button button-gold nav-cta" href="#download">Download App</a>
+          <button type="button" className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="primary-navigation" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
             {menuOpen ? <X /> : <Menu />}
           </button>
         </div>
@@ -756,7 +745,7 @@ export default function Page() {
       <div className="container hero-content">
         <div className="hero-copy">
           <div className="kicker">
-            <span /> WALLET DIGITAL &amp; TRANSACTION PROTECTION
+            <span /> DIGITAL WALLET &amp; TRANSACTION PROTECTION
           </div>
           <h1>
             Everyday Finance.<br />
@@ -765,10 +754,10 @@ export default function Page() {
           </h1>
           <div className="hero-buttons">
             <a className="button button-gold hero-btn-main" href="#fonctionnement">
-              <span>Découvrir Dinari</span> <ArrowRight />
+              <span>Discover Dinari</span> <ArrowRight />
             </a>
             <a className="button button-navy hero-btn-sub" href="#download">
-              <span>Télécharger l’application</span> <Download />
+              <span>Download App</span> <Download />
             </a>
           </div>
         </div>
@@ -777,15 +766,15 @@ export default function Page() {
           <div className="visual-label label-top">
             <div className="visual-label-head">
               <span className="pulse" />
-              <span>TRANSACTIONS SÉCURISÉES</span>
+              <span>PROTECTED TRANSACTIONS</span>
             </div>
             <div className="visual-label-body">
-              <strong>SÉQUESTRE</strong>
-              <small>ACTIF</small>
+              <strong>ESCROW</strong>
+              <small>ACTIVE</small>
             </div>
             <div className="visual-label-sub">
               <ShieldCheck className="w-3 h-3 visual-sub-icon" />
-              <span>Fonds protégés</span>
+              <span>Protected Funds</span>
             </div>
           </div>
           <PhoneMockup />
@@ -796,8 +785,8 @@ export default function Page() {
               <CircleCheck />
             </div>
             <div className="chip-content">
-              <strong>Transfert P2P instantané</strong>
-              <small>Sécurisé · Reçu numérique</small>
+              <strong>Instant P2P Transfer</strong>
+              <small>Protected · Digital Receipt</small>
             </div>
           </div>
 
@@ -805,7 +794,7 @@ export default function Page() {
           <div className="floating-chip chip-two">
             <div className="chip-header-line">
               <Wallet className="chip-wallet-icon" />
-              <span>SOLDE DU WALLET</span>
+              <span>WALLET BALANCE</span>
             </div>
             <div className="chip-amount-row">
               <span className="chip-line" />
@@ -814,7 +803,7 @@ export default function Page() {
             </div>
             <div className="chip-escrow-pill">
               <Lock className="w-3 h-3 chip-gold-icon" />
-              <span>Transaction sous séquestre</span>
+              <span>Held in Escrow</span>
             </div>
           </div>
 
@@ -830,14 +819,14 @@ export default function Page() {
         <div className="section-head centered" style={{ marginBottom: '32px' }}>
           <div className="diagram-sequence-tag">
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>SÉQUENCE DE SÉQUESTRE &amp; CONFIANCE</span>
+            <span>ESCROW &amp; TRUST WORKFLOW</span>
           </div>
           <h2>
-            La confiance en ligne,<br />
-            <span>simple comme un workflow.</span>
+            Online trust,<br />
+            <span>simple as a workflow.</span>
           </h2>
           <p>
-            Ni l'acheteur ni le vendeur ne prennent de risque. Les fonds sont protégés et débloqués uniquement sur validation.
+            Neither buyer nor seller takes a risk. Funds are secured and only released upon verified inspection.
           </p>
         </div>
 
@@ -852,8 +841,8 @@ export default function Page() {
                     <FileText />
                   </div>
                   <div className="diagram-node-text">
-                    <strong>01. Accord de Commande</strong>
-                    <span>Termes, montant et détails convenus entre les deux parties</span>
+                    <strong>01. Order Agreement</strong>
+                    <span>Agreed terms, item details, and payout rules between both parties</span>
                   </div>
                 </div>
               </div>
@@ -861,7 +850,7 @@ export default function Page() {
 
             {/* Connecting line */}
             <div className="diagram-connector-label">
-              <span>Flux d'engagement bilatéral</span>
+              <span>Bilateral commitment flow</span>
               <ArrowDown className="w-3.5 h-3.5 text-muted" />
             </div>
 
@@ -874,8 +863,8 @@ export default function Page() {
                     <Wallet />
                   </div>
                   <div className="diagram-node-text">
-                    <strong>Acheteur : Provision Sécurisée</strong>
-                    <span>Paiement consigné sous séquestre Dinari (Fonds protégés)</span>
+                    <strong>Buyer: Secured Payment</strong>
+                    <span>Secured in Dinari Escrow (Protected Funds)</span>
                   </div>
                 </div>
               </div>
@@ -887,8 +876,8 @@ export default function Page() {
                     <Truck />
                   </div>
                   <div className="diagram-node-text">
-                    <strong>Vendeur : Expédition Confiante</strong>
-                    <span>Envoi du colis avec certitude que l'argent est déjà réservé</span>
+                    <strong>Seller: Confident Shipping</strong>
+                    <span>Dispatches package knowing settlement funds are already locked</span>
                   </div>
                 </div>
               </div>
@@ -898,7 +887,7 @@ export default function Page() {
             <div className="diagram-wait-row">
               <div className="diagram-condition-pill">
                 <span className="pulse-dot-amber" />
-                <span>En attente de réception physique &amp; inspection du colis</span>
+                <span>Awaiting physical delivery &amp; product inspection</span>
               </div>
             </div>
 
@@ -908,20 +897,20 @@ export default function Page() {
               <div className="diagram-fallback-card">
                 <div className="diagram-fallback-head">
                   <Scale />
-                  <span>Si Produit Non Conforme (Protection)</span>
+                  <span>If Non-Compliant or Damaged (Protection)</span>
                 </div>
                 <div className="diagram-fallback-items">
                   <div className="diagram-fallback-row">
-                    <span>Signalement immédiat</span>
-                    <small>Délai d'inspection</small>
+                    <span>Instant issue report</span>
+                    <small>Inspection window</small>
                   </div>
                   <div className="diagram-fallback-row">
-                    <span>Médiation Dinari équitable</span>
-                    <small>Preuve d'expédition</small>
+                    <span>Fair Dinari mediation</span>
+                    <small>Carrier proof &amp; scan</small>
                   </div>
                   <div className="diagram-fallback-row">
-                    <span>Remboursement intégral de l'acheteur</span>
-                    <small>Fonds restitués</small>
+                    <span>Full buyer refund guarantee</span>
+                    <small>Funds returned</small>
                   </div>
                 </div>
               </div>
@@ -930,20 +919,20 @@ export default function Page() {
               <div className="diagram-sequence-card">
                 <div className="diagram-sequence-head">
                   <CheckCircle2 />
-                  <span>Validation Conforme (Standard Path)</span>
+                  <span>Inspection Confirmed (Standard Path)</span>
                 </div>
                 <div className="diagram-sequence-items">
                   <div className="diagram-seq-row">
-                    <b>Colis réceptionné &amp; inspecté</b>
-                    <small>OTP secret validé</small>
+                    <b>Package received &amp; inspected</b>
+                    <small>Secret OTP / PIN confirmed</small>
                   </div>
                   <div className="diagram-seq-row">
-                    <b>Séquestre instantanément levé</b>
-                    <small>Temps réel</small>
+                    <b>Escrow immediately released</b>
+                    <small>Real-time</small>
                   </div>
                   <div className="diagram-seq-row">
-                    <b>Règlement immédiat au vendeur</b>
-                    <small>Solde DZD crédité</small>
+                    <b>Instant merchant settlement</b>
+                    <small>DZD balance credited</small>
                   </div>
                 </div>
               </div>
@@ -958,18 +947,18 @@ export default function Page() {
       <div className="container">
         <div className="section-head split">
           <div>
-            <div className="kicker"><span /> DÉMONSTRATION INTERACTIVE</div>
-            <h2>Voyez comment<br /><em>Dinari fonctionne.</em></h2>
+            <div className="kicker"><span /> INTERACTIVE SIMULATION</div>
+            <h2>See how<br /><em>Dinari works.</em></h2>
           </div>
-          <p>Une simulation visuelle pas-à-pas du cycle d’une transaction sous séquestre Dinari. Explorez chaque contrôle en temps réel sans engager de fonds réels.</p>
+          <p>A step-by-step interactive walkthrough of a Dinari escrow transaction. Explore each automated validation gate without real funds.</p>
         </div>
 
         <div className="demo-panel">
           {/* Sidebar */}
           <div className="demo-sidebar">
             <div className="demo-caption">
-              <span>CYCLE DE TRANSACTION</span>
-              <span className="demo-badge">6 étapes</span>
+              <span>TRANSACTION LIFECYCLE</span>
+              <span className="demo-badge">6 steps</span>
             </div>
 
             <div className="demo-steps-list">
@@ -1001,7 +990,7 @@ export default function Page() {
                 <ShieldCheck />
                 <div>
                   <strong>Dinari Escrow Engine</strong>
-                  <small>Orchestration 100% automatisée</small>
+                  <small>100% automated orchestration</small>
                 </div>
               </div>
             </div>
@@ -1012,11 +1001,11 @@ export default function Page() {
             <div className="display-top">
               <div className="display-top-title">
                 <span className="display-prompt">&gt;</span>
-                <span>DINARI / SIMULATEUR DE SÉQUESTRE</span>
+                <span>DINARI / SIMULATEUR DE ESCROW</span>
                 <span className="display-id">#TX-2026-DZ</span>
               </div>
               <div className="live-dot">
-                <i /> Simulation en direct
+                <i /> Live Simulation
               </div>
             </div>
 
@@ -1026,7 +1015,7 @@ export default function Page() {
                 <div className="tx-card-header">
                   <div className="tx-card-brand">
                     <ShieldCheck className="tx-brand-icon" />
-                    <span>DINARI SÉQUESTRE</span>
+                    <span>DINARI ESCROW</span>
                   </div>
                   <span className={`tx-status-badge status-${step}`}>
                     <span className="tx-status-dot" />
@@ -1041,7 +1030,7 @@ export default function Page() {
                     <div className="orbit-glow" />
                     <div className="orbit-core">
                       <ShieldCheck />
-                      <small>SÉQUESTRE</small>
+                      <small>ESCROW</small>
                       <strong>{transactionSteps[step].amount}</strong>
                     </div>
                   </div>
@@ -1049,11 +1038,11 @@ export default function Page() {
 
                 <div className="tx-data-grid">
                   <div className="tx-data-item">
-                    <small>État des fonds</small>
+                    <small>Funds Status</small>
                     <strong>{transactionSteps[step].escrow}</strong>
                   </div>
                   <div className="tx-data-item">
-                    <small>Transporteur</small>
+                    <small>Carrier</small>
                     <strong>{transactionSteps[step].carrier}</strong>
                   </div>
                   <div className="tx-data-item">
@@ -1061,8 +1050,8 @@ export default function Page() {
                     <strong>{transactionSteps[step].guarantee}</strong>
                   </div>
                   <div className="tx-data-item">
-                    <small>Règlement</small>
-                    <strong>DZD (Dinar Algérien)</strong>
+                    <small>Settlement</small>
+                    <strong>DZD (Algerian Dinar)</strong>
                   </div>
                 </div>
               </div>
@@ -1084,13 +1073,13 @@ export default function Page() {
                     onClick={() => setShowDemoTechDetails(!showDemoTechDetails)}
                     aria-expanded={showDemoTechDetails}
                   >
-                    <span>{showDemoTechDetails ? 'Masquer les détails techniques' : 'Voir les détails techniques'}</span>
+                    <span>{showDemoTechDetails ? 'Hide Technical Specs' : 'Voir les détails techniques'}</span>
                     {showDemoTechDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                   </button>
                 </div>
 
                 <div className={`display-checkpoints ${!showDemoTechDetails ? 'mobile-hidden' : ''}`}>
-                  <div className="checkpoints-title">CONTRÔLES EXÉCUTÉS À CETTE ÉTAPE :</div>
+                  <div className="checkpoints-title">CHECKS PERFORMED AT THIS STAGE:</div>
                   <ul>
                     {transactionSteps[step].points.map((pt, idx) => (
                       <li key={idx}>
@@ -1109,7 +1098,7 @@ export default function Page() {
                       onClick={() => setStep(Math.max(0, step - 1))}
                       disabled={step === 0}
                     >
-                      Précédent
+                      Previous
                     </button>
                     <button
                       type="button"
@@ -1117,9 +1106,9 @@ export default function Page() {
                       onClick={() => setStep(step === transactionSteps.length - 1 ? 0 : step + 1)}
                     >
                       {step === transactionSteps.length - 1 ? (
-                        <>Recommencer <RotateCcw /></>
+                        <>Restart <RotateCcw /></>
                       ) : (
-                        <>Étape suivante <ArrowRight /></>
+                        <>Next step <ArrowRight /></>
                       )}
                     </button>
                   </div>
@@ -1149,8 +1138,8 @@ export default function Page() {
                 />
               </div>
               <div className="display-progress-meta">
-                <span>Progression : <b>{Math.round(((step + 1) / transactionSteps.length) * 100)}%</b></span>
-                <span><b>{step + 1}</b> sur 6 étapes validées</span>
+                <span>Progress: <b>{Math.round(((step + 1) / transactionSteps.length) * 100)}%</b></span>
+                <span><b>{step + 1}</b> sur 6 steps validées</span>
               </div>
             </div>
           </div>
@@ -1171,8 +1160,8 @@ export default function Page() {
             <div className="app-floating-badge badge-notif">
               <span className="app-badge-dot" />
               <div>
-                <strong>Commande en cours de livraison</strong>
-                <small>Validation à la réception</small>
+                <strong>Order out for delivery</strong>
+                <small>Inspection upon receipt</small>
               </div>
             </div>
 
@@ -1180,8 +1169,8 @@ export default function Page() {
             <div className="app-floating-badge badge-p2p">
               <CheckCircle2 className="badge-check-icon" />
               <div>
-                <small>Transfert P2P instantané</small>
-                <strong>+14 500 DZD (Reçu)</strong>
+                <small>Instant P2P Transfer</small>
+                <strong>+14,500 DZD (Received)</strong>
               </div>
             </div>
 
@@ -1189,8 +1178,8 @@ export default function Page() {
             <div className="app-floating-badge badge-balance">
               <ShieldCheck className="badge-shield-icon" />
               <div>
-                <small>Solde Wallet Digital</small>
-                <strong>51 600 DZD (Sécurisé)</strong>
+                <small>Digital Wallet Balance</small>
+                <strong>51,600 DZD (Secured)</strong>
               </div>
             </div>
           </div>
@@ -1198,10 +1187,10 @@ export default function Page() {
 
         {/* Right: Rich Copy, Feature Value Props, Download Box */}
         <div className="app-copy">
-          <div className="kicker dark"><span /> APPLICATION DINARI</div>
-          <h2>Votre portefeuille.<br /><span>Votre protection.</span></h2>
+          <div className="kicker dark"><span /> DINARI APPLICATION</div>
+          <h2>Your wallet.<br /><span>Your protection.</span></h2>
           <p className="app-lead">
-            Dinari réunit un <strong>wallet digital en dinars algériens (DZD)</strong> et un moteur de protection des transactions. Gérez vos fonds, réglez vos achats en ligne et vendez avec l’assurance que chaque dinar engagé est sous contrôle.
+            Dinari combines an <strong>Algerian Dinar (DZD) digital wallet</strong> with an advanced transaction escrow kernel. Manage your balances, pay for purchases online, and sell with complete confidence that every dinar is protected.
           </p>
 
           {/* Core capabilities */}
@@ -1211,8 +1200,8 @@ export default function Page() {
                 <Wallet />
               </div>
               <div className="app-feat-text">
-                <strong>Wallet en dinars (DZD) & Solde en direct</strong>
-                <span>Rechargez votre portefeuille, visualisez votre solde en temps réel et gardez une visibilité permanente sur vos avoirs.</span>
+                <strong>DZD Digital Wallet & Live Balance</strong>
+                <span>Top up seamlessly via CIB or Edahabia, check balances in real-time, and retain 24/7 visibility over your funds.</span>
               </div>
             </div>
 
@@ -1221,8 +1210,8 @@ export default function Page() {
                 <ShieldCheck />
               </div>
               <div className="app-feat-text">
-                <strong>Transactions sous séquestre</strong>
-                <span>Achetez et vendez l’esprit tranquille : les fonds restent sécurisés jusqu’à la confirmation de livraison et de conformité.</span>
+                <strong>Conditional Escrow Transactions</strong>
+                <span>Buy and sell with peace of mind: payment is held safely until goods are delivered and verified.</span>
               </div>
             </div>
 
@@ -1231,8 +1220,8 @@ export default function Page() {
                 <Repeat />
               </div>
               <div className="app-feat-text">
-                <strong>Transferts P2P entre utilisateurs</strong>
-                <span>Transférez des fonds en quelques clics entre proches et partenaires, sans complexité et avec historique immédiat.</span>
+                <strong>Peer-to-Peer (P2P) Transfers</strong>
+                <span>Send and receive money instantly between users with instant notifications and verifiable receipts.</span>
               </div>
             </div>
 
@@ -1241,8 +1230,8 @@ export default function Page() {
                 <Activity />
               </div>
               <div className="app-feat-text">
-                <strong>Suivi des commandes & Historique clair</strong>
-                <span>Consultez le statut de chaque commande, l’état de vos séquestres et vos reçus d’opérations horodatés.</span>
+                <strong>Order Tracking & Audit History</strong>
+                <span>Track every delivery milestone, active escrow states, and download timestamped digital receipts.</span>
               </div>
             </div>
           </div>
@@ -1252,13 +1241,13 @@ export default function Page() {
             <div className="app-btn-group">
               <a className="button button-navy app-download-btn" href={APK_DOWNLOAD_URL} download="dinari-v1.0.5.apk">
                 <Download className="w-4 h-4" />
-                <span className="desktop-only">Télécharger l’application Android</span>
-                <span className="mobile-only">Télécharger pour Android</span>
+                <span className="desktop-only">Download App Android</span>
+                <span className="mobile-only">Download for Android</span>
                 <ArrowUpRight className="app-btn-arrow desktop-only" />
               </a>
               <a className="app-qr-link desktop-only" href="#download">
                 <QrCode className="w-4 h-4" />
-                <span>Scanner le QR Code</span>
+                <span>Scan QR Code</span>
               </a>
             </div>
 
@@ -1271,7 +1260,7 @@ export default function Page() {
                 aria-expanded={showApkSpecs}
                 style={{ margin: '0 auto' }}
               >
-                <span>{showApkSpecs ? 'Masquer les détails techniques' : 'Détails techniques de l’application'}</span>
+                <span>{showApkSpecs ? 'Hide Technical Specs' : 'Technical App Specs'}</span>
                 {showApkSpecs ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
               </button>
             </div>
@@ -1279,7 +1268,7 @@ export default function Page() {
             {/* Spec & Security Badges Strip */}
             <div className={`app-specs-strip ${!showApkSpecs ? 'mobile-hidden' : ''}`}>
               <div className="app-spec-item">
-                <span className="spec-label">SYSTÈME</span>
+                <span className="spec-label">OS</span>
                 <b>Android 8.0+</b>
               </div>
               <div className="app-spec-item">
@@ -1287,12 +1276,12 @@ export default function Page() {
                 <b>v1.0.5</b>
               </div>
               <div className="app-spec-item">
-                <span className="spec-label">TYPE</span>
+                <span className="spec-label">BUILD</span>
                 <b>arm64-v8a (28.4 Mo)</b>
               </div>
               <div className="app-spec-item">
-                <span className="spec-label">SÉCURITÉ</span>
-                <b className="spec-verified">✓ Vérifié</b>
+                <span className="spec-label">SECURITY</span>
+                <b className="spec-verified">✓ Verified</b>
               </div>
             </div>
           </div>
@@ -1308,7 +1297,7 @@ export default function Page() {
           <div className="engine-intro-col-left">
             <div className="kicker kicker-gold">
               <span className="pulse-dot" />
-              INFRASTRUCTURE B2B &amp; API
+              B2B TRANSACTION INFRASTRUCTURE &amp; API
             </div>
             <h2>
               Dinari<br />
@@ -1316,19 +1305,19 @@ export default function Page() {
             </h2>
             <div className="engine-header-cta">
               <a className="button button-gold-glow" href="/engine">
-                Explorer Dinari Engine <ArrowUpRight />
+                Explore Dinari Engine <ArrowUpRight />
               </a>
               <span className="engine-latency-tag">
-                <span className="latency-indicator" /> Infrastructure programmable
+                <span className="latency-indicator" /> Programmable Infrastructure
               </span>
             </div>
           </div>
           <div className="engine-intro-col-right">
             <p className="engine-lead">
-              L’infrastructure de confiance pour les plateformes digitales.
+              The programmable escrow and trust infrastructure for digital commerce.
             </p>
             <p className="engine-description">
-              Dinari Engine permet aux marketplaces, sites e-commerce et entreprises d’intégrer des workflows de séquestre, de contrôle et de règlement dans leurs propres produits grâce à une API programmable.
+              Dinari Engine enables marketplaces, platforms, and fintechs to embed programmatic escrow, automated inspection, and split-settlement directly via unified APIs.
             </p>
             
             {/* Architectural Positioning Callout */}
@@ -1337,9 +1326,9 @@ export default function Page() {
                 <span className="not-symbol">≠</span>
               </div>
               <div className="positioning-copy">
-                <b>Une infrastructure d’orchestration de confiance dédiée aux plateformes.</b>
+                <b>Dedicated transaction orchestration infrastructure for platforms.</b>
                 <p>
-                  Intégrez la réservation, le déblocage conditionnel et le suivi d’acheminement directement dans vos systèmes existants.
+                  Embed fund locks, multi-party releases, and logistics synchronization into your existing software stack.
                 </p>
               </div>
             </div>
@@ -1352,36 +1341,36 @@ export default function Page() {
           <div className="arch-column clients">
             <div className="arch-column-header">
               <span className="arch-tier-num">01</span>
-              <span className="arch-label">SOURCES &amp; APPLICATIONS</span>
+              <span className="arch-label">CLIENT SOURCES &amp; APPS</span>
             </div>
             <div className="arch-boxes">
               <div className="arch-box">
                 <div className="arch-box-icon"><Smartphone /></div>
                 <div className="arch-box-text">
                   <b>Dinari Mobile</b>
-                  <small>App iOS &amp; Android acheteurs/vendeurs</small>
+                  <small>iOS &amp; Android consumer app</small>
                 </div>
               </div>
               <div className="arch-box">
                 <div className="arch-box-icon"><Code2 /></div>
                 <div className="arch-box-text">
-                  <b>Votre Marketplace</b>
-                  <small>API REST &amp; Webhooks marchands</small>
+                  <b>Your Marketplace</b>
+                  <small>REST APIs &amp; Merchant Webhooks</small>
                 </div>
               </div>
               <div className="arch-box">
                 <div className="arch-box-icon"><Truck /></div>
                 <div className="arch-box-text">
-                  <b>Réseau Logistique</b>
-                  <small>Tracking colis &amp; preuve de remise</small>
+                  <b>Logistics Carriers</b>
+                  <small>Tracking events &amp; proof-of-delivery</small>
                 </div>
               </div>
             </div>
-            <div className="arch-column-foot">Requêtes signées HTTPS / TLS 1.3</div>
+            <div className="arch-column-foot">Signed requests HTTPS / TLS 1.3</div>
           </div>
 
           {/* Left Connector (animated pulse toward Engine) */}
-          <div className="arch-connector" title="Flux de requêtes">
+          <div className="arch-connector" title="Request flow">
             <div className="connector-line">
               <span className="connector-particle" />
             </div>
@@ -1396,10 +1385,10 @@ export default function Page() {
               <div className="engine-brand-pill">
                 <span className="engine-pulse" />
                 <span className="gold-label">DINARI ENGINE</span>
-                <span className="engine-chip-role">KERNEL D’ORCHESTRATION</span>
+                <span className="engine-chip-role">ORCHESTRATION KERNEL</span>
               </div>
               <span className="engine-status-pill">
-                <span className="engine-status-dot" /> SYSTÈME OPÉRATIONNEL · v1.4
+                <span className="engine-status-dot" /> OS OPÉRATIONNEL · v1.4
               </span>
             </div>
 
@@ -1429,7 +1418,7 @@ export default function Page() {
             <div className="arch-detail">
               <div className="arch-detail-header">
                 <div className="arch-detail-title-group">
-                  <span className="arch-detail-badge">PILIER ACTIF · 0{activeArch + 1}</span>
+                  <span className="arch-detail-badge">PILIER ACTIVE · 0{activeArch + 1}</span>
                   <h4>{architectureItems[activeArch]?.title}</h4>
                 </div>
                 <div className="arch-detail-code">
@@ -1439,17 +1428,17 @@ export default function Page() {
               <p className="arch-detail-desc">{architectureItems[activeArch]?.desc}</p>
               <div className="arch-detail-foot">
                 <span className="arch-status-live">
-                  <span className="arch-live-led" /> Traité en temps réel par le Kernel Dinari
+                  <span className="arch-live-led" /> Processed in real-time by Dinari Kernel
                 </span>
                 <a href="/engine" className="arch-detail-link">
-                  Explorer la documentation API <ArrowRight />
+                  Explore API Documentation <ArrowRight />
                 </a>
               </div>
             </div>
           </div>
 
           {/* Right Connector (animated pulse toward Partners) */}
-          <div className="arch-connector" title="Exécution & Règlements">
+          <div className="arch-connector" title="Exécution & Settlements">
             <div className="connector-line">
               <span className="connector-particle" />
             </div>
@@ -1462,32 +1451,32 @@ export default function Page() {
           <div className="arch-column external">
             <div className="arch-column-header">
               <span className="arch-tier-num">03</span>
-              <span className="arch-label">RÉSEAUX &amp; RÈGLEMENTS</span>
+              <span className="arch-label">PAYMENT NETWORKS &amp; SETTLEMENT</span>
             </div>
             <div className="arch-boxes">
               <div className="arch-box">
                 <div className="arch-box-icon"><Network /></div>
                 <div className="arch-box-text">
-                  <b>Réseaux CIB &amp; Edahabia</b>
-                  <small>GIE Monétique, SATIM &amp; Acquéreurs</small>
+                  <b>CIB &amp; Edahabia Networks</b>
+                  <small>GIE Monétique, SATIM &amp; Acquirers</small>
                 </div>
               </div>
               <div className="arch-box">
                 <div className="arch-box-icon"><Server /></div>
                 <div className="arch-box-text">
-                  <b>Comptes Séquestres Dédiés</b>
-                  <small>Banques partenaires agréées</small>
+                  <b>Dedicated Fiduciary Accounts</b>
+                  <small>Licensed Partner Custody Banks</small>
                 </div>
               </div>
               <div className="arch-box">
                 <div className="arch-box-icon"><GitBranch /></div>
                 <div className="arch-box-text">
-                  <b>Compensation &amp; Clôture</b>
-                  <small>Virements finaux &amp; audit légal</small>
+                  <b>Clearing &amp; Reconciliation</b>
+                  <small>Final wire settlement &amp; audit trail</small>
                 </div>
               </div>
             </div>
-            <div className="arch-column-foot">Règlements sécurisés &amp; audités</div>
+            <div className="arch-column-foot">Settlements sécurisés &amp; audités</div>
           </div>
         </div>
 
@@ -1503,7 +1492,7 @@ export default function Page() {
             </h2>
 
             <p className="engine-mobile-lead">
-              L’infrastructure de confiance pour les plateformes digitales.
+              The programmable escrow and trust infrastructure for digital commerce.
             </p>
 
             {/* 6 Key Modules Grid (Compact 2 columns) */}
@@ -1550,7 +1539,7 @@ export default function Page() {
                 aria-expanded={showEngineArchMobile}
                 style={{ margin: '10px auto' }}
               >
-                <span>{showEngineArchMobile ? 'Masquer l’architecture' : 'Voir l’architecture'}</span>
+                <span>{showEngineArchMobile ? 'Hide architecture' : 'View architecture'}</span>
                 {showEngineArchMobile ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
               </button>
             </div>
@@ -1563,11 +1552,11 @@ export default function Page() {
                 </div>
                 <div className="mobile-arch-item">
                   <strong>02. Dinari Engine</strong>
-                  <p>Orchestre les états finis, le séquestre et les webhooks HMAC</p>
+                  <p>Orchestrates finite state machines, escrow locks, and HMAC webhooks</p>
                 </div>
                 <div className="mobile-arch-item">
-                  <strong>03. Réseaux &amp; Règlements</strong>
-                  <p>Comptes séquestres dédiés et canaux de compensation SATIM</p>
+                  <strong>03. Réseaux &amp; Settlements</strong>
+                  <p>Dedicated bank custody accounts and automated clearing channels</p>
                 </div>
               </div>
             )}
@@ -1575,11 +1564,11 @@ export default function Page() {
             {/* Direct Link Actions to Dinari Engine */}
             <div className="engine-mobile-actions">
               <a className="button button-gold-glow engine-mobile-btn-primary" href="/engine">
-                <span>Explorer Dinari Engine</span>
+                <span>Explore Dinari Engine</span>
                 <ArrowUpRight />
               </a>
               <a className="button button-outline-dark engine-mobile-btn-secondary" href="/engine#sandbox">
-                <span>Accéder au Sandbox DZD</span>
+                <span>Access Sandbox DZD</span>
                 <ArrowRight />
               </a>
             </div>
@@ -1595,14 +1584,14 @@ export default function Page() {
         {/* Section Header */}
         <div className="section-head centered light-head eco-head">
           <div className="kicker kicker-gold">
-            <span className="pulse-dot" /> DEUX FACES D’UN MÊME ÉCOSYSTÈME
+            <span className="pulse-dot" /> DEUX FACES D’UN MÊME ÉCOOS
           </div>
           <h2>
-            Dinari est l’écosystème.<br />
-            <em>Engine en est le moteur API.</em>
+            Dinari is the trust platform.<br />
+            <em>Engine is the API kernel.</em>
           </h2>
           <p className="ecosystem-intro">
-            L’application pour vos transactions quotidiennes. L’infrastructure API d’escrow pour vos plateformes.
+            A digital wallet app for daily protected transactions. An API infrastructure for platforms and marketplaces.
           </p>
         </div>
 
@@ -1645,38 +1634,38 @@ export default function Page() {
               <div className="eco-top-row">
                 <div className="eco-pill-badge">
                   <Smartphone className="eco-pill-icon" />
-                  <span>01 · INTERFACE MOBILE</span>
+                  <span>01 · CONSUMER WALLET</span>
                 </div>
-                <span className="eco-target-tag">GRAND PUBLIC &amp; VENDEURS</span>
+                <span className="eco-target-tag">BUYERS &amp; MERCHANTS</span>
               </div>
 
               <div className="eco-brand-title">
                 <h3>Dinari App</h3>
-                <span className="eco-brand-subtitle">L’expérience de transaction au quotidien</span>
+                <span className="eco-brand-subtitle">Everyday protected transactions</span>
               </div>
 
               <p className="eco-desc">
-                L’application intuitive qui protège chaque dinar : séquestre automatique et validation à la livraison.
+                The intuitive consumer app: automatic escrow holds, carrier tracking, and secure delivery OTPs.
               </p>
 
               {/* Micro UI Preview Box */}
               <div className="eco-preview-box">
                 <div className="eco-preview-header">
-                  <span className="eco-preview-title">APPLICATION SÉCURISÉE</span>
-                  <span className="eco-preview-status">● ACTIF</span>
+                  <span className="eco-preview-title">SECURE APPLICATION</span>
+                  <span className="eco-preview-status">● ACTIVE</span>
                 </div>
                 <div className="eco-preview-stats">
                   <div className="eco-stat-item">
-                    <small>SÉQUESTRE</small>
-                    <b>Garanti 100%</b>
+                    <small>ESCROW</small>
+                    <b>100% Guaranteed</b>
                   </div>
                   <div className="eco-stat-item">
                     <small>VALIDATION</small>
-                    <b>Code OTP / QR</b>
+                    <b>OTP / QR PIN</b>
                   </div>
                   <div className="eco-stat-item">
                     <small>WALLET</small>
-                    <b>Recharge instantanée</b>
+                    <b>Instant Top-up</b>
                   </div>
                 </div>
               </div>
@@ -1686,36 +1675,36 @@ export default function Page() {
                 <li>
                   <div className="eco-check-icon"><CheckCircle2 /></div>
                   <div>
-                    <b>Paiement &amp; Vente sous séquestre</b>
-                    <span>Fonds protégés jusqu’à la confirmation de réception.</span>
+                    <b>Protected Buying &amp; Selling</b>
+                    <span>Protected funds held until delivery confirmation.</span>
                   </div>
                 </li>
                 <li>
                   <div className="eco-check-icon"><CheckCircle2 /></div>
                   <div>
-                    <b>Wallet digital algérien (DZD)</b>
-                    <span>Rechargez par CIB, Edahabia ou virement bancaire.</span>
+                    <b>Algerian Dinar (DZD) Digital Wallet</b>
+                    <span>Top up seamlessly via CIB, Edahabia, or bank transfer.</span>
                   </div>
                 </li>
                 <li>
                   <div className="eco-check-icon"><CheckCircle2 /></div>
                   <div>
-                    <b>Suivi des commandes en direct</b>
-                    <span>Statuts transparents et horodatés pour chaque étape.</span>
+                    <b>Real-Time Order Tracking</b>
+                    <span>Transparent, timestamped statuses at every step.</span>
                   </div>
                 </li>
                 <li>
                   <div className="eco-check-icon"><CheckCircle2 /></div>
                   <div>
-                    <b>Historique &amp; Preuves infalsifiables</b>
-                    <span>Reçus officiels et clôture irrévocable de transaction.</span>
+                    <b>Tamper-Proof Audit History</b>
+                    <span>Digital receipts and irrevocable final settlement.</span>
                   </div>
                 </li>
               </ul>
 
               <div className="eco-action-row">
                 <a className="button eco-btn-consumer" href="#download">
-                  Découvrir l’application <ArrowRight />
+                  Discover the App <ArrowRight />
                 </a>
               </div>
             </div>
@@ -1732,15 +1721,15 @@ export default function Page() {
               <div className="hub-center-symbol">
                 <Repeat className="hub-icon" />
               </div>
-              <span className="hub-label">FLUX UNIFIÉ</span>
+              <span className="hub-label">UNIFIED LEDGER</span>
             </div>
 
             <div className="eco-bridge-info">
               <div className="bridge-tag">
                 <Zap className="bridge-tag-icon" />
-                <span>ORCHESTRÉ EN TEMPS RÉEL</span>
+                <span>ORCHESTRATED IN REAL TIME</span>
               </div>
-              <small>Même ledger immuable · Données synchronisées</small>
+              <small>Single immutable ledger · Synchronized state</small>
             </div>
 
             <div className="eco-bridge-line bottom-line">
@@ -1755,18 +1744,18 @@ export default function Page() {
               <div className="eco-top-row">
                 <div className="eco-pill-badge gold">
                   <Code2 className="eco-pill-icon" />
-                  <span>02 · MOTEUR D’INFRASTRUCTURE</span>
+                  <span>02 · INFRASTRUCTURE ENGINE</span>
                 </div>
-                <span className="eco-target-tag gold">ENTREPRISES &amp; PLATEFORMES</span>
+                <span className="eco-target-tag gold">PLATFORMS &amp; ENTERPRISES</span>
               </div>
 
               <div className="eco-brand-title">
                 <h3 className="gold-title">Dinari Engine</h3>
-                <span className="eco-brand-subtitle">La couche programmable d’escrow &amp; ledger</span>
+                <span className="eco-brand-subtitle">Programmable Escrow &amp; Ledger Layer</span>
               </div>
 
               <p className="eco-desc">
-                L’infrastructure API complète pour automatiser la séquestration et rapprocher les flux dans vos logiciels.
+                The complete developer API to orchestrate escrow holds and automate payouts directly inside your software.
               </p>
 
               {/* Micro Code Preview Box */}
@@ -1786,36 +1775,36 @@ export default function Page() {
                 <li>
                   <div className="eco-check-icon gold"><CheckCircle2 /></div>
                   <div>
-                    <b>Smart Escrow &amp; Règles Métier</b>
-                    <span>Verrouillez et libérez les fonds selon vos conditions logistiques.</span>
+                    <b>Smart Escrow &amp; Business Rules</b>
+                    <span>Lock and release funds based on dynamic logistics events.</span>
                   </div>
                 </li>
                 <li>
                   <div className="eco-check-icon gold"><CheckCircle2 /></div>
                   <div>
-                    <b>Ledger multi-parties immuable</b>
-                    <span>Comptabilité en partie double et traçabilité inviolable.</span>
+                    <b>Multi-Party Double-Entry Ledger</b>
+                    <span>Cryptographic audit trails and flawless accounting balance.</span>
                   </div>
                 </li>
                 <li>
                   <div className="eco-check-icon gold"><CheckCircle2 /></div>
                   <div>
-                    <b>Settlement &amp; Rapprochement auto</b>
-                    <span>Ventilation des commissions et clôture bancaire SATIM.</span>
+                    <b>Automated Split-Settlement</b>
+                    <span>Automate platform commission splits and bank disbursements.</span>
                   </div>
                 </li>
                 <li>
                   <div className="eco-check-icon gold"><CheckCircle2 /></div>
                   <div>
-                    <b>Webhooks &amp; Événements signés</b>
-                    <span>Notifications push chiffrées HMAC pour tous vos serveurs.</span>
+                    <b>Signed Webhooks &amp; Events</b>
+                    <span>HMAC-SHA256 event streams delivered to your backend.</span>
                   </div>
                 </li>
               </ul>
 
               <div className="eco-action-row">
                 <a className="button eco-btn-engine" href="/engine">
-                  Explorer la documentation API <ArrowUpRight />
+                  Explore API Documentation <ArrowUpRight />
                 </a>
               </div>
             </div>
@@ -1831,7 +1820,7 @@ export default function Page() {
           {/* Left Column: Developer Value Prop & Tools */}
           <div className="api-copy-col">
             <div className="kicker kicker-teal">
-              <span className="pulse-dot-teal" /> API REST &amp; SDKS DÉVELOPPEUR
+              <span className="pulse-dot-teal" /> REST API &amp; DEVELOPER SDKS
             </div>
             
             <h2 className="api-title">
@@ -1840,7 +1829,7 @@ export default function Page() {
             </h2>
             
             <p className="api-lead">
-              Dinari Engine est conçu comme une couche d’orchestration programmable. Gardez votre banque, vos transporteurs et vos comptes existants : ajoutez un moteur de séquestre, d’automatisation et de réconciliation en quelques lignes de code.
+              Dinari Engine operates as a non-custodial orchestration layer. Keep your existing banking partners and carriers: plug in programmatic escrow, disputes, and automated settlement in minutes.
             </p>
 
             {/* Developer Benefits Grid (4 Key Features) */}
@@ -1848,29 +1837,29 @@ export default function Page() {
               <div className="api-perk-item">
                 <div className="api-perk-icon"><ShieldCheck /></div>
                 <div>
-                  <b>Idempotence native</b>
-                  <p>Clés UUID uniques : aucun double débit ni transaction fantôme possible.</p>
+                  <b>Native Idempotency</b>
+                  <p>UUID idempotency keys: zero duplicate debits or phantom operations.</p>
                 </div>
               </div>
               <div className="api-perk-item">
                 <div className="api-perk-icon"><Zap /></div>
                 <div>
-                  <b>Webhooks signés HMAC</b>
-                  <p>Événements push instantanés à chaque mise à jour de statut ou scan colis.</p>
+                  <b>HMAC-Signed Webhooks</b>
+                  <p>Instant push events on carrier scans, dispute triggers, and releases.</p>
                 </div>
               </div>
               <div className="api-perk-item">
                 <div className="api-perk-icon"><Terminal /></div>
                 <div>
-                  <b>Sandbox DZD instantanée</b>
-                  <p>Testez vos workflows complets avec des numéros de test sans risque.</p>
+                  <b>Instant DZD Sandbox</b>
+                  <p>Simulate end-to-end buyer and seller lifecycles with mock DZD.</p>
                 </div>
               </div>
               <div className="api-perk-item">
                 <div className="api-perk-icon"><Code2 /></div>
                 <div>
-                  <b>SDKs &amp; Spécifications OpenAPI</b>
-                  <p>Bibliothèques prêtes pour Node.js, Python, PHP/Laravel et Go.</p>
+                  <b>SDKs &amp; OpenAPI Specs</b>
+                  <p>Production-ready libraries for Node.js, Python, PHP, and Go.</p>
                 </div>
               </div>
             </div>
@@ -1885,7 +1874,7 @@ export default function Page() {
                 type="button"
                 className="cmd-copy-btn"
                 onClick={() => handleCopy('npm install @dinari/engine-sdk')}
-                title="Copier la commande"
+                title="Copy install command"
               >
                 {copiedCode ? <Check className="text-green" /> : <Copy />}
                 <span>{copiedCode ? 'Copié !' : 'Copier'}</span>
@@ -1895,10 +1884,10 @@ export default function Page() {
             {/* CTA Buttons */}
             <div className="api-actions">
               <a className="button button-navy-glow" href="/engine">
-                Explorer Dinari Engine <ArrowUpRight />
+                Explore Dinari Engine <ArrowUpRight />
               </a>
               <a className="button button-outline-dark" href="/engine#sandbox">
-                Accéder au Sandbox <ArrowRight />
+                Access Sandbox <ArrowRight />
               </a>
             </div>
 
@@ -1918,7 +1907,7 @@ export default function Page() {
                 aria-expanded={showApiCodeMobile}
                 style={{ margin: '0 auto' }}
               >
-                <span>{showApiCodeMobile ? 'Masquer l’exemple API' : 'Voir un exemple API'}</span>
+                <span>{showApiCodeMobile ? 'Hide API Example' : 'View API Example'}</span>
                 {showApiCodeMobile ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
               </button>
             </div>
@@ -1975,7 +1964,7 @@ export default function Page() {
                 <div className="response-drawer-header">
                   <div className="response-status">
                     <span className="response-dot" />
-                    <b>RÉPONSE JSON DU SERVEUR</b>
+                    <b>SERVER JSON RESPONSE</b>
                   </div>
                   <span className="response-latency-badge">
                     {apiCodeExamples[activeApiTab].status}
@@ -1989,7 +1978,7 @@ export default function Page() {
               {/* Console Footer */}
               <div className="console-window-foot">
                 <span className="console-status-live">
-                  <span className="console-pulse" /> Sandbox Dinari DZD · Environnement actif
+                  <span className="console-pulse" /> Dinari DZD Sandbox · Active Environment
                 </span>
                 <span className="console-version-tag">Engine v1.4 REST</span>
               </div>
@@ -2006,19 +1995,19 @@ export default function Page() {
         <div className="section-head split trust-head">
           <div>
             <div className="kicker kicker-teal">
-              <span className="pulse-dot-teal" /> SÉCURITÉ &amp; TRANSPARENCE
+              <span className="pulse-dot-teal" /> SECURITY &amp; TRANSPARENCY
             </div>
             <h2>
-              La confiance ne doit<br />
-              <span className="trust-gradient-text">pas être invisible.</span>
+              Trust shouldn’t be<br />
+              <span className="trust-gradient-text">a black box.</span>
             </h2>
           </div>
           <div className="trust-head-copy">
             <p>
-              La confiance ne se décrète pas : elle repose sur des étapes compréhensibles, des contrôles d’accès rigoureux et une traçabilité consultable à chaque instant.
+              Trust is built through verifiable rules, cryptographic access controls, and transparent transaction state machines at every stage.
             </p>
             <div className="trust-live-pill">
-              <span className="live-ping-dot" /> Traçabilité active des transactions
+              <span className="live-ping-dot" /> Active Transaction State Machine
             </div>
           </div>
         </div>
@@ -2070,7 +2059,7 @@ export default function Page() {
             aria-expanded={showAllSecurityMobile}
             style={{ margin: '0 auto' }}
           >
-            <span>{showAllSecurityMobile ? 'Masquer les mesures complémentaires' : 'Voir toutes les mesures de sécurité'}</span>
+            <span>{showAllSecurityMobile ? 'Hide extra security items' : 'View all security controls'}</span>
             {showAllSecurityMobile ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
         </div>
@@ -2080,29 +2069,29 @@ export default function Page() {
           <div className="assurance-item">
             <div className="assurance-icon"><ShieldCheck /></div>
             <div>
-              <b>Séquestre Transactionnel</b>
-              <span>Montants réservés jusqu’à la confirmation de livraison</span>
+              <b>Protected Escrow</b>
+              <span>Funds locked until delivery is formally verified</span>
             </div>
           </div>
           <div className="assurance-item">
             <div className="assurance-icon"><Lock /></div>
             <div>
-              <b>Chiffrement des Communications</b>
-              <span>Échanges sécurisés via des protocoles de chiffrement éprouvés</span>
+              <b>TLS 1.3 Encryption</b>
+              <span>All network requests protected with modern cryptographic ciphers</span>
             </div>
           </div>
           <div className="assurance-item">
             <div className="assurance-icon"><Repeat /></div>
             <div>
-              <b>Idempotence &amp; Fiabilité</b>
-              <span>Protection native contre les doubles débits et répétitions accidentelles</span>
+              <b>Deterministic Idempotency</b>
+              <span>Guaranteed duplicate protection across all write endpoints</span>
             </div>
           </div>
           <div className="assurance-item">
             <div className="assurance-icon"><Scale /></div>
             <div>
-              <b>Processus de Médiation</b>
-              <span>Gestion équitable des réclamations en cas de non-conformité</span>
+              <b>Arbitration Process</b>
+              <span>Balanced dispute mediation backed by verifiable carrier records</span>
             </div>
           </div>
         </div>
@@ -2116,19 +2105,19 @@ export default function Page() {
         <div className="section-head split cycle-head">
           <div>
             <div className="kicker kicker-teal">
-              <span className="pulse-dot-teal" /> WORKFLOW DE SÉQUESTRE
+              <span className="pulse-dot-teal" /> WORKFLOW DE ESCROW
             </div>
             <h2>
-              Simple à comprendre.<br />
-              <span className="cycle-gradient-text">Rigoureux à exécuter.</span>
+              Intuitive for users.<br />
+              <span className="cycle-gradient-text">Rigorous in execution.</span>
             </h2>
           </div>
           <div className="cycle-head-copy">
             <p>
-              Pour l’acheteur comme pour le vendeur, le parcours suit 5 étapes claires. Chaque étape protège les deux parties et garantit que les conditions sont remplies avant tout déblocage.
+              A simple 5-step transaction lifecycle for both parties. Every milestone guarantees requirements are met before settlement occurs.
             </p>
             <div className="cycle-live-pill">
-              <span className="live-ping-dot" /> Workflow actif
+              <span className="live-ping-dot" /> Active Lifecycle
             </div>
           </div>
         </div>
@@ -2220,7 +2209,7 @@ export default function Page() {
           <div className="inspector-console-head">
             <div className="inspector-console-title">
               <span className="console-radar-dot" />
-              <b>INSPECTEUR DE TRANSACTION · ÉTAPE {cycleSteps[activeCycleStep].num} / 05</b>
+              <b>TRANSACTION INSPECTOR · STEP {cycleSteps[activeCycleStep].num} / 05</b>
               <span className="inspector-phase-tag">{cycleSteps[activeCycleStep].stepName}</span>
             </div>
             <div className="inspector-controls">
@@ -2232,15 +2221,15 @@ export default function Page() {
                 aria-label="Étape précédente"
               >
                 <ArrowLeft />
-                <span>Précédent</span>
+                <span>Previous</span>
               </button>
               <button
                 type="button"
                 className="inspector-nav-btn next-btn"
                 onClick={() => setActiveCycleStep((prev) => (prev + 1) % cycleSteps.length)}
-                aria-label="Étape suivante"
+                aria-label="Next step"
               >
-                <span>{activeCycleStep === cycleSteps.length - 1 ? 'Recommencer le cycle' : 'Étape suivante'}</span>
+                <span>{activeCycleStep === cycleSteps.length - 1 ? 'Restart le cycle' : 'Next step'}</span>
                 <ArrowRight />
               </button>
             </div>
@@ -2263,21 +2252,21 @@ export default function Page() {
                 <div className="inspector-check-item">
                   <div className="check-icon"><CheckCircle2 /></div>
                   <div>
-                    <b>Protocole clair</b>
+                    <b>Protocol Gate</b>
                     <span>{cycleSteps[activeCycleStep].protocol}</span>
                   </div>
                 </div>
                 <div className="inspector-check-item">
                   <div className="check-icon"><ShieldCheck /></div>
                   <div>
-                    <b>Garantie de transaction</b>
+                    <b>Transaction Guarantee</b>
                     <span>{cycleSteps[activeCycleStep].guarantee}</span>
                   </div>
                 </div>
                 <div className="inspector-check-item">
                   <div className="check-icon"><BadgeCheck /></div>
                   <div>
-                    <b>Acteurs concernés</b>
+                    <b>Involved Parties</b>
                     <span>{cycleSteps[activeCycleStep].actors}</span>
                   </div>
                 </div>
@@ -2293,7 +2282,7 @@ export default function Page() {
                 aria-expanded={showCycleDataMobile}
                 style={{ margin: '0 auto' }}
               >
-                <span>{showCycleDataMobile ? 'Masquer les données techniques' : 'Voir les données techniques'}</span>
+                <span>{showCycleDataMobile ? 'Hide technical data' : 'View technical data'}</span>
                 {showCycleDataMobile ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
               </button>
             </div>
@@ -2322,9 +2311,9 @@ export default function Page() {
               </pre>
               <div className="code-pane-foot">
                 <span className="code-foot-hash">
-                  <CheckCircle2 /> Événement transactionnel horodaté
+                  <CheckCircle2 /> Timestamped Transaction Event
                 </span>
-                <span className="code-foot-state">Statut vérifié</span>
+                <span className="code-foot-state">Verified State</span>
               </div>
             </div>
           </div>
@@ -2335,22 +2324,22 @@ export default function Page() {
           <div className="ribbon-card">
             <div className="ribbon-icon"><ShieldCheck /></div>
             <div>
-              <b>Séquence d’étapes obligatoire</b>
-              <p>Aucun raccourci possible : les fonds ne peuvent pas être débloqués sans confirmation de la livraison.</p>
+              <b>Strict Sequential Gates</b>
+              <p>No shortcuts: funds cannot be unlocked without authenticated proof of delivery.</p>
             </div>
           </div>
           <div className="ribbon-card">
             <div className="ribbon-icon"><Lock /></div>
             <div>
-              <b>Séquestre neutre garanti</b>
-              <p>L’acheteur a l’assurance d’inspecter avant paiement ; le vendeur sait que l’argent est déjà consigné.</p>
+              <b>Neutral Fiduciary Hold</b>
+              <p>Buyers inspect goods before disbursement; sellers ship knowing payment is reserved.</p>
             </div>
           </div>
           <div className="ribbon-card">
             <div className="ribbon-icon"><Scale /></div>
             <div>
-              <b>Résolution équitable</b>
-              <p>En cas d’anomalie ou de retour colis, le processus de médiation Dinari intervient sur la base des preuves d’expédition.</p>
+              <b>Fair Dispute Mediation</b>
+              <p>In case of logistics or product issues, Dinari arbitrates using verifiable carrier logs.</p>
             </div>
           </div>
         </div>
@@ -2369,10 +2358,10 @@ export default function Page() {
           {/* Top Pill / Status Ribbon */}
           <div className="download-top-ribbon">
             <div className="download-badge-official">
-              <span className="live-ping-gold" /> DISTRIBUTION MOBILE OFFICIELLE
+              <span className="live-ping-gold" /> OFFICIAL MOBILE RELEASE
             </div>
             <div className="download-release-meta">
-              <span className="release-status-dot" /> Version 1.0.5 Beta · Signature SHA-256 certifiée
+              <span className="release-status-dot" /> Version 1.0.5 Beta · SHA-256 Signed Binary
             </div>
           </div>
 
@@ -2381,35 +2370,35 @@ export default function Page() {
             {/* Left Column: Value Prop, Specs & CTAs */}
             <div className="download-content-col">
               <h2 className="download-title">
-                Télécharger<br />
+                Download<br />
                 <em>Dinari Mobile.</em>
               </h2>
 
               <p className="download-description">
-                L’expérience séquestre complète et l’orchestration financière dans votre poche. Suivez vos commandes en direct, validez les remises physiques par OTP secret et protégez chaque transaction.
+                The complete transaction protection experience in your pocket. Track deliveries live, confirm handoffs with secret OTPs, and protect every dinar.
               </p>
 
               {/* 4 Technical Specs Chips */}
               <div className="download-specs-grid">
                 <div className="spec-card">
-                  <span className="spec-head">OS COMPATIBLE</span>
+                  <span className="spec-head">COMPATIBILITY</span>
                   <b>Android 8.0+</b>
                   <small>arm64-v8a</small>
                 </div>
                 <div className="spec-card">
-                  <span className="spec-head">TAILLE FICHIER</span>
+                  <span className="spec-head">FILE SIZE</span>
                   <b>28.4 Mo</b>
-                  <small>Optimisé 4G / 5G</small>
+                  <small>Optimized 4G / 5G</small>
                 </div>
                 <div className="spec-card">
                   <span className="spec-head">INSTALLATION</span>
-                  <b>APK Direct</b>
-                  <small>Sans Play Store</small>
+                  <b>Direct APK</b>
+                  <small>Sideload ready</small>
                 </div>
                 <div className="spec-card">
-                  <span className="spec-head">SÉCURITÉ</span>
-                  <b>100% Vérifié</b>
-                  <small>Zéro malware</small>
+                  <span className="spec-head">SECURITY</span>
+                  <b>100% Verified</b>
+                  <small>Zero malware / signed</small>
                 </div>
               </div>
 
@@ -2422,21 +2411,21 @@ export default function Page() {
                 >
                   <Download />
                   <div className="download-btn-text">
-                    <span>Télécharger l’APK Android</span>
-                    <small>Version v1.0.5 · Installation immédiate</small>
+                    <span>Download Android APK</span>
+                    <small>Version v1.0.5 · Instant Install</small>
                   </div>
                 </a>
 
                 <a className="button download-btn-secondary" href="#produit">
                   <Globe />
-                  <span>Accéder à la Web App</span>
+                  <span>Open Web App</span>
                 </a>
               </div>
 
               {/* Safety reassurance note */}
               <div className="download-security-pill">
                 <ShieldCheck />
-                <span>Package officiel certifié Dinari DZ · Mises à jour OTA transparentes</span>
+                <span>Official signed Dinari DZ package · Over-the-air updates</span>
               </div>
             </div>
 
@@ -2446,9 +2435,9 @@ export default function Page() {
                 <div className="qr-station-head">
                   <div className="qr-station-title">
                     <Smartphone />
-                    <b>SCAN CAMERA</b>
+                    <b>CAMERA SCAN</b>
                   </div>
-                  <span className="qr-station-badge">Lien Direct APK</span>
+                  <span className="qr-station-badge">Direct APK Link</span>
                 </div>
 
                 <div className="qr-visual-container">
@@ -2470,8 +2459,8 @@ export default function Page() {
                 </div>
 
                 <div className="qr-station-foot">
-                  <b>Pointez l’appareil photo de votre smartphone</b>
-                  <p>Ou scannez avec Google Lens pour lancer le téléchargement instantané.</p>
+                  <b>Point your smartphone camera</b>
+                  <p>Or scan with Google Lens for an immediate direct download.</p>
                   <div className="qr-devices-tag">
                     Compatible Samsung, Xiaomi, Realme, Oppo, Huawei &amp; Honor
                   </div>
@@ -2485,24 +2474,24 @@ export default function Page() {
             <div className="download-perk-item">
               <div className="perk-icon-box"><Bell /></div>
               <div>
-                <b>Notifications push en direct</b>
-                <p>Alertes instantanées au cantonnement des fonds, au scan transporteur et à la remise du colis.</p>
+                <b>Real-Time Push Alerts</b>
+                <p>Instant notifications upon escrow lock, carrier scans, and delivery handoff.</p>
               </div>
             </div>
 
             <div className="download-perk-item">
               <div className="perk-icon-box"><ShieldCheck /></div>
               <div>
-                <b>Validation bilatérale OTP &amp; QR</b>
-                <p>Le livreur ne peut débloquer les fonds sans votre code secret : l’inspection est garantie.</p>
+                <b>Bilateral OTP &amp; QR Verification</b>
+                <p>Couriers cannot complete delivery without your one-time code: inspection is guaranteed.</p>
               </div>
             </div>
 
             <div className="download-perk-item">
               <div className="perk-icon-box"><Wallet /></div>
               <div>
-                <b>Portefeuille DZD &amp; Cartes CIB</b>
-                <p>Rechargez votre wallet en dinars via Edahabia ou CIB et retirez vers votre compte bancaire.</p>
+                <b>DZD Wallet &amp; CIB Cards</b>
+                <p>Top up via Edahabia or CIB, and disburse to any Algerian bank account.</p>
               </div>
             </div>
           </div>
@@ -2517,16 +2506,16 @@ export default function Page() {
           {/* Left Column: Title & Direct Contact Hub */}
           <div className="faq-left-col">
             <div className="kicker kicker-teal">
-              <span className="pulse-dot-teal" /> BASE DE CONNAISSANCES &amp; SUPPORT
+              <span className="pulse-dot-teal" /> KNOWLEDGE BASE &amp; SUPPORT
             </div>
 
             <h2 className="faq-title">
-              Les réponses<br />
-              <span className="faq-gradient-text">essentielles.</span>
+              Essential<br />
+              <span className="faq-gradient-text">answers.</span>
             </h2>
 
             <p className="faq-subtitle">
-              Une question ne devrait jamais rester sans réponse précise. Retrouvez ici tous les détails sur notre technologie de séquestre, nos garanties et l’intégration de Dinari Engine.
+              Clear, straightforward answers about our escrow mechanisms, legal compliance, and developer integration.
             </p>
 
             {/* Direct Assistance Card */}
@@ -2537,14 +2526,14 @@ export default function Page() {
                 </div>
                 <div>
                   <span className="support-badge-status">
-                    <span className="support-ping-dot" /> ÉQUIPE ACTIVE À ALGER
+                    <span className="support-ping-dot" /> ACTIVE TEAM IN ALGIERS
                   </span>
-                  <b>Besoin d’un échange direct ?</b>
+                  <b>Need direct assistance?</b>
                 </div>
               </div>
 
               <p className="support-card-desc">
-                Notre équipe technique et nos spécialistes de l’arbitrage répondent à toutes vos questions sous 2 heures.
+                Our technical and customer success specialists reply within 2 hours.
               </p>
 
               <div className="support-card-links">
@@ -2552,12 +2541,12 @@ export default function Page() {
                   <Mail />
                   <span>contact@dinari.com</span>
                 </a>
-                <span className="support-hours-tag">Support 7j/7 · 9h - 19h</span>
+                <span className="support-hours-tag">Support 7d/7 · 9am - 7pm</span>
               </div>
 
               <div className="support-card-cta">
                 <a className="button button-gold support-action-btn" href="mailto:contact@dinari.com">
-                  <span>Contacter l’équipe</span>
+                  <span>Contact Support</span>
                   <ArrowUpRight />
                 </a>
               </div>
@@ -2573,7 +2562,7 @@ export default function Page() {
                 className={`faq-filter-btn ${faqCategory === 'all' ? 'active' : ''}`}
                 onClick={() => setFaqCategory('all')}
               >
-                <span>Toutes les questions</span>
+                <span>All Questions</span>
                 <small>8</small>
               </button>
               <button
@@ -2581,7 +2570,7 @@ export default function Page() {
                 className={`faq-filter-btn ${faqCategory === 'escrow' ? 'active' : ''}`}
                 onClick={() => setFaqCategory('escrow')}
               >
-                <span>Séquestre &amp; Particuliers</span>
+                <span>Escrow &amp; Consumers</span>
                 <small>4</small>
               </button>
               <button
@@ -2589,7 +2578,7 @@ export default function Page() {
                 className={`faq-filter-btn ${faqCategory === 'engine' ? 'active' : ''}`}
                 onClick={() => setFaqCategory('engine')}
               >
-                <span>Dinari Engine &amp; API</span>
+                <span>Engine &amp; Developers</span>
                 <small>4</small>
               </button>
             </div>
@@ -2650,16 +2639,16 @@ export default function Page() {
       <div className="container final-cta-container">
         <div className="final-cta-badge">
           <ShieldCheck className="final-cta-badge-icon" />
-          <span>SÉCURISATION DES TRANSACTIONS EN ALGÉRIE</span>
+          <span>TRANSACTION SECURITY FOR ALGERIA</span>
         </div>
 
         <h2 className="final-cta-title">
-          Une nouvelle façon de sécuriser <br />
-          <em>les transactions digitales.</em>
+          A modern foundation for <br />
+          <em>digital commerce trust.</em>
         </h2>
 
         <p className="final-cta-lead">
-          Que vous soyez un acheteur souhaitant commander en toute sérénité, un commerçant voulant garantir ses ventes, ou une marketplace intégrant notre infrastructure : Dinari sécurise vos opérations.
+          Whether you are an individual buying online, a merchant securing receivables, or a marketplace building custom workflows: Dinari protects every transaction.
         </p>
 
         {/* 2 Main Pathways: App vs Engine */}
@@ -2669,8 +2658,8 @@ export default function Page() {
               <Smartphone className="final-btn-icon" />
             </div>
             <div className="final-btn-text">
-              <strong>Découvrir l’application</strong>
-              <small>Pour acheteurs et vendeurs</small>
+              <strong>Discover the App</strong>
+              <small>For buyers &amp; merchants</small>
             </div>
             <ArrowRight className="final-btn-arrow" />
           </a>
@@ -2680,8 +2669,8 @@ export default function Page() {
               <Code2 className="final-btn-icon" />
             </div>
             <div className="final-btn-text">
-              <strong>Explorer Dinari Engine</strong>
-              <small>Pour entreprises et marketplaces</small>
+              <strong>Explore Dinari Engine</strong>
+              <small>For platforms &amp; marketplaces</small>
             </div>
             <ArrowUpRight className="final-btn-arrow" />
           </a>
@@ -2698,7 +2687,7 @@ export default function Page() {
         <div className="footer-v2-status-bar">
           <div className="footer-quick-email">
             <Mail className="footer-quick-email-icon" />
-            <span>Assistance directe :</span>
+            <span>Direct support:</span>
             <a href="mailto:contact@dinari.com" className="footer-email-link">contact@dinari.com</a>
           </div>
         </div>
@@ -2709,12 +2698,12 @@ export default function Page() {
           <div className="footer-col footer-col-brand">
             <Brand />
             <p className="footer-brand-mission">
-              La plateforme de confiance et de sécurisation des transactions pour le commerce digital en Algérie. Protège les acheteurs et garantit aux vendeurs le règlement de leurs commandes.
+              The trust and transaction-protection platform for digital commerce in Algeria. Protecting buyers and guaranteeing merchant settlement.
             </p>
             <div className="footer-contact-box">
               <div className="footer-contact-row">
                 <MapPin className="footer-contact-icon" />
-                <span>Alger, Algérie</span>
+                <span>Algiers, Algeria</span>
               </div>
               <div className="footer-contact-row">
                 <Mail className="footer-contact-icon" />
@@ -2722,7 +2711,7 @@ export default function Page() {
               </div>
               <div className="footer-contact-row">
                 <Activity className="footer-contact-icon" />
-                <span>Support & Médiation client</span>
+                <span>Customer Support & Mediation</span>
               </div>
             </div>
           </div>
@@ -2733,13 +2722,13 @@ export default function Page() {
               className="footer-col-title footer-mobile-toggle" 
               onClick={() => setFooterGroupMobile(footerGroupMobile === 'eco' ? null : 'eco')}
             >
-              <span>Écosystème &amp; Produit</span>
+              <span>Ecosystem &amp; Products</span>
               <ChevronDown className="footer-toggle-chevron mobile-only" />
             </h4>
             <ul className={`footer-link-list ${footerGroupMobile === 'eco' ? 'is-expanded' : ''}`}>
               <li>
                 <a href="#download">
-                  <span>Application Mobile Dinari</span>
+                  <span>Dinari Mobile App</span>
                   <span className="footer-tag-hot">v1.0.5</span>
                 </a>
               </li>
@@ -2750,13 +2739,13 @@ export default function Page() {
                 </a>
               </li>
               <li>
-                <a href="#fonctionnement">Comment ça marche</a>
+                <a href="#fonctionnement">How It Works</a>
               </li>
               <li>
-                <a href="#avantages">Protection Acheteur &amp; Vendeur</a>
+                <a href="#avantages">Buyer &amp; Seller Protection</a>
               </li>
               <li>
-                <a href="#cycle">Cycle de la transaction</a>
+                <a href="#cycle">Transaction Lifecycle</a>
               </li>
             </ul>
           </div>
@@ -2767,36 +2756,36 @@ export default function Page() {
               className="footer-col-title footer-mobile-toggle" 
               onClick={() => setFooterGroupMobile(footerGroupMobile === 'sec' ? null : 'sec')}
             >
-              <span>Sécurité &amp; Confiance</span>
+              <span>Security &amp; Trust</span>
               <ChevronDown className="footer-toggle-chevron mobile-only" />
             </h4>
             <ul className={`footer-link-list ${footerGroupMobile === 'sec' ? 'is-expanded' : ''}`}>
               <li>
                 <a href="#securite">
                   <ShieldCheck className="footer-mini-icon" />
-                  <span>Mécanisme de Séquestre</span>
+                  <span>Escrow Mechanism</span>
                 </a>
               </li>
               <li>
                 <a href="#securite">
                   <Lock className="footer-mini-icon" />
-                  <span>Protection des Opérations</span>
+                  <span>Transaction Security</span>
                 </a>
               </li>
               <li>
                 <a href="#securite">
                   <BadgeCheck className="footer-mini-icon" />
-                  <span>Traçabilité des Livraisons</span>
+                  <span>Delivery Tracking</span>
                 </a>
               </li>
               <li>
                 <a href="#faq">
                   <Scale className="footer-mini-icon" />
-                  <span>Procédure de Résolution</span>
+                  <span>Dispute Resolution</span>
                 </a>
               </li>
               <li>
-                <a href="#securite">Confidentialité des Données</a>
+                <a href="#securite">Data Privacy</a>
               </li>
             </ul>
           </div>
@@ -2807,34 +2796,34 @@ export default function Page() {
               className="footer-col-title footer-mobile-toggle" 
               onClick={() => setFooterGroupMobile(footerGroupMobile === 'dev' ? null : 'dev')}
             >
-              <span>Développeurs &amp; Support</span>
+              <span>Developers &amp; Support</span>
               <ChevronDown className="footer-toggle-chevron mobile-only" />
             </h4>
             <ul className={`footer-link-list ${footerGroupMobile === 'dev' ? 'is-expanded' : ''}`}>
               <li>
                 <a href="/engine#api">
                   <Terminal className="footer-mini-icon" />
-                  <span>Documentation API</span>
+                  <span>API Documentation</span>
                 </a>
               </li>
               <li>
                 <a href="/engine#sandbox">
                   <Code2 className="footer-mini-icon" />
-                  <span>Environnement Test</span>
+                  <span>Sandbox Environment</span>
                 </a>
               </li>
               <li>
-                <a href="#faq">Foire Aux Questions (FAQ)</a>
+                <a href="#faq">Frequently Asked Questions (FAQ)</a>
               </li>
               <li>
                 <a href="mailto:contact@dinari.com">
                   <Mail className="footer-mini-icon" />
-                  <span>Support Technique &amp; B2B</span>
+                  <span>Technical &amp; B2B Support</span>
                 </a>
               </li>
               <li>
                 <a href="mailto:contact@dinari.com">
-                  <span>Échanger avec l’équipe</span>
+                  <span>Talk with our team</span>
                   <ExternalLink className="footer-sub-arrow" />
                 </a>
               </li>
@@ -2845,21 +2834,21 @@ export default function Page() {
         {/* Bottom Bar: Copyright, Legal & Back to Top */}
         <div className="footer-v2-bottom">
           <div className="footer-bottom-copy">
-            © 2026 Dinari. Tous droits réservés. Plateforme de confiance et sécurisation des transactions en Algérie.
+            © 2026 Dinari. All rights reserved. Trusted transaction infrastructure in Algeria.
           </div>
 
           <div className="footer-bottom-links">
-            <a href="#footer">Conditions Générales (CGU)</a>
+            <a href="#footer">Terms of Service</a>
             <span className="footer-sep">•</span>
-            <a href="#footer">Politique de Confidentialité</a>
+            <a href="#footer">Privacy Policy</a>
             <span className="footer-sep">•</span>
-            <a href="#footer">Charte d’Arbitrage</a>
+            <a href="#footer">Arbitration Charter</a>
             <span className="footer-sep">•</span>
             <a href="mailto:contact@dinari.com">contact@dinari.com</a>
           </div>
 
           <a href="#top" className="footer-back-to-top" aria-label="Remonter en haut de la page">
-            <span>Haut de page</span>
+            <span>Back to top</span>
             <ArrowUp className="footer-top-icon" />
           </a>
         </div>

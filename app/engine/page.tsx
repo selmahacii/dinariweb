@@ -42,7 +42,7 @@ const apiEndpoints = [
     method: 'POST',
     path: '/v1/transactions',
     tag: 'SÉQUESTRE',
-    desc: 'Créer et provisionner une transaction sous séquestre conditionnel',
+    desc: 'Create and provision a conditional escrow transaction',
     snippets: {
       ts: `const transaction = await dinari.transactions.create({
   amount: 25000, // DZD
@@ -95,7 +95,7 @@ const apiEndpoints = [
     method: 'GET',
     path: '/v1/transactions/:id',
     tag: 'AUDIT',
-    desc: 'Consulter l’état en temps réel et l’historique des transitions',
+    desc: 'Retrieve real-time transaction state and transition history',
     snippets: {
       ts: `const transaction = await dinari.transactions.retrieve('tx_01H982A7K', {
   includeEvents: true
@@ -125,7 +125,7 @@ const apiEndpoints = [
     method: 'POST',
     path: '/v1/transactions/:id/confirm',
     tag: 'DÉBLOCAGE',
-    desc: 'Valider la réception conforme et autoriser la libération des fonds',
+    desc: 'Validate verified inspection and trigger settlement release',
     snippets: {
       ts: `const confirmation = await dinari.transactions.confirm('tx_01H982A7K', {
   confirmedBy: 'buyer',
@@ -222,13 +222,13 @@ const escrow = await dinari.transactions.create({
 
 // 06 — State Machine Transitions
 const stateMachineSteps = [
-  { state: 'INITIATED', label: 'Initié', desc: 'Commande créée et conditions définies' },
-  { state: 'FUNDED', label: 'Provisionné', desc: 'Paiement effectué par l’acheteur' },
+  { state: 'INITIATED', label: 'Initiated', desc: 'Order created with defined terms' },
+  { state: 'FUNDED', label: 'Funded', desc: 'Payment held in protected escrow' },
   { state: 'HELD', label: 'Séquestré', desc: 'Montant immobilisé sous contrôle Dinari' },
   { state: 'SHIPPED', label: 'Expédié', desc: 'Colis confié au transporteur' },
-  { state: 'DELIVERED', label: 'Livré', desc: 'Réception physique par l’acheteur' },
-  { state: 'CONFIRMED', label: 'Validé', desc: 'Conformité acceptée par l’acheteur' },
-  { state: 'RELEASED', label: 'Réglé', desc: 'Fonds débloqués vers le vendeur' },
+  { state: 'DELIVERED', label: 'Delivered', desc: 'Physical delivery to recipient' },
+  { state: 'CONFIRMED', label: 'Confirmed', desc: 'Inspection approved by buyer (OTP)' },
+  { state: 'RELEASED', label: 'Settled', desc: 'Funds disbursed to merchant balance' },
 ]
 
 // 07 — Security & Engineering Controls
@@ -239,7 +239,7 @@ const securityControls = [
     desc: 'Empêche le double traitement d’une même opération en cas de retry ou d’incident réseau via une clé unique (UUID).',
   },
   {
-    title: 'Webhooks signés HMAC',
+    title: 'Signed Webhooks HMAC',
     tag: 'AUTHENTICITÉ',
     desc: 'Permet à vos serveurs de vérifier l’authenticité et l’intégrité stricte des notifications d’événements reçues.',
   },
@@ -271,7 +271,7 @@ const useCases = [
     title: 'Marketplaces C2C & B2C',
     tag: 'PLACES DE MARCHÉ',
     icon: ShoppingBag,
-    desc: 'Règlement conditionnel entre acheteurs et vendeurs tiers : les fonds sont sécurisés jusqu’à confirmation de la livraison.',
+    desc: 'Conditional settlement between buyers and third-party merchants: funds are secured until authenticated delivery.',
   },
   {
     title: 'E-commerce & DNVB',
@@ -287,7 +287,7 @@ const useCases = [
   },
   {
     title: 'Opérateurs Logistiques',
-    tag: 'LIVRAISON & FULFILLMENT',
+    tag: 'LOGISTICS & FULFILLMENT',
     icon: GitBranch,
     desc: 'Transitions d’état déclenchées directement par les scans d’acheminement et preuves physiques de remise.',
   },
@@ -358,7 +358,7 @@ export default function EnginePage() {
           <div className="engine-nav-actions-v2">
             <a className="engine-nav-back-link" href="/">
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Retour à Dinari</span>
+              <span>Back to Dinari</span>
             </a>
             <a className="engine-nav-cta-minimal" href="#api">
               <span>Explorer l’API</span>
@@ -391,8 +391,8 @@ export default function EnginePage() {
             </div>
 
             <h1 className="engine-hero-h1">
-              Orchestrez vos<br />
-              <em>transactions sous séquestre.</em>
+              Orchestrate your<br />
+              <em>programmable escrow workflows.</em>
             </h1>
 
             <p className="engine-hero-lead">
@@ -400,7 +400,7 @@ export default function EnginePage() {
             </p>
 
             <p className="engine-hero-description">
-              Dinari Engine coordonne les workflows transactionnels conditionnels, l’application de vos règles métier, la gestion du séquestre, les événements en temps réel et le rapprochement directement dans votre propre infrastructure logicielle.
+              Dinari Engine coordinates conditional transactional workflows, automated business logic, fiduciary escrow locks, real-time webhooks, and automated split-settlement directly inside your software infrastructure.
             </p>
 
             {/* Quick-Start Install Command */}
@@ -423,7 +423,7 @@ export default function EnginePage() {
             {/* Call to actions */}
             <div className="engine-hero-actions">
               <a className="button button-gold engine-btn-primary" href="#api">
-                <span>Explorer l’API REST</span>
+                <span>Explore REST API</span>
                 <ArrowRight />
               </a>
               <a className="button button-navy engine-btn-secondary" href="#architecture">
@@ -441,7 +441,7 @@ export default function EnginePage() {
               <div className="spec-dot">•</div>
               <div className="spec-item">
                 <ShieldCheck className="spec-icon" />
-                <span>Séquestre conditionnel</span>
+                <span>Conditional Escrow</span>
               </div>
               <div className="spec-dot">•</div>
               <div className="spec-item">
@@ -533,7 +533,7 @@ export default function EnginePage() {
                       </div>
                       <div className="terminal-log-line step-2">
                         <span className="log-index">[02/03]</span>
-                        <span className="log-text">Réservation des fonds : 45 000 DZD retenus sous séquestre...</span>
+                        <span className="log-text">Fiduciary hold: 45,000 DZD held in escrow...</span>
                         <span className="log-ms">Exemple</span>
                       </div>
                       <div className="terminal-log-line step-3">
@@ -556,7 +556,7 @@ export default function EnginePage() {
                       <span className="tok-keyword">import</span> &#123; Dinari &#125; <span className="tok-keyword">from</span> <span className="tok-string">&apos;@dinari/engine-sdk&apos;</span><br /><br />
                       <span className="tok-comment">// 1. Initialiser le client</span><br />
                       <span className="tok-keyword">const</span> dinari = <span className="tok-keyword">new</span> <span className="tok-function">Dinari</span>(&#123; apiKey: process.env.<span className="tok-prop">DINARI_SECRET</span> &#125;)<br /><br />
-                      <span className="tok-comment">// 2. Définir participants, montant et séquestre</span><br />
+                      <span className="tok-comment">// 2. Define parties, amount, and escrow rules</span><br />
                       <span className="tok-keyword">const</span> escrow = <span className="tok-keyword">await</span> dinari.transactions.<span className="tok-function">create</span>(&#123;<br />
                       {'  '}amount: <span className="tok-number">45000</span>, <span className="tok-comment">// DZD</span><br />
                       {'  '}currency: <span className="tok-string">&quot;DZD&quot;</span>,<br />
@@ -581,7 +581,7 @@ export default function EnginePage() {
 
               <div className="terminal-v2-footer">
                 <div className="terminal-status-group">
-                  <span className="terminal-status-label">STATUT DU SÉQUESTRE</span>
+                  <span className="terminal-status-label">ESCROW STATUS</span>
                   <div className="terminal-status-pill">
                     <span className="status-ping" />
                     <strong>HELD_IN_ESCROW</strong>
@@ -616,7 +616,7 @@ export default function EnginePage() {
             <div className="engine-floating-badge badge-bottom-left">
               <ShieldCheck className="floating-badge-icon icon-teal" />
               <div>
-                <strong>Séquestre Programmable</strong>
+                <strong>Programmable Escrow</strong>
                 <small>Conditions de libération automatisées</small>
               </div>
             </div>
@@ -632,7 +632,7 @@ export default function EnginePage() {
           <div className="section-head split engine-overview-head">
             <div>
               <div className="kicker dark">
-                <span /> POURQUOI DINARI ENGINE
+                <span /> WHY DINARI ENGINE
               </div>
               <h2>
                 La logique transactionnelle,<br />
@@ -641,7 +641,7 @@ export default function EnginePage() {
             </div>
             <div className="engine-overview-lead-box">
               <p>
-                Construire une marketplace ou une plateforme numérique nécessite de coordonner de nombreux acteurs : acheteur, vendeur, état du paiement, transporteur, conditions de remise, gestion des anomalies et règlement final. Dinari Engine fournit la couche d’orchestration logicielle qui coordonne ce cycle de vie de bout en bout, sans nécessiter la réécriture de votre socle technique.
+                Building a digital platform or marketplace requires coordinating disparate parties: buyers, sellers, payment states, logistics carriers, handover conditions, exceptions, and final settlement. Dinari Engine provides the unified orchestration layer that powers this lifecycle from end to end without rewriting your tech stack.
               </p>
               <div className="engine-lead-badge">
                 <span className="lead-badge-dot" />
@@ -903,7 +903,7 @@ export default function EnginePage() {
               </div>
               <h3 className="arch-node-title title-gold">Dinari Engine</h3>
               <p className="arch-node-desc desc-light">
-                Le moteur d’orchestration de transaction. Applique vos règles métier, gère les états sous séquestre et coordonne les transitions.
+                The transaction orchestration kernel. Evaluates custom business logic, manages escrow states, and drives transitions.
               </p>
               <button
                 type="button"
@@ -921,7 +921,7 @@ export default function EnginePage() {
                 </div>
                 <div className="arch-feature-pill pill-gold">
                   <Check className="pill-check icon-gold-color" />
-                  <span>Logique d’escrow &amp; Séquestre conditionnel</span>
+                  <span>Escrow Logic &amp; Conditional Holds</span>
                 </div>
                 <div className="arch-feature-pill pill-gold">
                   <Check className="pill-check icon-gold-color" />
@@ -977,7 +977,7 @@ export default function EnginePage() {
                 </div>
                 <div className="arch-feature-pill">
                   <Check className="pill-check" />
-                  <span>Transporteurs &amp; Statuts de livraison</span>
+                  <span>Logistics Carriers &amp; Delivery Telemetry</span>
                 </div>
                 <div className="arch-feature-pill">
                   <Check className="pill-check" />
@@ -1140,7 +1140,7 @@ export default function EnginePage() {
                 <Code2 className="resource-icon" />
               </div>
               <div className="resource-text">
-                <strong>Spécification OpenAPI 3.1</strong>
+                <strong>OpenAPI Specification 3.1</strong>
                 <p>Schéma JSON Schema documenté pour la génération automatique de vos clients et types.</p>
               </div>
               <a href="#api" className="resource-link">
@@ -1169,7 +1169,7 @@ export default function EnginePage() {
               </div>
               <div className="resource-text">
                 <strong>Clés Sandbox DZD</strong>
-                <p>Testez vos scénarios de séquestre et de confirmation dans un environnement sans risque financier.</p>
+                <p>Test your escrow lifecycles, webhook receivers, and edge cases in a risk-free mock DZD environment.</p>
               </div>
               <a href="mailto:contact@dinari.com" className="resource-link">
                 <span>Demander un accès Sandbox</span>
@@ -1202,7 +1202,7 @@ export default function EnginePage() {
           <div className="engine-pipeline-banner" style={{ marginTop: '30px' }}>
             <div className="pipeline-title-row">
               <span className="pipeline-kicker">CYCLE DE VIE D’UNE TRANSACTION</span>
-              <h4>De l’initiation de la commande jusqu’à la libération des fonds</h4>
+              <h4>From order initiation to instant payout closeout</h4>
             </div>
 
             {/* Desktop Grid & Mobile Interactive Flow */}
@@ -1494,7 +1494,7 @@ export default function EnginePage() {
                 <span>Dinari</span>
               </a>
               <p className="footer-brand-mission">
-                Dinari Engine est l’infrastructure logicielle programmable de Dinari pour orchestrer le séquestre et sécuriser les transactions digitales en Algérie.
+                Dinari Engine is the programmable developer infrastructure from Dinari to orchestrate escrow and secure digital transactions in Algeria.
               </p>
               <div className="footer-contact-box">
                 <div className="footer-contact-row">
@@ -1527,8 +1527,8 @@ export default function EnginePage() {
               <ul className={`footer-link-list ${expandedFooterGroup === 'ecosystem' ? 'show-mobile' : ''}`}>
                 <li><a href="/#download">Application Dinari</a></li>
                 <li><a href="/#fonctionnement">Comment ça marche</a></li>
-                <li><a href="/#avantages">Protection Acheteur &amp; Vendeur</a></li>
-                <li><a href="/#securite">Sécurité du séquestre</a></li>
+                <li><a href="/#avantages">Buyer &amp; Merchant Protection</a></li>
+                <li><a href="/#securite">Escrow Security</a></li>
                 <li><a href="/#faq">Foire Aux Questions (FAQ)</a></li>
               </ul>
             </div>
@@ -1578,7 +1578,7 @@ export default function EnginePage() {
 
           <div className="footer-v2-bottom">
             <div className="footer-bottom-copy">
-              © 2026 Dinari. Tous droits réservés. Infrastructure transactionnelle et séquestre programmable.
+              © 2026 Dinari. All rights reserved. Transaction orchestration infrastructure and programmable escrow.
             </div>
             <div className="footer-bottom-links">
               <a href="/#footer">Conditions Générales (CGU)</a>
