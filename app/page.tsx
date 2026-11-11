@@ -1167,8 +1167,8 @@ export default function Page() {
             <div className="app-floating-badge badge-notif">
               <span className="app-badge-dot" />
               <div>
-                <strong>Order out for delivery</strong>
-                <small>Inspection upon receipt</small>
+                <strong>Parcel Arriving Today</strong>
+                <small>Inspect before release</small>
               </div>
             </div>
 
@@ -1176,8 +1176,8 @@ export default function Page() {
             <div className="app-floating-badge badge-p2p">
               <CheckCircle2 className="badge-check-icon" />
               <div>
-                <small>Instant P2P Transfer</small>
-                <strong>+14,500 DZD (Received)</strong>
+                <small>Buyer Payment Locked</small>
+                <strong>+14,500 DZD (Reserved)</strong>
               </div>
             </div>
 
@@ -1185,8 +1185,8 @@ export default function Page() {
             <div className="app-floating-badge badge-balance">
               <ShieldCheck className="badge-shield-icon" />
               <div>
-                <small>Digital Wallet Balance</small>
-                <strong>51,600 DZD (Secured)</strong>
+                <small>Available Balance</small>
+                <strong>51,600 DZD (Protected)</strong>
               </div>
             </div>
           </div>
