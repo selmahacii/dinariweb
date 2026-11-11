@@ -720,10 +720,9 @@ export default function Page() {
       <div className="nav-inner">
         <Brand />
         <div id="primary-navigation" className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
-          <a href="#produit" onClick={() => setMenuOpen(false)}>Escrow Flow</a>
           <a href="#fonctionnement" onClick={() => setMenuOpen(false)}>How It Works</a>
+          <a href="#application" onClick={() => setMenuOpen(false)}>Mobile App</a>
           <a href="#engine" onClick={() => setMenuOpen(false)}>Ecosystem</a>
-          <a href="#securite" onClick={() => setMenuOpen(false)}>Security</a>
           <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
           <a className="mobile-cta" href="#download" onClick={() => setMenuOpen(false)}>Download App</a>
         </div>
@@ -751,30 +750,24 @@ export default function Page() {
       <div className="orb orb-two" />
       <div className="container hero-content">
         <div className="hero-copy">
-          <div className="outly-kicker">
-            <span className="outly-kicker-dot" />
-            <span>YOU INSPECT, WE RELEASE · ESCROW FOR ALGERIA</span>
+          <div className="kicker">
+            <span /> SAFE ONLINE TRANSACTIONS IN ALGERIA
           </div>
           <h1>
-            Buy without doubt.<br />
-            Sell with certainty.<br />
-            <em>Escrow built for trust.</em>
+            Pay safely.<br />
+            Sell confidently.<br />
+            <em>Protected by Dinari.</em>
           </h1>
           <p className="hero-lead-text">
-            Dinari holds buyer funds in neutral custody until the parcel is physically delivered and inspected. No fake deliveries, no unpaid parcels.
+            Dinari secures payments between online buyers and sellers. Money stays protected until the buyer physically checks their parcel.
           </p>
           <div className="hero-buttons">
-            <a className="button button-gold hero-btn-main" href="#produit">
-              <span>Explore How It Works</span> <ArrowRight />
+            <a className="button button-gold hero-btn-main" href="#fonctionnement">
+              <span>How It Works</span> <ArrowRight />
             </a>
             <a className="button button-navy hero-btn-sub" href="#download">
               <span>Download App</span> <Download />
             </a>
-          </div>
-          <div className="outly-trust-chips">
-            <span className="outly-chip">✓ Zero advance payment risk</span>
-            <span className="outly-chip">✓ Secret delivery PIN verification</span>
-            <span className="outly-chip">✓ 100% CIB &amp; Edahabia support</span>
           </div>
         </div>
 
@@ -829,219 +822,49 @@ export default function Page() {
       </div>
     </section>
 
-    {/* Section Schéma Visuel Minimaliste (Inspiré du Flow Workflow épuré) */}
-    <section className="flow-diagram-section" id="produit">
+    <section className="simple-how-section" id="fonctionnement">
       <div className="container">
-        <div className="section-head centered" style={{ marginBottom: '32px' }}>
-          <div className="diagram-sequence-tag">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>ESCROW &amp; TRUST WORKFLOW</span>
-          </div>
-          <h2>
-            Online trust,<br />
-            <span>simple as a workflow.</span>
-          </h2>
-          <p>
-            Neither buyer nor seller takes a risk. Funds are secured and only released upon verified inspection.
-          </p>
+        <div className="simple-head">
+          <span className="simple-tag">SIMPLE &amp; CLEAR</span>
+          <h2>How Dinari Works in 3 Steps</h2>
+          <p>Zero risk for the buyer. Zero risk for the seller.</p>
         </div>
 
-        {/* Visual Workflow Canvas styled after the clean clean node diagram */}
-        <div className="flow-diagram-wrap">
-          <div className="diagram-canvas">
-            {/* Step 1: Top Initial Node */}
-            <div className="diagram-top-row">
-              <div className="diagram-node primary-teal">
-                <div className="diagram-node-header">
-                  <div className="diagram-node-icon teal">
-                    <FileText />
-                  </div>
-                  <div className="diagram-node-text">
-                    <strong>01. Order Agreement</strong>
-                    <span>Agreed terms, item details, and payout rules between both parties</span>
-                  </div>
-                </div>
-              </div>
+        <div className="simple-steps-grid">
+          {/* Step 1 */}
+          <div className="simple-step-card">
+            <div className="simple-step-number">01</div>
+            <div className="simple-step-icon">
+              <ShoppingBag className="w-6 h-6" />
             </div>
-
-            {/* Connecting line */}
-            <div className="diagram-connector-label">
-              <span>Bilateral commitment flow</span>
-              <ArrowDown className="w-3.5 h-3.5 text-muted" />
-            </div>
-
-            {/* Step 2: Mid Parallel Row (Acheteur vs Vendeur) */}
-            <div className="diagram-mid-row">
-              {/* Buyer Branch */}
-              <div className="diagram-node primary-blue">
-                <div className="diagram-node-header">
-                  <div className="diagram-node-icon blue">
-                    <Wallet />
-                  </div>
-                  <div className="diagram-node-text">
-                    <strong>Buyer: Secured Payment</strong>
-                    <span>Secured in Dinari Escrow (Protected Funds)</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Seller Branch */}
-              <div className="diagram-node primary-purple">
-                <div className="diagram-node-header">
-                  <div className="diagram-node-icon purple">
-                    <Truck />
-                  </div>
-                  <div className="diagram-node-text">
-                    <strong>Seller: Confident Shipping</strong>
-                    <span>Dispatches package knowing settlement funds are already locked</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Condition: Waiting for inspection (Amber dashed pill) */}
-            <div className="diagram-wait-row">
-              <div className="diagram-condition-pill">
-                <span className="pulse-dot-amber" />
-                <span>Awaiting physical delivery &amp; product inspection</span>
-              </div>
-            </div>
-
-            {/* Step 3: Outcomes (Accepted vs Exception / Fallback) */}
-            <div className="diagram-bottom-row">
-              {/* Fallback / Retouche Sequence (Left Amber) */}
-              <div className="diagram-fallback-card">
-                <div className="diagram-fallback-head">
-                  <Scale />
-                  <span>If Non-Compliant or Damaged (Protection)</span>
-                </div>
-                <div className="diagram-fallback-items">
-                  <div className="diagram-fallback-row">
-                    <span>Instant issue report</span>
-                    <small>Inspection window</small>
-                  </div>
-                  <div className="diagram-fallback-row">
-                    <span>Fair Dinari mediation</span>
-                    <small>Carrier proof &amp; scan</small>
-                  </div>
-                  <div className="diagram-fallback-row">
-                    <span>Full buyer refund guarantee</span>
-                    <small>Funds returned</small>
-                  </div>
-                </div>
-              </div>
-
-              {/* Success Sequence (Right Green) */}
-              <div className="diagram-sequence-card">
-                <div className="diagram-sequence-head">
-                  <CheckCircle2 />
-                  <span>Inspection Confirmed (Standard Path)</span>
-                </div>
-                <div className="diagram-sequence-items">
-                  <div className="diagram-seq-row">
-                    <b>Package received &amp; inspected</b>
-                    <small>Secret OTP / PIN confirmed</small>
-                  </div>
-                  <div className="diagram-seq-row">
-                    <b>Escrow immediately released</b>
-                    <small>Real-time</small>
-                  </div>
-                  <div className="diagram-seq-row">
-                    <b>Instant merchant settlement</b>
-                    <small>DZD balance credited</small>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section className="outly-bento-section" id="fonctionnement">
-      <div className="container">
-        <div className="section-head centered" style={{ marginBottom: '48px' }}>
-          <div className="outly-pill-badge">
-            <ShieldCheck className="w-3.5 h-3.5 text-teal" />
-            <span>DESIGNED FOR COMPLETE PEACE OF MIND</span>
-          </div>
-          <h2>
-            You inspect the product.<br />
-            <span className="text-teal">Dinari protects the payment.</span>
-          </h2>
-          <p className="max-w-xl mx-auto text-muted">
-            A human-centered protection framework. Both parties stay in complete control at every milestone of the transaction.
-          </p>
-        </div>
-
-        {/* Bento Grid Layout (Outly style) */}
-        <div className="outly-bento-grid">
-          {/* Card 1: Main Feature Box (Hero Bento) */}
-          <div className="bento-card bento-hero">
-            <div className="bento-badge">CORE MECHANISM</div>
-            <h3>Conditional Escrow Hold</h3>
+            <h3>Order &amp; Protect Funds</h3>
             <p>
-              When a buyer orders, funds are deposited into an isolated fiduciary account. The seller receives instant proof that payment is guaranteed, while the buyer knows money never reaches the merchant until goods are verified.
+              The buyer pays with CIB, Edahabia, or wallet balance. The money is locked securely in Dinari escrow — the seller sees it is guaranteed before shipping.
             </p>
-            <div className="bento-visual-preview">
-              <div className="preview-status-bar">
-                <span className="preview-dot" />
-                <span>ACTIVE CUSTODY ESCROW</span>
-                <strong>25,000 DZD</strong>
-              </div>
-              <div className="preview-flow-steps">
-                <div className="p-step done"><span>1</span> Payment Locked</div>
-                <div className="p-step active"><span>2</span> In Transit</div>
-                <div className="p-step"><span>3</span> Delivered</div>
-                <div className="p-step"><span>4</span> Disbursed</div>
-              </div>
-            </div>
           </div>
 
-          {/* Card 2: Handshake Protection */}
-          <div className="bento-card bento-small">
-            <div className="bento-badge green">DELIVERY VERIFICATION</div>
-            <h3>Secret PIN Release</h3>
+          {/* Step 2 */}
+          <div className="simple-step-card">
+            <div className="simple-step-number">02</div>
+            <div className="simple-step-icon">
+              <Truck className="w-6 h-6" />
+            </div>
+            <h3>Ship &amp; Deliver</h3>
             <p>
-              Couriers cannot mark an order delivered on their own. The buyer provides a one-time confidential OTP code only after checking product satisfaction.
+              The seller ships the parcel with confidence. Both parties track the delivery in real-time until it arrives at the buyer’s door.
             </p>
-            <div className="bento-otp-chip">
-              <span className="otp-label">Secret Inspection PIN</span>
-              <strong className="otp-value">307 · 652</strong>
-            </div>
           </div>
 
-          {/* Card 3: Seller Security */}
-          <div className="bento-card bento-small">
-            <div className="bento-badge gold">MERCHANT ASSURANCE</div>
-            <h3>Zero Refused Payouts</h3>
+          {/* Step 3 */}
+          <div className="simple-step-card">
+            <div className="simple-step-number">03</div>
+            <div className="simple-step-icon">
+              <CheckCircle2 className="w-6 h-6" />
+            </div>
+            <h3>Inspect &amp; Release</h3>
             <p>
-              Stop wasting cash on returned parcels and fake orders. Ship packages knowing that settlement funds are already locked and guaranteed before dispatch.
+              The buyer inspects the package. If satisfied, they confirm with their secret code and the seller receives payment instantly.
             </p>
-            <div className="bento-check-row">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-              <span>100% Guaranteed Disbursement</span>
-            </div>
-          </div>
-
-          {/* Card 4: Balanced Mediation */}
-          <div className="bento-card bento-wide">
-            <div className="bento-badge purple">HUMAN ARBITRATION</div>
-            <div className="bento-split-content">
-              <div>
-                <h3>Fair Dispute Resolution</h3>
-                <p>
-                  Damaged package or wrong item? Report an issue within the inspection window. Our dedicated mediation team in Algiers resolves claims transparently with carrier proof.
-                </p>
-              </div>
-              <div className="bento-support-pill">
-                <Headphones className="w-5 h-5 text-teal" />
-                <div>
-                  <strong>Dedicated Mediation Desk</strong>
-                  <small>Algiers, Algeria · Real humans</small>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

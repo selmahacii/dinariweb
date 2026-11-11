@@ -13771,3 +13771,127 @@ html, body {
     align-items: flex-start;
   }
 }
+
+
+/* =========================================================================
+   SUPER CLEAN & SIMPLE "HOW IT WORKS" IN 3 STEPS
+   ========================================================================= */
+
+.simple-how-section {
+  position: relative;
+  background: #ffffff;
+  padding: 90px 0 100px;
+  border-bottom: 1px solid rgba(1, 36, 86, 0.06);
+}
+
+.simple-head {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 50px;
+}
+
+.simple-tag {
+  display: inline-block;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #008080;
+  background: #e6f3f1;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.simple-head h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: #012456;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+
+.simple-head p {
+  font-size: 15px;
+  color: #64748b;
+  margin: 0;
+}
+
+.simple-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.simple-step-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 34px 28px;
+  transition: all 0.25s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.simple-step-card:hover {
+  background: #ffffff;
+  transform: translateY(-4px);
+  border-color: #008080;
+  box-shadow: 0 16px 36px rgba(1, 36, 86, 0.06);
+}
+
+.simple-step-number {
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: 800;
+  color: #94a3b8;
+  margin-bottom: 18px;
+}
+
+.simple-step-card:hover .simple-step-number {
+  color: #008080;
+}
+
+.simple-step-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #008080;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(1, 36, 86, 0.03);
+}
+
+.simple-step-card:hover .simple-step-icon {
+  background: #008080;
+  color: #ffffff;
+  border-color: #008080;
+}
+
+.simple-step-card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #012456;
+  margin: 0 0 10px;
+  letter-spacing: -0.015em;
+}
+
+.simple-step-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #64748b;
+  margin: 0;
+}
+
+@media (max-width: 820px) {
+  .simple-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
