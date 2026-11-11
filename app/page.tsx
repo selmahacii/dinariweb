@@ -751,21 +751,30 @@ export default function Page() {
       <div className="orb orb-two" />
       <div className="container hero-content">
         <div className="hero-copy">
-          <div className="kicker">
-            <span /> DIGITAL WALLET &amp; TRANSACTION PROTECTION
+          <div className="outly-kicker">
+            <span className="outly-kicker-dot" />
+            <span>YOU INSPECT, WE RELEASE · ESCROW FOR ALGERIA</span>
           </div>
           <h1>
-            Everyday Finance.<br />
-            Protected Transactions.<br />
-            <em>Smarter Business.</em>
+            Buy without doubt.<br />
+            Sell with certainty.<br />
+            <em>Escrow built for trust.</em>
           </h1>
+          <p className="hero-lead-text">
+            Dinari holds buyer funds in neutral custody until the parcel is physically delivered and inspected. No fake deliveries, no unpaid parcels.
+          </p>
           <div className="hero-buttons">
-            <a className="button button-gold hero-btn-main" href="#fonctionnement">
-              <span>Discover Dinari</span> <ArrowRight />
+            <a className="button button-gold hero-btn-main" href="#produit">
+              <span>Explore How It Works</span> <ArrowRight />
             </a>
             <a className="button button-navy hero-btn-sub" href="#download">
               <span>Download App</span> <Download />
             </a>
+          </div>
+          <div className="outly-trust-chips">
+            <span className="outly-chip">✓ Zero advance payment risk</span>
+            <span className="outly-chip">✓ Secret delivery PIN verification</span>
+            <span className="outly-chip">✓ 100% CIB &amp; Edahabia support</span>
           </div>
         </div>
 
@@ -949,204 +958,88 @@ export default function Page() {
       </div>
     </section>
 
-    <section className="section demo-section" id="fonctionnement">
-      <div className="demo-ambient-glow" aria-hidden="true" />
+    <section className="outly-bento-section" id="fonctionnement">
       <div className="container">
-        <div className="section-head split">
-          <div>
-            <div className="kicker"><span /> INTERACTIVE SIMULATION</div>
-            <h2>See how<br /><em>Dinari works.</em></h2>
+        <div className="section-head centered" style={{ marginBottom: '48px' }}>
+          <div className="outly-pill-badge">
+            <ShieldCheck className="w-3.5 h-3.5 text-teal" />
+            <span>DESIGNED FOR COMPLETE PEACE OF MIND</span>
           </div>
-          <p>A step-by-step interactive walkthrough of a Dinari escrow transaction. Explore each automated validation gate without real funds.</p>
+          <h2>
+            You inspect the product.<br />
+            <span className="text-teal">Dinari protects the payment.</span>
+          </h2>
+          <p className="max-w-xl mx-auto text-muted">
+            A human-centered protection framework. Both parties stay in complete control at every milestone of the transaction.
+          </p>
         </div>
 
-        <div className="demo-panel">
-          {/* Sidebar */}
-          <div className="demo-sidebar">
-            <div className="demo-caption">
-              <span>TRANSACTION LIFECYCLE</span>
-              <span className="demo-badge">6 steps</span>
-            </div>
-
-            <div className="demo-steps-list">
-              {transactionSteps.map((s, i) => {
-                const isSelected = i === step
-                const isDone = i < step
-                return (
-                  <button
-                    type="button"
-                    className={`demo-step ${isSelected ? 'selected' : ''} ${isDone ? 'done' : ''}`}
-                    key={s.title}
-                    onClick={() => setStep(i)}
-                  >
-                    <div className="demo-step-num">
-                      {isDone ? <Check /> : s.num}
-                    </div>
-                    <div className="demo-step-meta">
-                      <b>{s.title}</b>
-                      <span className="demo-step-tag">{s.status}</span>
-                    </div>
-                    {isSelected && <ArrowRight className="demo-step-arrow" />}
-                  </button>
-                )
-              })}
-            </div>
-
-            <div className="demo-sidebar-footer">
-              <div className="demo-protocol-pill">
-                <ShieldCheck />
-                <div>
-                  <strong>Dinari Escrow Engine</strong>
-                  <small>100% automated orchestration</small>
-                </div>
+        {/* Bento Grid Layout (Outly style) */}
+        <div className="outly-bento-grid">
+          {/* Card 1: Main Feature Box (Hero Bento) */}
+          <div className="bento-card bento-hero">
+            <div className="bento-badge">CORE MECHANISM</div>
+            <h3>Conditional Escrow Hold</h3>
+            <p>
+              When a buyer orders, funds are deposited into an isolated fiduciary account. The seller receives instant proof that payment is guaranteed, while the buyer knows money never reaches the merchant until goods are verified.
+            </p>
+            <div className="bento-visual-preview">
+              <div className="preview-status-bar">
+                <span className="preview-dot" />
+                <span>ACTIVE CUSTODY ESCROW</span>
+                <strong>25,000 DZD</strong>
+              </div>
+              <div className="preview-flow-steps">
+                <div className="p-step done"><span>1</span> Payment Locked</div>
+                <div className="p-step active"><span>2</span> In Transit</div>
+                <div className="p-step"><span>3</span> Delivered</div>
+                <div className="p-step"><span>4</span> Disbursed</div>
               </div>
             </div>
           </div>
 
-          {/* Right Display Console */}
-          <div className="demo-display">
-            <div className="display-top">
-              <div className="display-top-title">
-                <span className="display-prompt">&gt;</span>
-                <span>DINARI / SIMULATEUR DE ESCROW</span>
-                <span className="display-id">#TX-2026-DZ</span>
-              </div>
-              <div className="live-dot">
-                <i /> Live Simulation
-              </div>
+          {/* Card 2: Handshake Protection */}
+          <div className="bento-card bento-small">
+            <div className="bento-badge green">DELIVERY VERIFICATION</div>
+            <h3>Secret PIN Release</h3>
+            <p>
+              Couriers cannot mark an order delivered on their own. The buyer provides a one-time confidential OTP code only after checking product satisfaction.
+            </p>
+            <div className="bento-otp-chip">
+              <span className="otp-label">Secret Inspection PIN</span>
+              <strong className="otp-value">307 · 652</strong>
             </div>
+          </div>
 
-            <div className="display-center">
-              {/* Column A: Live Transaction Card */}
-              <div className="live-tx-card">
-                <div className="tx-card-header">
-                  <div className="tx-card-brand">
-                    <ShieldCheck className="tx-brand-icon" />
-                    <span>DINARI ESCROW</span>
-                  </div>
-                  <span className={`tx-status-badge status-${step}`}>
-                    <span className="tx-status-dot" />
-                    {transactionSteps[step].status}
-                  </span>
-                </div>
-
-                <div className="tx-orbit-wrap">
-                  <div className="transaction-orbit">
-                    <div className="orbit-ring ring-a" />
-                    <div className="orbit-ring ring-b" />
-                    <div className="orbit-glow" />
-                    <div className="orbit-core">
-                      <ShieldCheck />
-                      <small>ESCROW</small>
-                      <strong>{transactionSteps[step].amount}</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="tx-data-grid">
-                  <div className="tx-data-item">
-                    <small>Funds Status</small>
-                    <strong>{transactionSteps[step].escrow}</strong>
-                  </div>
-                  <div className="tx-data-item">
-                    <small>Carrier</small>
-                    <strong>{transactionSteps[step].carrier}</strong>
-                  </div>
-                  <div className="tx-data-item">
-                    <small>Protection</small>
-                    <strong>{transactionSteps[step].guarantee}</strong>
-                  </div>
-                  <div className="tx-data-item">
-                    <small>Settlement</small>
-                    <strong>DZD (Algerian Dinar)</strong>
-                  </div>
-                </div>
-              </div>
-
-              {/* Column B: Step Explanations & Checkpoints */}
-              <div className="display-copy">
-                <div className="display-step-badge">
-                  <span className="display-index">ÉTAPE {transactionSteps[step].num} / 06</span>
-                  <span className="display-pill-badge">{transactionSteps[step].badge}</span>
-                </div>
-
-                <h3>{transactionSteps[step].title}</h3>
-                <p className="display-main-desc">{transactionSteps[step].desc}</p>
-
-                <div className="mobile-only demo-tech-toggle-box">
-                  <button
-                    type="button"
-                    className="mobile-details-btn"
-                    onClick={() => setShowDemoTechDetails(!showDemoTechDetails)}
-                    aria-expanded={showDemoTechDetails}
-                  >
-                    <span>{showDemoTechDetails ? 'Hide Technical Specs' : 'Voir les détails techniques'}</span>
-                    {showDemoTechDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                  </button>
-                </div>
-
-                <div className={`display-checkpoints ${!showDemoTechDetails ? 'mobile-hidden' : ''}`}>
-                  <div className="checkpoints-title">CHECKS PERFORMED AT THIS STAGE:</div>
-                  <ul>
-                    {transactionSteps[step].points.map((pt, idx) => (
-                      <li key={idx}>
-                        <CheckCircle2 className="chk-icon" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="demo-controls-wrapper">
-                  <div className="demo-controls">
-                    <button
-                      type="button"
-                      className="demo-btn-prev"
-                      onClick={() => setStep(Math.max(0, step - 1))}
-                      disabled={step === 0}
-                    >
-                      Previous
-                    </button>
-                    <button
-                      type="button"
-                      className="button button-gold demo-btn-next"
-                      onClick={() => setStep(step === transactionSteps.length - 1 ? 0 : step + 1)}
-                    >
-                      {step === transactionSteps.length - 1 ? (
-                        <>Restart <RotateCcw /></>
-                      ) : (
-                        <>Next step <ArrowRight /></>
-                      )}
-                    </button>
-                  </div>
-
-                  {/* Micro Step Dots Indicator */}
-                  <div className="demo-dots" aria-label="Sélecteur d’étape">
-                    {transactionSteps.map((_, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        className={`demo-dot ${i === step ? 'active' : ''} ${i < step ? 'done' : ''}`}
-                        onClick={() => setStep(i)}
-                        aria-label={`Aller à l'étape ${i + 1}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
+          {/* Card 3: Seller Security */}
+          <div className="bento-card bento-small">
+            <div className="bento-badge gold">MERCHANT ASSURANCE</div>
+            <h3>Zero Refused Payouts</h3>
+            <p>
+              Stop wasting cash on returned parcels and fake orders. Ship packages knowing that settlement funds are already locked and guaranteed before dispatch.
+            </p>
+            <div className="bento-check-row">
+              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+              <span>100% Guaranteed Disbursement</span>
             </div>
+          </div>
 
-            {/* Bottom Progress Bar */}
-            <div className="display-progress-wrapper">
-              <div className="display-progress-track">
-                <span
-                  className="display-progress-bar"
-                  style={{ width: `${((step + 1) / transactionSteps.length) * 100}%` }}
-                />
+          {/* Card 4: Balanced Mediation */}
+          <div className="bento-card bento-wide">
+            <div className="bento-badge purple">HUMAN ARBITRATION</div>
+            <div className="bento-split-content">
+              <div>
+                <h3>Fair Dispute Resolution</h3>
+                <p>
+                  Damaged package or wrong item? Report an issue within the inspection window. Our dedicated mediation team in Algiers resolves claims transparently with carrier proof.
+                </p>
               </div>
-              <div className="display-progress-meta">
-                <span>Progress: <b>{Math.round(((step + 1) / transactionSteps.length) * 100)}%</b></span>
-                <span><b>{step + 1}</b> sur 6 steps validées</span>
+              <div className="bento-support-pill">
+                <Headphones className="w-5 h-5 text-teal" />
+                <div>
+                  <strong>Dedicated Mediation Desk</strong>
+                  <small>Algiers, Algeria · Real humans</small>
+                </div>
               </div>
             </div>
           </div>
