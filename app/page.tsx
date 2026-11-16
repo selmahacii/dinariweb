@@ -720,20 +720,13 @@ export default function Page() {
       <div className="nav-inner">
         <Brand />
         <div id="primary-navigation" className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
-          <a href="#fonctionnement" onClick={() => setMenuOpen(false)}>How It Works</a>
-          <a href="#application" onClick={() => setMenuOpen(false)}>Mobile App</a>
-          <a href="#engine" onClick={() => setMenuOpen(false)}>Ecosystem</a>
+          <a href="#how" onClick={() => setMenuOpen(false)}>How it works</a>
+          <a href="#app" onClick={() => setMenuOpen(false)}>App</a>
           <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
-          <a className="mobile-cta" href="#download" onClick={() => setMenuOpen(false)}>Download App</a>
+          <a className="mobile-cta" href="#download" onClick={() => setMenuOpen(false)}>Download</a>
         </div>
         <div className="nav-actions">
-          <a className="nav-engine-link" href="/engine">
-            <span className="nav-engine-badge">API</span>
-            <span>Dinari Engine</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
           <a className="button button-gold nav-cta" href="#download">
-            <Download className="w-3.5 h-3.5" />
             <span>Download App</span>
           </a>
           <button type="button" className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="primary-navigation" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
@@ -750,544 +743,87 @@ export default function Page() {
       <div className="orb orb-two" />
       <div className="container hero-content">
         <div className="hero-copy">
-          <div className="kicker">
-            <span /> SAFE ONLINE TRANSACTIONS IN ALGERIA
+          <div className="simple-hero-badge">
+            <span>🇩🇿 Trusted Escrow in Algeria</span>
           </div>
           <h1>
-            Pay safely.<br />
-            Sell confidently.<br />
-            <em>Protected by Dinari.</em>
+            Buy without worry.<br />
+            Sell with certainty.
           </h1>
           <p className="hero-lead-text">
-            Dinari secures payments between online buyers and sellers. Money stays protected until the buyer physically checks their parcel.
+            Dinari holds payment safely in escrow. Sellers ship knowing the money is reserved, and buyers only release funds after inspecting their delivery.
           </p>
           <div className="hero-buttons">
-            <a className="button button-gold hero-btn-main" href="#fonctionnement">
-              <span>How It Works</span> <ArrowRight />
+            <a className="button button-gold hero-btn-main" href="#download">
+              <span>Download App</span> <Download className="w-4 h-4 ml-1" />
             </a>
-            <a className="button button-navy hero-btn-sub" href="#download">
-              <span>Download App</span> <Download />
+            <a className="button button-outline hero-btn-sub" href="#how">
+              <span>See How It Works</span> <ArrowRight className="w-4 h-4 ml-1" />
             </a>
           </div>
         </div>
 
         <div className="hero-visual">
-          <div className="visual-label label-top">
-            <div className="visual-label-head">
-              <span className="pulse" />
-              <span>PROTECTED TRANSACTIONS</span>
-            </div>
-            <div className="visual-label-body">
-              <strong>ESCROW</strong>
-              <small>ACTIVE</small>
-            </div>
-            <div className="visual-label-sub">
-              <ShieldCheck className="w-3 h-3 visual-sub-icon" />
-              <span>Protected Funds</span>
-            </div>
-          </div>
           <PhoneMockup />
-
-          {/* Floating Chip 1: Transfert P2P Instantané */}
-          <div className="floating-chip chip-one">
-            <div className="chip-icon-box success">
-              <CircleCheck />
-            </div>
-            <div className="chip-content">
-              <strong>Instant P2P Transfer</strong>
-              <small>Protected · Digital Receipt</small>
-            </div>
-          </div>
-
-          {/* Floating Chip 2: Solde Portefeuille & Séquestre */}
-          <div className="floating-chip chip-two">
-            <div className="chip-header-line">
-              <Wallet className="chip-wallet-icon" />
-              <span>WALLET BALANCE</span>
-            </div>
-            <div className="chip-amount-row">
-              <span className="chip-line" />
-              <strong>51 600</strong>
-              <small>DZD</small>
-            </div>
-            <div className="chip-escrow-pill">
-              <Lock className="w-3 h-3 chip-gold-icon" />
-              <span>Held in Escrow</span>
-            </div>
-          </div>
-
-          <div className="hero-node node-one" />
-          <div className="hero-node node-two" />
         </div>
       </div>
     </section>
 
-    <section className="simple-how-section" id="fonctionnement">
+    <section className="ultra-clean-how" id="how">
       <div className="container">
-        <div className="simple-head">
-          <span className="simple-tag">SIMPLE &amp; CLEAR</span>
-          <h2>How Dinari Works in 3 Steps</h2>
-          <p>Zero risk for the buyer. Zero risk for the seller.</p>
+        <div className="clean-section-header">
+          <span className="clean-sub">HOW IT WORKS</span>
+          <h2>Simple, safe commerce in 3 steps.</h2>
+          <p>Both buyer and seller are protected from start to finish.</p>
         </div>
 
-        <div className="simple-steps-grid">
-          {/* Step 1 */}
-          <div className="simple-step-card">
-            <div className="simple-step-number">01</div>
-            <div className="simple-step-icon">
-              <ShoppingBag className="w-6 h-6" />
-            </div>
-            <h3>Order &amp; Protect Funds</h3>
-            <p>
-              The buyer pays with CIB, Edahabia, or wallet balance. The money is locked securely in Dinari escrow — the seller sees it is guaranteed before shipping.
-            </p>
+        <div className="clean-steps-row">
+          <div className="clean-step-box">
+            <div className="clean-step-tag">1</div>
+            <h3>Payment is secured</h3>
+            <p>The buyer orders and pays via CIB, Edahabia, or balance. Dinari holds the funds in safe custody.</p>
           </div>
 
-          {/* Step 2 */}
-          <div className="simple-step-card">
-            <div className="simple-step-number">02</div>
-            <div className="simple-step-icon">
-              <Truck className="w-6 h-6" />
-            </div>
-            <h3>Ship &amp; Deliver</h3>
-            <p>
-              The seller ships the parcel with confidence. Both parties track the delivery in real-time until it arrives at the buyer’s door.
-            </p>
+          <div className="clean-step-arrow">→</div>
+
+          <div className="clean-step-box">
+            <div className="clean-step-tag">2</div>
+            <h3>Seller ships with peace of mind</h3>
+            <p>The seller sees the payment is guaranteed and dispatches the parcel with synchronized tracking.</p>
           </div>
 
-          {/* Step 3 */}
-          <div className="simple-step-card">
-            <div className="simple-step-number">03</div>
-            <div className="simple-step-icon">
-              <CheckCircle2 className="w-6 h-6" />
-            </div>
-            <h3>Inspect &amp; Release</h3>
-            <p>
-              The buyer inspects the package. If satisfied, they confirm with their secret code and the seller receives payment instantly.
-            </p>
+          <div className="clean-step-arrow">→</div>
+
+          <div className="clean-step-box">
+            <div className="clean-step-tag">3</div>
+            <h3>Inspect &amp; release</h3>
+            <p>The buyer checks the package upon arrival and validates satisfaction. The seller receives the money instantly.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section className="section app-section" id="application">
-      <div className="app-ambient-glow" aria-hidden="true" />
-      <div className="container app-layout">
-        {/* Left: Phone visual with floating interactive chips */}
-        <div className="app-visual">
-          <div className="app-backdrop-shape" aria-hidden="true" />
-          <div className="app-phone-container">
-            <PhoneMockup />
-            
-            {/* Floating Live Notification Chip (Top Left) */}
-            <div className="app-floating-badge badge-notif">
-              <span className="app-badge-dot" />
-              <div>
-                <strong>Parcel Arriving Today</strong>
-                <small>Inspect before release</small>
-              </div>
-            </div>
-
-            {/* Floating Transfer P2P Chip (Middle Left) */}
-            <div className="app-floating-badge badge-p2p">
-              <CheckCircle2 className="badge-check-icon" />
-              <div>
-                <small>Buyer Payment Locked</small>
-                <strong>+14,500 DZD (Reserved)</strong>
-              </div>
-            </div>
-
-            {/* Floating Escrow Status Chip (Bottom Right) */}
-            <div className="app-floating-badge badge-balance">
-              <ShieldCheck className="badge-shield-icon" />
-              <div>
-                <small>Available Balance</small>
-                <strong>51,600 DZD (Protected)</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right: Rich Copy, Feature Value Props, Download Box */}
-        <div className="app-copy">
-          <div className="kicker dark"><span /> DINARI APPLICATION</div>
-          <h2>Your wallet.<br /><span>Your protection.</span></h2>
-          <p className="app-lead">
-            Dinari combines an <strong>Algerian Dinar (DZD) digital wallet</strong> with an advanced transaction escrow kernel. Manage your balances, pay for purchases online, and sell with complete confidence that every dinar is protected.
-          </p>
-
-          {/* Core capabilities */}
-          <div className="app-feature-list">
-            <div className="app-feature-row">
-              <div className="app-feat-icon feat-teal">
-                <Wallet />
-              </div>
-              <div className="app-feat-text">
-                <strong>DZD Digital Wallet & Live Balance</strong>
-                <span>Top up seamlessly via CIB or Edahabia, check balances in real-time, and retain 24/7 visibility over your funds.</span>
-              </div>
-            </div>
-
-            <div className="app-feature-row">
-              <div className="app-feat-icon feat-gold">
-                <ShieldCheck />
-              </div>
-              <div className="app-feat-text">
-                <strong>Conditional Escrow Transactions</strong>
-                <span>Buy and sell with peace of mind: payment is held safely until goods are delivered and verified.</span>
-              </div>
-            </div>
-
-            <div className="app-feature-row">
-              <div className="app-feat-icon feat-teal">
-                <Repeat />
-              </div>
-              <div className="app-feat-text">
-                <strong>Peer-to-Peer (P2P) Transfers</strong>
-                <span>Send and receive money instantly between users with instant notifications and verifiable receipts.</span>
-              </div>
-            </div>
-
-            <div className="app-feature-row">
-              <div className="app-feat-icon feat-gold">
-                <Activity />
-              </div>
-              <div className="app-feat-text">
-                <strong>Order Tracking & Audit History</strong>
-                <span>Track every delivery milestone, active escrow states, and download timestamped digital receipts.</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Download Action Box */}
-          <div className="app-action-box">
-            <div className="app-btn-group">
-              <a className="button button-navy app-download-btn" href={APK_DOWNLOAD_URL} download="dinari-v1.0.5.apk">
-                <Download className="w-4 h-4" />
-                <span className="desktop-only">Download App Android</span>
-                <span className="mobile-only">Download for Android</span>
-                <ArrowUpRight className="app-btn-arrow desktop-only" />
-              </a>
-              <a className="app-qr-link desktop-only" href="#download">
-                <QrCode className="w-4 h-4" />
-                <span>Scan QR Code</span>
-              </a>
-            </div>
-
-            {/* Mobile collapsible specs button */}
-            <div className="mobile-only" style={{ marginTop: '12px', textAlign: 'center' }}>
-              <button
-                type="button"
-                className="mobile-details-btn"
-                onClick={() => setShowApkSpecs(!showApkSpecs)}
-                aria-expanded={showApkSpecs}
-                style={{ margin: '0 auto' }}
-              >
-                <span>{showApkSpecs ? 'Hide Technical Specs' : 'Technical App Specs'}</span>
-                {showApkSpecs ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-              </button>
-            </div>
-
-            {/* Spec & Security Badges Strip */}
-            <div className={`app-specs-strip ${!showApkSpecs ? 'mobile-hidden' : ''}`}>
-              <div className="app-spec-item">
-                <span className="spec-label">OS</span>
-                <b>Android 8.0+</b>
-              </div>
-              <div className="app-spec-item">
-                <span className="spec-label">VERSION</span>
-                <b>v1.0.5</b>
-              </div>
-              <div className="app-spec-item">
-                <span className="spec-label">BUILD</span>
-                <b>arm64-v8a (28.4 Mo)</b>
-              </div>
-              <div className="app-spec-item">
-                <span className="spec-label">SECURITY</span>
-                <b className="spec-verified">✓ Verified</b>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section className="engine-showcase-section" id="engine">
+    <section className="ultra-clean-benefits" id="app">
       <div className="container">
-        {/* Section Header */}
-        <div className="engine-showcase-head">
-          <div className="engine-pill-tag">
-            <span className="engine-pill-dot" />
-            <span>ONE ECOSYSTEM · TWO SYNCHRONIZED PATHWAYS</span>
-          </div>
-          <h2>
-            Dinari for Everyone.<br />
-            <em>Engine for Developers.</em>
-          </h2>
-          <p>
-            Whether you are buying and selling online with a protected mobile wallet, or embedding programmable escrows inside your e-commerce platform via APIs — Dinari unifies both on one real-time ledger.
-          </p>
-        </div>
-
-        {/* 2 Clear, Balanced Ecosystem Cards */}
-        <div className="engine-dual-grid">
-          {/* Card 1: Consumer & Merchant Experience */}
-          <div className="engine-path-card consumer-card">
-            <div className="path-card-ambient" />
-            <div className="path-card-top">
-              <div className="path-icon-avatar teal">
-                <Smartphone className="w-6 h-6" />
-              </div>
-              <div className="path-badge-group">
-                <span className="path-badge teal">01 · CONSUMER WALLET</span>
-                <span className="path-subtag">FOR BUYERS &amp; MERCHANTS</span>
-              </div>
-            </div>
-
-            <h3 className="path-title">Dinari Mobile App</h3>
-            <p className="path-lead">
-              The intuitive consumer wallet for everyday protected commerce in Algeria. Buy with peace of mind and sell with guaranteed payouts.
-            </p>
-
-            <div className="path-feature-stack">
-              <div className="path-feature-item">
-                <div className="path-check-icon teal"><CheckCircle2 className="w-4 h-4" /></div>
-                <div>
-                  <strong>Protected Escrow Hold</strong>
-                  <span>Your funds are locked safely until you inspect the parcel upon delivery.</span>
-                </div>
-              </div>
-
-              <div className="path-feature-item">
-                <div className="path-check-icon teal"><CheckCircle2 className="w-4 h-4" /></div>
-                <div>
-                  <strong>Secret OTP / PIN Handover</strong>
-                  <span>The carrier receives release approval only when you give your secret delivery code.</span>
-                </div>
-              </div>
-
-              <div className="path-feature-item">
-                <div className="path-check-icon teal"><CheckCircle2 className="w-4 h-4" /></div>
-                <div>
-                  <strong>Instant DZD Top-Up &amp; Balance</strong>
-                  <span>Seamless recharge using CIB or Edahabia cards with instant transaction receipts.</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="path-action-row">
-              <a className="button path-btn-primary teal" href="#download">
-                <Download className="w-4 h-4" />
-                <span>Get Dinari App</span>
-              </a>
-              <span className="path-hint">iOS &amp; Android v1.0.5</span>
-            </div>
+        <div className="benefits-two-col">
+          <div className="benefit-col buyer-col">
+            <div className="benefit-pill">FOR BUYERS</div>
+            <h3>Never worry about scams again</h3>
+            <ul className="benefit-list">
+              <li>✓ Money is never sent to the seller in advance</li>
+              <li>✓ You inspect the parcel physically before validating</li>
+              <li>✓ Instant refund if the wrong item or empty box arrives</li>
+            </ul>
           </div>
 
-          {/* Central Synchronized Ledger Node */}
-          <div className="engine-central-bridge">
-            <div className="bridge-vertical-line" />
-            <div className="bridge-pill">
-              <span className="bridge-pulse" />
-              <div className="bridge-text">
-                <strong>UNIFIED REAL-TIME LEDGER</strong>
-                <small>Synchronized state &amp; audit trail</small>
-              </div>
-            </div>
-            <div className="bridge-vertical-line" />
-          </div>
-
-          {/* Card 2: B2B Enterprise & Developers */}
-          <div className="engine-path-card b2b-card">
-            <div className="path-card-ambient" />
-            <div className="path-card-top">
-              <div className="path-icon-avatar navy">
-                <Code2 className="w-6 h-6" />
-              </div>
-              <div className="path-badge-group">
-                <span className="path-badge navy">02 · B2B INFRASTRUCTURE</span>
-                <span className="path-subtag">FOR MARKETPLACES &amp; APIS</span>
-              </div>
-            </div>
-
-            <h3 className="path-title">Dinari Engine (API)</h3>
-            <p className="path-lead">
-              The programmable escrow and payout kernel. Integrate programmatic fund locks, automated commission splits, and carrier webhooks into your stack.
-            </p>
-
-            <div className="path-feature-stack">
-              <div className="path-feature-item">
-                <div className="path-check-icon navy"><CheckCircle2 className="w-4 h-4" /></div>
-                <div>
-                  <strong>Programmatic Escrow APIs</strong>
-                  <span>Lock and release funds triggered directly by logistics events and merchant webhooks.</span>
-                </div>
-              </div>
-
-              <div className="path-feature-item">
-                <div className="path-check-icon navy"><CheckCircle2 className="w-4 h-4" /></div>
-                <div>
-                  <strong>Automated Split Settlement</strong>
-                  <span>Retain marketplace commissions automatically while disbursing net amounts to vendors.</span>
-                </div>
-              </div>
-
-              <div className="path-feature-item">
-                <div className="path-check-icon navy"><CheckCircle2 className="w-4 h-4" /></div>
-                <div>
-                  <strong>Licensed Banking &amp; Custody Rails</strong>
-                  <span>Dedicated fiduciary custody accounts and automated reconciliation with SATIM networks.</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="path-action-row">
-              <a className="button path-btn-primary navy" href="/engine">
-                <span>Explore Engine Docs</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-              <a className="path-btn-secondary" href="/engine#sandbox">
-                <span>Try Sandbox DZD</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Compact 3-Step Lifecycle Banner */}
-        <div className="engine-lifecycle-bar">
-          <div className="lifecycle-step-item">
-            <span className="lifecycle-num">01</span>
-            <div className="lifecycle-content">
-              <strong>Order &amp; Hold</strong>
-              <span>Buyer funds locked in escrow</span>
-            </div>
-          </div>
-          <div className="lifecycle-divider"><ArrowRight className="w-4 h-4" /></div>
-          <div className="lifecycle-step-item">
-            <span className="lifecycle-num">02</span>
-            <div className="lifecycle-content">
-              <strong>Dispatch &amp; Track</strong>
-              <span>Carrier moves parcel with live telemetry</span>
-            </div>
-          </div>
-          <div className="lifecycle-divider"><ArrowRight className="w-4 h-4" /></div>
-          <div className="lifecycle-step-item">
-            <span className="lifecycle-num">03</span>
-            <div className="lifecycle-content">
-              <strong>Inspect &amp; Settle</strong>
-              <span>Secret OTP entered $\rightarrow$ seller paid instantly</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section className="section trust-section" id="securite">
-      <div className="trust-ambient-orb" />
-      <div className="container">
-        {/* Section Header */}
-        <div className="section-head split trust-head">
-          <div>
-            <div className="kicker kicker-teal">
-              <span className="pulse-dot-teal" /> SECURITY &amp; TRANSPARENCY
-            </div>
-            <h2>
-              Trust shouldn’t be<br />
-              <span className="trust-gradient-text">a black box.</span>
-            </h2>
-          </div>
-          <div className="trust-head-copy">
-            <p>
-              Trust is built through verifiable rules, cryptographic access controls, and transparent transaction state machines at every stage.
-            </p>
-            <div className="trust-live-pill">
-              <span className="live-ping-dot" /> Active Transaction State Machine
-            </div>
-          </div>
-        </div>
-
-        {/* 6-Card Modern Fintech Security Grid */}
-        <div className="trust-grid-v2">
-          {trustFeatures.map((item, idx) => {
-            const Icon = item.icon
-            const isExtraMobile = idx >= 4
-            return (
-              <div
-                className={`trust-card-v2 ${isExtraMobile && !showAllSecurityMobile ? 'mobile-hidden' : ''}`}
-                key={item.title}
-              >
-                <div className="trust-card-ambient" />
-                <div className="trust-card-top">
-                  <div className="trust-icon-box">
-                    <Icon />
-                  </div>
-                  <div className="trust-badges">
-                    <span className="trust-slot-num">{item.num}</span>
-                    <span className="trust-metric-badge">{item.metric}</span>
-                  </div>
-                </div>
-
-                <div className="trust-card-body">
-                  <span className="trust-tag-label">{item.tag}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.desc}</p>
-                </div>
-
-                <div className="trust-card-footer">
-                  <div className="trust-meta-code">
-                    <span className="trust-meta-led" />
-                    <code>{item.meta}</code>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-
-        {/* Mobile Accordion Toggle for Extra Security Items */}
-        <div className="mobile-only" style={{ textAlign: 'center', margin: '14px 0 18px' }}>
-          <button
-            type="button"
-            className="mobile-details-btn"
-            onClick={() => setShowAllSecurityMobile(!showAllSecurityMobile)}
-            aria-expanded={showAllSecurityMobile}
-            style={{ margin: '0 auto' }}
-          >
-            <span>{showAllSecurityMobile ? 'Hide extra security items' : 'View all security controls'}</span>
-            {showAllSecurityMobile ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-          </button>
-        </div>
-
-        {/* Bottom Trust & Assurance Guarantee Strip */}
-        <div className="trust-assurance-strip">
-          <div className="assurance-item">
-            <div className="assurance-icon"><ShieldCheck /></div>
-            <div>
-              <b>Protected Escrow</b>
-              <span>Funds locked until delivery is formally verified</span>
-            </div>
-          </div>
-          <div className="assurance-item">
-            <div className="assurance-icon"><Lock /></div>
-            <div>
-              <b>TLS 1.3 Encryption</b>
-              <span>All network requests protected with modern cryptographic ciphers</span>
-            </div>
-          </div>
-          <div className="assurance-item">
-            <div className="assurance-icon"><Repeat /></div>
-            <div>
-              <b>Deterministic Idempotency</b>
-              <span>Guaranteed duplicate protection across all write endpoints</span>
-            </div>
-          </div>
-          <div className="assurance-item">
-            <div className="assurance-icon"><Scale /></div>
-            <div>
-              <b>Arbitration Process</b>
-              <span>Balanced dispute mediation backed by verifiable carrier records</span>
-            </div>
+          <div className="benefit-col seller-col">
+            <div className="benefit-pill seller-pill">FOR SELLERS</div>
+            <h3>Zero fake orders or unpaid deliveries</h3>
+            <ul className="benefit-list">
+              <li>✓ Funds are reserved before you spend a dinar on shipping</li>
+              <li>✓ Say goodbye to buyers refusing delivery at the door</li>
+              <li>✓ Fast, direct payout credited to your balance or bank</li>
+            </ul>
           </div>
         </div>
       </div>
