@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://dinari.com'),
   title: 'Dinari — Portefeuille digital & Paiements sécurisés en Algérie',
   description:
-    'Dinari est votre portefeuille digital pour payer par carte CIB et Edahabia via SATIM, envoyer de l’argent instantanément et acheter en ligne avec la garantie que votre argent est protégé jusqu’à la livraison.',
+    'Dinari est votre portefeuille digital pour payer par carte CIB et Edahabia, envoyer de l’argent instantanément et acheter en ligne avec la garantie que votre argent est protégé jusqu’à la livraison.',
   applicationName: 'Dinari',
   authors: [{ name: 'Dinari' }],
   keywords: [
@@ -15,7 +15,6 @@ export const metadata: Metadata = {
     'Portefeuille digital',
     'Paiement CIB',
     'Carte Edahabia',
-    'SATIM',
     'Paiement en ligne Algérie',
     'Achat protégé',
     'Séquestre',

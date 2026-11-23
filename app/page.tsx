@@ -18,16 +18,15 @@ import {
   Menu,
   X,
   Download,
-  ExternalLink,
-  ShieldAlert,
-  ArrowRight,
   Store,
   UserCheck,
   Building2,
-  FileText,
   Mail,
   MapPin,
   Check,
+  ArrowRight,
+  Shield,
+  FileText,
 } from 'lucide-react'
 
 const APK_PATH = '/downloads/dinari-v1.0.5.apk'
@@ -35,6 +34,10 @@ const APK_PATH = '/downloads/dinari-v1.0.5.apk'
 export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [downloadModalOpen, setDownloadModalOpen] = useState(false)
+  const [legalModalContent, setLegalModalContent] = useState<null | {
+    title: string
+    body: React.ReactNode
+  }>(null)
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0)
 
   const toggleFaq = (index: number) => {
@@ -252,7 +255,7 @@ export default function HomePage() {
                 </a>
                 <span className="hidden sm:inline text-gray-300">•</span>
                 <span className="text-gray-500 font-normal">
-                  [Bientôt disponible sur Google Play et App Store]
+                  Bientôt disponible sur Google Play et App Store
                 </span>
               </div>
             </div>
@@ -294,7 +297,7 @@ export default function HomePage() {
                       CIB & Edahabia
                     </p>
                     <p className="text-[11px] text-gray-500">
-                      Paiements via SATIM
+                      Paiements 100% sécurisés
                     </p>
                   </div>
                 </div>
@@ -335,7 +338,7 @@ export default function HomePage() {
                   Cartes CIB & Edahabia
                 </h4>
                 <p className="text-xs text-gray-600 leading-normal">
-                  Intégration bancaire officielle via le réseau SATIM.
+                  Réglez directement avec votre carte bancaire ou postale en toute simplicité.
                 </p>
               </div>
             </div>
@@ -446,12 +449,12 @@ export default function HomePage() {
                 <p className="text-sm text-gray-600 leading-relaxed">
                   Réglez en toute confiance avec votre carte bancaire CIB de
                   n'importe quelle banque algérienne ou votre carte postale Edahabia.
-                  La transaction est gérée via la passerelle officielle sécurisée SATIM.
+                  La transaction est traitée via une passerelle bancaire sécurisée.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-[#E2EEFC]/80 flex items-center gap-2 text-xs font-semibold text-gray-700">
                 <Check className="w-4 h-4 text-[#14A085]" />
-                <span>Compatible CIB & Edahabia via SATIM</span>
+                <span>Compatible CIB & Edahabia</span>
               </div>
             </div>
 
@@ -580,8 +583,8 @@ export default function HomePage() {
               Pourquoi vous pouvez faire confiance à Dinari
             </h2>
             <p className="text-base text-gray-300 leading-relaxed">
-              Une sécurité rigoureuse, basée sur des standards bancaires officiels
-              et une protection concrète de chaque dinar.
+              Une sécurité rigoureuse, pensée pour protéger chaque transaction
+              et garantir la sérénité des acheteurs comme des vendeurs en Algérie.
             </p>
           </div>
 
@@ -590,19 +593,19 @@ export default function HomePage() {
             <div className="bg-[#002242] p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-[#0D7377]/30 border border-[#0D7377]/40 text-[#FFD700] flex items-center justify-center mb-5">
-                  <Building2 className="w-6 h-6" />
+                  <CreditCard className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2.5">
-                  Standards bancaires SATIM
+                  Paiements par carte sécurisés
                 </h3>
                 <p className="text-sm text-gray-300 leading-relaxed">
-                  Les paiements par carte CIB et Edahabia s'effectuent via les
-                  canaux officiels du réseau interbancaire algérien (SATIM).
-                  Vos codes confidentiels ne nous sont jamais transmis.
+                  Vos paiements par carte CIB et Edahabia s'effectuent via une
+                  passerelle bancaire sécurisée. Vos codes confidentiels ne
+                  nous sont jamais transmis.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-white/10 text-xs text-gray-400">
-                Normes interbancaires nationales
+                Cartes bancaires CIB & Edahabia
               </div>
             </div>
 
@@ -667,12 +670,12 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Legal Transparency & Status box */}
+          {/* Legal Transparency box */}
           <div className="max-w-4xl mx-auto rounded-2xl bg-white/5 border border-white/10 p-6 md:p-8 text-center text-sm text-gray-300">
             <p className="font-semibold text-white mb-2">
-              Note d'information & Transparence réglementaire
+              Note d'information & Transparence
             </p>
-            <p className="leading-relaxed mb-3">
+            <p className="leading-relaxed">
               Dinari est une plateforme technologique algérienne de portefeuille
               digital, de sécurisation de transactions et d'achats en ligne.{' '}
               <span className="text-[#FFD700] font-medium">
@@ -680,9 +683,6 @@ export default function HomePage() {
               </span>
               , ne collecte pas de dépôts d'épargne avec intérêts et n'octroie
               aucun crédit.
-            </p>
-            <p className="text-xs text-gray-400">
-              [À COMPLÉTER: Statut d'homologation SATIM et cadre réglementaire officiel]
             </p>
           </div>
         </div>
@@ -831,7 +831,7 @@ export default function HomePage() {
               Questions fréquemment posées
             </h2>
             <p className="text-base text-gray-600 leading-relaxed">
-              Des réponses directes et sans détour pour tout comprendre sur le
+              Des réponses directes et transparentes pour tout comprendre sur le
               fonctionnement de Dinari.
             </p>
           </div>
@@ -875,7 +875,7 @@ export default function HomePage() {
                 aria-expanded={openFaqIndex === 1}
               >
                 <span className="text-base sm:text-lg font-bold text-[#1A365D]">
-                  Quelles cartes bancaires puis-je utiliser sur Dinari ?
+                  Quelles cartes puis-je utiliser sur Dinari ?
                 </span>
                 <ChevronDown
                   className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
@@ -891,7 +891,7 @@ export default function HomePage() {
                   <ul className="list-disc list-inside mt-2 space-y-1">
                     <li>
                       La carte interbancaire <strong>CIB</strong> (délivrée par
-                      toutes les banques publiques et privées en Algérie).
+                      toutes les banques en Algérie).
                     </li>
                     <li>
                       La carte <strong>Edahabia</strong> (délivrée par Algérie
@@ -900,7 +900,7 @@ export default function HomePage() {
                   </ul>
                   <p className="mt-2">
                     Toutes les opérations par carte sont traitées conformément
-                    aux protocoles sécurisés officiels de la SATIM.
+                    aux protocoles de sécurité les plus rigoureux.
                   </p>
                 </div>
               )}
@@ -970,8 +970,8 @@ export default function HomePage() {
                 <div className="px-6 pb-6 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#F4F9FF]/40">
                   <p>
                     <strong>Non.</strong> Lorsque vous effectuez un paiement par
-                    carte, la saisie s'effectue directement sur l'interface
-                    sécurisée de la SATIM. Dinari ne voit, ne traite et ne
+                    carte, la saisie s'effectue directement sur une interface
+                    bancaire sécurisée. Dinari ne voit, ne traite et ne
                     conserve jamais vos numéros de carte bancaire ni votre code
                     confidentiel.
                   </p>
@@ -1003,7 +1003,7 @@ export default function HomePage() {
                     rendre dans la section « Espace Vendeur ». Vous pourrez y
                     renseigner les informations de votre activité, ajouter vos
                     produits et commencer à recevoir des paiements sécurisés dès
-                    validation de votre profil.
+                    activation de votre profil.
                   </p>
                 </div>
               )}
@@ -1040,7 +1040,7 @@ export default function HomePage() {
                     .
                   </p>
                   <p className="mt-2 text-xs text-gray-500">
-                    [À COMPLÉTER: Disponibilité officielle sur Google Play Store et Apple App Store]
+                    La disponibilité sur Google Play Store et Apple App Store sera annoncée prochainement.
                   </p>
                 </div>
               )}
@@ -1077,11 +1077,11 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-teal-100">
-            <span className="px-3 py-1.5 rounded-full bg-white/10 border border-white/15">
-              [Bientôt disponible sur Google Play]
+            <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15">
+              Disponible en téléchargement direct Android
             </span>
-            <span className="px-3 py-1.5 rounded-full bg-white/10 border border-white/15">
-              [Bientôt disponible sur l'App Store]
+            <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15">
+              Bientôt sur Google Play & App Store
             </span>
           </div>
         </div>
@@ -1114,9 +1114,9 @@ export default function HomePage() {
                 protégés. Réglez par carte CIB/Edahabia, transférez sans délai et
                 achetez en ligne en toute sérénité.
               </p>
-              <div className="text-xs text-gray-400">
-                [À COMPLÉTER: Liens officiels vers réseaux sociaux Dinari]
-              </div>
+              <p className="text-xs text-gray-400">
+                Application officielle Dinari Algérie.
+              </p>
             </div>
 
             {/* Links Col 1: Fonctionnalités */}
@@ -1166,7 +1166,7 @@ export default function HomePage() {
               <ul className="space-y-2.5 text-sm text-gray-300">
                 <li>
                   <a href="#securite" className="hover:text-white transition-colors">
-                    Standards SATIM
+                    Sécurité des paiements
                   </a>
                 </li>
                 <li>
@@ -1175,19 +1175,113 @@ export default function HomePage() {
                   </a>
                 </li>
                 <li>
-                  <span className="text-gray-400 cursor-not-allowed">
-                    [À COMPLÉTER: CGU]
-                  </span>
+                  <button
+                    onClick={() =>
+                      setLegalModalContent({
+                        title: "Conditions d'utilisation (CGU)",
+                        body: (
+                          <div className="space-y-3 text-sm text-gray-600 leading-relaxed">
+                            <p>
+                              <strong>1. Objet du service :</strong> Dinari est
+                              une application de portefeuille digital et
+                              d'intermédiation technique facilitant les paiements
+                              et les achats protégés entre acheteurs et vendeurs
+                              en Algérie.
+                            </p>
+                            <p>
+                              <strong>2. Nature de la plateforme :</strong> Dinari
+                              n'est pas un établissement de crédit ni une banque.
+                              Aucune opération d'épargne avec intérêts ni d'octroi
+                              de crédit n'est proposée.
+                            </p>
+                            <p>
+                              <strong>3. Séquestre sur les achats :</strong> Pour
+                              chaque transaction réalisée via la marketplace, les
+                              fonds restent consignés sous séquestre jusqu'à la
+                              confirmation de réception conforme par l'acheteur.
+                            </p>
+                            <p>
+                              <strong>4. Cartes de paiement :</strong> Les
+                              opérations par carte CIB et Edahabia sont exécutées
+                              sur des passerelles de paiement sécurisées. Dinari
+                              ne conserve aucune donnée confidentielle de carte.
+                            </p>
+                          </div>
+                        ),
+                      })
+                    }
+                    className="hover:text-white transition-colors text-left"
+                  >
+                    Conditions d'utilisation (CGU)
+                  </button>
                 </li>
                 <li>
-                  <span className="text-gray-400 cursor-not-allowed">
-                    [À COMPLÉTER: Confidentialité]
-                  </span>
+                  <button
+                    onClick={() =>
+                      setLegalModalContent({
+                        title: 'Politique de confidentialité',
+                        body: (
+                          <div className="space-y-3 text-sm text-gray-600 leading-relaxed">
+                            <p>
+                              <strong>1. Protection des données :</strong> Vos
+                              données personnelles sont traitées avec la plus
+                              stricte confidentialité et protégées par des
+                              protocoles de chiffrement conformes aux standards
+                              actuels (SSL/TLS).
+                            </p>
+                            <p>
+                              <strong>2. Coordonnées bancaires :</strong> Vos
+                              codes secrets (code PIN) et vos numéros complets de
+                              carte ne transitent jamais en clair et ne sont
+                              jamais stockés sur nos serveurs.
+                            </p>
+                            <p>
+                              <strong>3. Utilisation des données :</strong> Vos
+                              informations ne sont utilisées que pour le bon
+                              fonctionnement de vos transferts, commandes et
+                              notifications de livraison.
+                            </p>
+                          </div>
+                        ),
+                      })
+                    }
+                    className="hover:text-white transition-colors text-left"
+                  >
+                    Politique de confidentialité
+                  </button>
                 </li>
                 <li>
-                  <span className="text-gray-400 cursor-not-allowed">
-                    [À COMPLÉTER: Mentions Légales]
-                  </span>
+                  <button
+                    onClick={() =>
+                      setLegalModalContent({
+                        title: 'Mentions légales',
+                        body: (
+                          <div className="space-y-3 text-sm text-gray-600 leading-relaxed">
+                            <p>
+                              <strong>Éditeur :</strong> Plateforme Dinari
+                              Algérie.
+                            </p>
+                            <p>
+                              <strong>Activité :</strong> Solution technologique
+                              de paiement et portefeuille digital.
+                            </p>
+                            <p>
+                              <strong>Contact :</strong> contact@dinari.com — Alger,
+                              Algérie.
+                            </p>
+                            <p>
+                              <strong>Statut :</strong> Dinari est une solution
+                              technologique d'intermédiation et ne constitue pas
+                              un établissement bancaire.
+                            </p>
+                          </div>
+                        ),
+                      })
+                    }
+                    className="hover:text-white transition-colors text-left"
+                  >
+                    Mentions légales
+                  </button>
                 </li>
               </ul>
             </div>
@@ -1310,7 +1404,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <span className="text-[11px] font-semibold text-gray-500 bg-gray-200/80 px-2.5 py-1 rounded-full">
-                  [Bientôt disponible]
+                  Bientôt disponible
                 </span>
               </div>
 
@@ -1328,7 +1422,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <span className="text-[11px] font-semibold text-gray-500 bg-gray-200/80 px-2.5 py-1 rounded-full">
-                  [Bientôt disponible]
+                  Bientôt disponible
                 </span>
               </div>
             </div>
@@ -1337,6 +1431,46 @@ export default function HomePage() {
               <button
                 onClick={() => setDownloadModalOpen(false)}
                 className="text-xs font-semibold text-gray-500 hover:text-gray-800"
+              >
+                Fermer
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ===================================================================
+          MODAL: TEXTES LÉGAUX (CGU, Confidentialité, Mentions légales)
+      ==================================================================== */}
+      {legalModalContent && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border border-gray-100 animate-in zoom-in-95 duration-150 text-left max-h-[85vh] overflow-y-auto">
+            <button
+              onClick={() => setLegalModalContent(null)}
+              className="absolute top-5 right-5 p-2 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+              aria-label="Fermer la fenêtre"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 text-[#0D7377] flex items-center justify-center mb-4">
+              <FileText className="w-5 h-5" />
+            </div>
+
+            <h3 className="text-xl font-bold text-[#1A365D] mb-4">
+              {legalModalContent.title}
+            </h3>
+
+            <div className="mb-6">{legalModalContent.body}</div>
+
+            <div className="pt-3 border-t border-gray-100 text-right">
+              <button
+                onClick={() => setLegalModalContent(null)}
+                className="px-5 py-2 rounded-xl bg-[#0D7377] text-white text-xs font-semibold hover:bg-[#095053] transition-colors"
               >
                 Fermer
               </button>
