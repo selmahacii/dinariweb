@@ -1,1243 +1,1349 @@
 'use client'
 
-import { useState } from 'react'
+import React, { useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
 import {
-  Activity,
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowRightLeft,
-  ArrowUp,
-  ArrowUpRight,
-  BadgeCheck,
-  Bell,
-  Check,
-  CheckCircle2,
-  ChevronDown,
-  ChevronUp,
-  CircleCheck,
-  Code2,
-  Copy,
+  Wallet,
   CreditCard,
-  Download,
-  ExternalLink,
-  Eye,
-  FileText,
-  GitBranch,
-  Globe,
-  Headphones,
-  Lock,
-  Mail,
-  MapPin,
-  Menu,
-  Network,
+  ArrowRightLeft,
   QrCode,
-  Repeat,
-  RotateCcw,
-  Scale,
-  Server,
-  Shield,
   ShieldCheck,
   ShoppingBag,
+  CheckCircle2,
+  Lock,
+  Headphones,
   Smartphone,
-  Terminal,
-  Truck,
-  Users,
-  Wallet,
+  ChevronDown,
+  Menu,
   X,
-  Zap,
+  Download,
+  ExternalLink,
+  ShieldAlert,
+  ArrowRight,
+  Store,
+  UserCheck,
+  Building2,
+  FileText,
+  Mail,
+  MapPin,
+  Check,
 } from 'lucide-react'
 
-const APK_DOWNLOAD_URL = '/downloads/dinari-v1.0.5.apk'
+const APK_PATH = '/downloads/dinari-v1.0.5.apk'
 
-const problemPointsBuyer = [
-  'Et si le colis reçu ne correspond pas à ce qui a été promis ?',
-  'Et si le produit arrive endommagé ou défectueux ?',
-  'Payer en avance comporte un risque d’abandon ou d’arnaque.',
-]
+export default function HomePage() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [downloadModalOpen, setDownloadModalOpen] = useState(false)
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0)
 
-const problemPointsSeller = [
-  'What if I ship the package and the buyer refuses to pay?',
-  'Failed deliveries incur return costs and lock up inventory.',
-  'Attendre l’argent du transporteur crée de l’incertitude de trésorerie.',
-]
+  const toggleFaq = (index: number) => {
+    setOpenFaqIndex(openFaqIndex === index ? null : index)
+  }
 
-const featureItems = [
-  {
-    icon: ShieldCheck,
-    tag: 'Buyer Protection',
-    title: 'Vérification avant déblocage',
-    desc: 'Buyers verify condition and satisfaction before funds are disbursed to the merchant.',
-    badge: 'Protected Funds',
-    accent: 'teal',
-  },
-  {
-    icon: Lock,
-    tag: 'Merchant Protection',
-    title: 'Transaction garantie à l’expédition',
-    desc: 'Sellers receive authenticated proof that payment is safely locked in escrow prior to shipping.',
-    badge: 'Paiement garanti',
-    accent: 'gold',
-  },
-  {
-    icon: Wallet,
-    tag: 'DZD Management',
-    title: 'Digital Wallet in Dinars (DZD)',
-    desc: 'A digital wallet to manage balances, pay for purchases, and receive settlements transparently.',
-    badge: 'Instant DZD Balance',
-    accent: 'teal',
-  },
-  {
-    icon: Activity,
-    tag: 'Traceability',
-    title: 'Transparent Milestone Tracking',
-    desc: 'Every status is synchronized in real time with the logistics carrier, from initial dispatch scan to final inspection.',
-    badge: 'Synchronized Statuses',
-    accent: 'teal',
-  },
-  {
-    icon: BadgeCheck,
-    tag: 'Deterministic',
-    title: 'Predefined Settlement Rules',
-    desc: 'Disbursement terms and inspection windows are agreed upfront, eliminating unexpected delays.',
-    badge: 'Deterministic Terms',
-    accent: 'gold',
-  },
-  {
-    icon: Scale,
-    tag: 'Resolution',
-    title: 'Dispute & Exception Management',
-    desc: 'In case of damaged goods or logistics issues, our mediation team resolves claims objectively.',
-    badge: 'Dedicated Mediation',
-    accent: 'teal',
-  },
-]
-
-const flowSteps = [
-  {
-    num: '01',
-    tag: 'Order',
-    title: 'Order Initiation',
-    desc: 'The buyer selects the item and initiates the transaction with agreed conditions.',
-    badge: 'Terms Agreed',
-    Icon: ShoppingBag,
-  },
-  {
-    num: '02',
-    tag: 'Payment',
-    title: 'Payment Escrow',
-    desc: 'The buyer funds the transaction via their Dinari wallet or debit card.',
-    badge: 'Funds Secured',
-    Icon: CreditCard,
-  },
-  {
-    num: '03',
-    tag: 'Escrow',
-    title: 'Escrow Hold',
-    desc: 'Funds are securely locked in custody and cannot be accessed without delivery validation.',
-    badge: 'Protected Funds',
-    Icon: ShieldCheck,
-    highlight: true,
-  },
-  {
-    num: '04',
-    tag: 'Shipping',
-    title: 'Tracked Dispatch',
-    desc: 'The seller ships goods knowing payment is already guaranteed and locked.',
-    badge: 'Synced Tracking',
-    Icon: Truck,
-  },
-  {
-    num: '05',
-    tag: 'Inspection',
-    title: 'Delivery & Release',
-    desc: 'The buyer receives and inspects the goods, authorizing instant payout.',
-    badge: 'Instant Settlement',
-    Icon: CheckCircle2,
-  },
-]
-
-const transactionSteps = [
-  {
-    num: '01',
-    title: 'Order Agreement',
-    status: 'ORDER',
-    badge: 'Terms Agreed',
-    desc: 'Buyer and seller agree on item details, price, and fulfillment conditions. Order is recorded with clear terms.',
-    amount: '25 000 DZD',
-    escrow: 'En attente de paiement',
-    carrier: 'Carrier · Préparé',
-    guarantee: 'Conditions convenues',
-    points: [
-      'Validation claire du montant et des détails du produit',
-      'Conditions de validation et délais d’inspection définis',
-      'Notification envoyée en direct aux deux parties',
-    ],
-  },
-  {
-    num: '02',
-    title: 'Secured Payment',
-    status: 'PAYMENT',
-    badge: 'Funds Verified',
-    desc: 'Buyer funds the order via Dinari balance or bank card. Available balance is checked before dispatch.',
-    amount: '25,000 DZD',
-    escrow: 'Balance Check OK',
-    carrier: 'Awaiting Carrier Pickup',
-    guarantee: 'Protected Transaction',
-    points: [
-      'Instant balance and limit verification',
-      'Strong buyer authentication (2FA)',
-      'Immediate order status update',
-    ],
-  },
-  {
-    num: '03',
-    title: 'Escrow Lock',
-    status: 'ESCROWED',
-    badge: 'Protected Funds',
-    desc: 'The transaction amount is safely locked in escrow: protected from early disbursement and shielded against order loss.',
-    amount: '25 000 DZD',
-    escrow: 'Funds Held in Escrow',
-    carrier: 'Shipping Waybill Issued',
-    guarantee: 'Dinari Bilateral Guarantee',
-    points: [
-      'Amount locked until delivery inspection',
-      'Seller notified that payout is secured',
-      'Buyer guaranteed against unfulfilled orders',
-    ],
-  },
-  {
-    num: '04',
-    title: 'Shipment in Transit',
-    status: 'IN TRANSIT',
-    badge: 'Parcel in Transit',
-    desc: 'The seller fulfills and hands over the parcel to the logistics carrier with synchronized tracking.',
-    amount: '25 000 DZD',
-    escrow: 'Active Escrow (In Transit)',
-    carrier: 'Carrier · In Transit',
-    guarantee: 'Transparent Tracking',
-    points: [
-      'Carrier pickup with tracking number assigned',
-      'Real-time status updates accessible to both parties',
-      'Arrival notification pushed to buyer',
-    ],
-  },
-  {
-    num: '05',
-    title: 'Delivery & Inspection',
-    status: 'DELIVERED',
-    badge: 'Inspection Completed',
-    desc: 'The buyer inspects the parcel upon arrival and inputs their confidential OTP to validate satisfaction.',
-    amount: '25,000 DZD',
-    escrow: 'Validation Confirmed',
-    carrier: 'Delivered to Recipient',
-    guarantee: 'Proof-of-Delivery Inspection',
-    points: [
-      'Physical handover to recipient',
-      'Product conformity inspection window',
-      'Release authorization via secret OTP / QR',
-    ],
-  },
-  {
-    num: '06',
-    title: 'Settlement',
-    status: 'RÈGLEMENT',
-    badge: 'Transaction Completed',
-    desc: 'Upon verified delivery validation, escrowed funds are instantly released and credited to the seller balance.',
-    amount: '25 000 DZD',
-    escrow: 'Released & Disbursed',
-    carrier: 'Delivery Completed',
-    guarantee: 'Settlement Completed',
-    points: [
-      'Instant credit to merchant balance',
-      'Digital receipt summary delivered to both parties',
-      'Final closure of the transaction',
-    ],
-  },
-]
-
-const architectureItems = [
-  {
-    title: 'Funding check',
-    tag: 'PROVISION', desc: 'Verifies in real time that buyer funds and limits are available before locking the transaction.',
-    endpoint: 'POST /v1/funding/verify',
-  },
-  {
-    title: 'Business rules',
-    tag: 'RULES', desc: 'Applies automated business logic, platform fee splits, and custom release criteria.',
-    endpoint: 'POST /v1/rules/evaluate',
-  },
-  {
-    title: 'Operation Ledger', tag: 'LEDGER', desc: 'Maintains an immutable double-entry ledger for transparent accounting balance and compliance.',
-    endpoint: 'GET /v1/ledger/accounts/{id}',
-  },
-  {
-    title: 'Escrow hold',
-    tag: 'ESCROW',
-    desc: 'Locks and protects transaction funds until delivery is verified.',
-    endpoint: 'POST /v1/escrow/hold',
-  },
-  {
-    title: 'Auto-Settlement', tag: 'SETTLEMENT', desc: 'Automates payouts and instant disbursements to merchants once fulfillment is verified.',
-    endpoint: 'POST /v1/settlement/release',
-  },
-  {
-    title: 'Reconciliation',
-    tag: 'RECONCILIATION', desc: 'Reconciles bank entries with carrier telemetry and webhook receipts automatically.',
-    endpoint: 'POST /v1/reconcile/run',
-  },
-  {
-    title: 'Dispute Management', tag: 'DISPUTES', desc: 'Handles returns, frozen escrows, and claim mediation through deterministic workflows.',
-    endpoint: 'POST /v1/disputes/escalate',
-  },
-  {
-    title: 'Webhooks & Events', tag: 'EVENTS', desc: 'Streams signed HMAC-SHA256 event notifications to platform servers on every transition.',
-    endpoint: 'EVENT transaction.escrow.locked',
-  },
-]
-
-const faqs = [
-  {
-    id: 1,
-    category: 'escrow',
-    tag: 'ESCROW',
-    q: 'What is Dinari?',
-    a: 'Dinari is a trust and transaction-protection platform for digital commerce in Algeria. It allows buyers to purchase with complete confidence and merchants to fulfill orders knowing payment is locked in escrow.',
-    badges: ['Buyer Protection', 'Merchant Guarantee', 'Digital Commerce'],
-  },
-  {
-    id: 2,
-    category: 'escrow',
-    tag: 'HOW IT WORKS',
-    q: 'How does an escrow transaction work?',
-    a: 'The buyer funds the order, but funds are not sent directly to the seller: they are held in protected escrow. The seller ships the goods. Upon delivery, the buyer inspects the package and validates receipt with a secret OTP, instantly triggering settlement.',
-    badges: ['Secured Payment', 'Guaranteed Shipping', 'Inspection Window'],
-  },
-  {
-    id: 3,
-    category: 'escrow',
-    tag: 'PROTECTION',
-    q: 'Why is this safer than Cash on Delivery (COD) or direct wire?',
-    a: 'Direct payment exposes buyers to non-delivery or fraud. Cash on Delivery (COD) exposes sellers to high cancellation rates and costly return fees. Dinari protects both sides: funds are reserved upfront, and only released after inspection.',
-    badges: ['Zero Non-Payment Risk', 'Zero Blind Prepayment', 'Fair Bilateral Balance'],
-  },
-  {
-    id: 4,
-    category: 'escrow',
-    tag: 'DISPUTES & CLAIMS',
-    q: 'Que se passe-t-il si le produit reçu n’est pas conforme ?',
-    a: 'If the delivered product is defective or does not match the order, the buyer raises a dispute. Funds remain safely frozen in escrow while Dinari mediation team resolves the claim fairly.',
-    badges: ['Protected Funds', 'Procédure équitable', 'Assistance dédiée'],
-  },
-  {
-    id: 5,
-    category: 'engine',
-    tag: 'B2B INFRASTRUCTURE',
-    q: 'What is the difference between Dinari App and Dinari Engine?',
-    a: 'Dinari App is the mobile application for individuals and merchants to manage funds, make purchases, and track orders. Dinari Engine is the B2B developer infrastructure (REST API & Webhooks) allowing marketplaces and platforms to orchestrate programmable escrow within their own applications.',
-    badges: ['App for Consumers', 'Engine for Platforms', 'Unified Infrastructure'],
-  },
-  {
-    id: 6,
-    category: 'engine',
-    tag: 'INTEGRATION',
-    q: 'Does Dinari Engine replace existing payment gateways?',
-    a: 'No. Dinari Engine does not replace your acquirers or bank rails. It sits as a trust and conditional settlement orchestration layer on top of CIB/Edahabia payments to manage escrow logic, milestones, and split payouts.',
-    badges: ['Overlay Layer', 'Conditional Logic', 'Programmable APIs'],
-  },
-  {
-    id: 7,
-    category: 'escrow',
-    tag: 'MOBILE APP',
-    q: 'How do I get started with Dinari App?',
-    a: 'Download the app, create your verified account, top up your DZD balance via CIB/Edahabia, and initiate protected purchases or P2P transfers in seconds.',
-    badges: ['Android App', 'Live Tracking', 'DZD Balance'],
-  },
-  {
-    id: 8,
-    category: 'engine',
-    tag: 'DEVELOPERS',
-    q: 'How can a business or marketplace integrate the API?',
-    a: 'Engineering teams can explore the Dinari Engine developer portal, test escrow creation and webhooks in our DZD sandbox environment, and go live with licensed bank custody accounts.',
-    badges: ['Complete Docs', 'Sandbox Environment', 'Fast API Integration'],
-  },
-]
-
-function Brand({ dark = false }: { dark?: boolean }) {
   return (
-    <a href="#top" className={`brand ${dark ? 'brand-dark' : ''}`} aria-label="Dinari, accueil">
-      <img src="/images/dinari-logo.png" alt="" className="brand-mark-image" />
-      <span>Dinari</span>
-    </a>
-  )
-}
+    <div className="min-h-screen bg-white text-[#1A1A1A] flex flex-col font-sans">
+      {/* ===================================================================
+          1. HEADER (Navigation)
+      ==================================================================== */}
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all">
+        <div className="site-container flex items-center justify-between h-20">
+          {/* Logo */}
+          <Link
+            href="/"
+            className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D7377] rounded-lg"
+            aria-label="Dinari Accueil"
+          >
+            <div className="relative w-10 h-10 flex-shrink-0">
+              <Image
+                src="/images/dinari-logo.png"
+                alt="Logo Dinari"
+                fill
+                sizes="40px"
+                className="object-contain"
+                priority
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-2xl font-extrabold tracking-tight text-[#1A365D]">
+                Dinari
+              </span>
+              <span className="text-[10px] font-semibold text-[#0D7377] -mt-1 tracking-wider uppercase">
+                Algérie
+              </span>
+            </div>
+          </Link>
 
-function PhoneMockup({ className = '' }: { className?: string }) {
-  return (
-    <div className={`phone-wrap ${className}`} aria-label="Aperçu de l’application Dinari">
-      <div className="phone-glow" />
-      <div className="phone">
-        <div className="phone-notch">
-          <span className="notch-speaker" />
-          <span className="notch-camera" />
-        </div>
-        <div className="phone-screen">
-          <img
-            className="dashboard-reference"
-            src="/images/dinarii.png"
-            alt="Dinari Mobile App overview showing wallet balance, active orders, and transactions"
-          />
-          <div className="phone-reflection" />
-          <span className="live-status-ping" title="Delivery in progress" />
-        </div>
-      </div>
-    </div>
-  )
-}
+          {/* Desktop Nav */}
+          <nav
+            className="hidden md:flex items-center gap-8"
+            aria-label="Navigation principale"
+          >
+            <a
+              href="#services"
+              className="text-sm font-medium text-gray-700 hover:text-[#0D7377] transition-colors"
+            >
+              Fonctionnalités
+            </a>
+            <a
+              href="#securite"
+              className="text-sm font-medium text-gray-700 hover:text-[#0D7377] transition-colors"
+            >
+              Sécurité & Confiance
+            </a>
+            <a
+              href="#pour-qui"
+              className="text-sm font-medium text-gray-700 hover:text-[#0D7377] transition-colors"
+            >
+              Pour qui ?
+            </a>
+            <a
+              href="#vendeurs"
+              className="text-sm font-medium text-gray-700 hover:text-[#0D7377] transition-colors"
+            >
+              Espace Vendeurs
+            </a>
+            <a
+              href="#faq"
+              className="text-sm font-medium text-gray-700 hover:text-[#0D7377] transition-colors"
+            >
+              FAQ
+            </a>
+          </nav>
 
-const trustFeatures = [
-  {
-    num: '01',
-    icon: Activity,
-    tag: 'AUDITABILITY',
-    title: 'End-to-End Traceability',
-    desc: 'Every status transition is cryptographically logged and publicly auditable by both parties.',
-    meta: 'Historique clair & transparent',
-    metric: 'ISO Timestamped',
-  },
-  {
-    num: '02',
-    icon: ShieldCheck,
-    tag: 'SECURITY',
-    title: 'Contrôles d’accès & d’identité',
-    desc: 'Multi-factor authentication ensuring only authorized parties trigger fund release.',
-    meta: 'Verified Authentication',
-    metric: 'Hardware Security',
-  },
-  {
-    num: '03',
-    icon: Lock,
-    tag: 'DATA PRIVACY',
-    title: 'Encrypted Payload Protection',
-    desc: 'Transaction records and customer credentials are encrypted with AES-GCM at rest.',
-    meta: 'Données chiffrées & isolées',
-    metric: 'PCI-DSS Compliant Tier',
-  },
-  {
-    num: '04',
-    icon: Repeat,
-    tag: 'RELIABILITY',
-    title: 'Operation Idempotency',
-    desc: 'Payment orders cannot execute twice even in flaky 3G/4G coverage.',
-    meta: 'UUID Deduplication',
-    metric: 'Single Execution',
-  },
-  {
-    num: '05',
-    icon: CheckCircle2,
-    tag: 'TRANSPARENCY',
-    title: 'Double-Entry Audit Logs',
-    desc: 'Strict financial bookkeeping ensuring every single dinar in escrow is accounted for.',
-    meta: 'Structured Audit Logs',
-    metric: 'Continuous Verification',
-  },
-  {
-    num: '06',
-    icon: Scale,
-    tag: 'DISPUTE RESOLUTION',
-    title: 'Fair Dispute Escalation',
-    desc: 'Formalized resolution pathways for damaged shipments, mismatched items, and chargebacks.',
-    meta: 'Médiation & résolution équitable',
-    metric: 'Dedicated Support SLA',
-  },
-]
+          {/* Action Button */}
+          <div className="hidden md:flex items-center gap-4">
+            <button
+              onClick={() => setDownloadModalOpen(true)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D7377] text-white text-sm font-semibold hover:bg-[#095053] active:scale-[0.98] transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D7377] focus-visible:ring-offset-2"
+            >
+              <Download className="w-4 h-4" />
+              <span>Télécharger l'app</span>
+            </button>
+          </div>
 
-const apiCodeExamples = [
-  {
-    id: 'hold',
-    tab: '01 · Create Escrow',
-    method: 'POST',
-    endpoint: '/v1/escrow/hold',
-    status: '200 OK · 38ms',
-    code: `POST /v1/escrow/hold
-Content-Type: application/json
-Idempotency-Key: e7b1a204-58f2-4bc2
-
-{
-  "order_id": "ORD-10482",
-  "amount": 25000,
-  "currency": "DZD",
-  "buyer_id": "usr_dz_9410",
-  "seller_id": "mkt_dz_0028",
-  "carrier": "yalidine",
-  "tracking_code": "YAL-781920-DZ",
-  "auto_release": "on_verified_delivery"
-}`,
-    response: `{
-  "escrow_id": "esc_948201a",
-  "status": "held_in_escrow",
-  "amount_locked": 25000,
-  "buyer_guarantee": "active",
-  "created_at": "2026-10-02T22:30:00Z"
-}`,
-  },
-  {
-    id: 'release',
-    tab: '02 · Release Funds',
-    method: 'POST',
-    endpoint: '/v1/escrow/release',
-    status: '200 OK · 42ms',
-    code: `POST /v1/escrow/release
-Content-Type: application/json
-
-{
-  "escrow_id": "esc_948201a",
-  "confirmation_code": "OTP-7821",
-  "delivery_proof": "carrier_scan_confirmed",
-  "split": {
-    "merchant_net": 24250,
-    "platform_fee": 750
-  }
-}`,
-    response: `{
-  "escrow_id": "esc_948201a",
-  "status": "settled",
-  "merchant_payout": "credited_instantly",
-  "payout_reference": "VIR-SATIM-88219"
-}`,
-  },
-  {
-    id: 'webhook',
-    tab: '03 · Live Webhooks',
-    method: 'EVENT',
-    endpoint: 'transaction.escrow.locked',
-    status: 'SIGNED HMAC-SHA256',
-    code: `EVENT transaction.escrow.locked
-X-Dinari-Signature: t=179098,v1=9e8f...
-
-{
-  "event_id": "evt_09182371",
-  "event": "transaction.escrow.locked",
-  "timestamp": "2026-10-02T22:30:01Z",
-  "data": {
-    "escrow_id": "esc_948201a",
-    "order_id": "ORD-10482",
-    "amount": 25000,
-    "status": "protected"
-  }
-}`,
-    response: `HTTP/1.1 200 OK
-Acknowledged by your webhook receiver in 18ms`,
-  },
-]
-
-const cycleSteps = [
-  {
-    num: '01',
-    phase: 'STEP 01',
-    stepName: 'INITIATE',
-    title: 'Initiate Order',
-    tag: 'COMMERCIAL TERMS',
-    icon: FileText,
-    desc: 'Buyer and seller agree on the product, pricing, and fulfillment timeline. Dinari generates a clear, binding transaction summary.',
-    protocol: 'Bilateral Agreement & Locked Terms',
-    actors: 'Buyer ↔ Seller',
-    guarantee: 'Deterministic Terms',
-    codeEvent: 'order.created',
-    executionStatus: 'Order Created & Recorded',
-    specs: [
-      { label: 'Protocole', val: 'Order Terms' },
-      { label: 'Parties', val: 'Buyer ↔ Seller' },
-      { label: 'Garantie', val: 'Deterministic Terms' },
-    ],
-    jsonPayload: `{
-  "event": "order.created",
-  "order_id": "ORD-DZ-2026-8891",
-  "phase": "01_ORDER",
-  "parties": {
-    "buyer": "usr_dz_9410",
-    "seller": "mkt_dz_0028"
-  },
-  "terms": {
-    "amount": 25000,
-    "currency": "DZD",
-    "inspection_window": "48h post-delivery"
-  }
-}`,
-  },
-  {
-    num: '02',
-    phase: 'STEP 02',
-    stepName: 'LOCK ESCROW',
-    title: 'Lock Escrow Funds',
-    tag: 'ESCROW SÉCURISÉ',
-    icon: Lock,
-    desc: 'Funds are provisioned and held safely in escrow. The seller has irrevocable certainty that payment is secured before shipping.',
-    protocol: 'Dinari Conditional Escrow',
-    actors: 'Dinari ↔ Buyer',
-    guarantee: 'Isolated Fiduciary Guarantee',
-    codeEvent: 'escrow.funds_held',
-    executionStatus: 'Funds Locked in Escrow',
-    specs: [
-      { label: 'Protocole', val: 'Dinari Escrow' },
-      { label: 'Parties', val: 'Dinari ↔ Buyer' },
-      { label: 'Garantie', val: 'Payment Locked' },
-    ],
-    jsonPayload: `{
-  "event": "escrow.funds_held",
-  "order_id": "ORD-DZ-2026-8891",
-  "phase": "02_SEQUESTRE",
-  "amount_held": 25000,
-  "currency": "DZD",
-  "status": "held_in_escrow",
-  "buyer_protection": "active"
-}`,
-  },
-  {
-    num: '03',
-    phase: 'STEP 03',
-    stepName: 'DISPATCH',
-    title: 'Tracked Dispatch',
-    tag: 'TRACKED LOGISTICS',
-    icon: Truck,
-    desc: 'Carrier transports the parcel with continuous webhook tracking. Both parties monitor transit status in real time.',
-    protocol: 'Synchronized Carrier Telemetry',
-    actors: 'Carrier ↔ Destinataire',
-    guarantee: 'Verified Real-Time Tracking',
-    codeEvent: 'shipment.in_transit',
-    executionStatus: 'Out for Delivery',
-    specs: [
-      { label: 'Protocole', val: 'Carrier Telemetry' },
-      { label: 'Acteurs', val: 'Carrier ↔ Destinataire' },
-      { label: 'Garantie', val: 'Real-Time Tracking' },
-    ],
-    jsonPayload: `{
-  "event": "shipment.in_transit",
-  "order_id": "ORD-DZ-2026-8891",
-  "phase": "03_EXPEDITION",
-  "carrier": "express_logistics",
-  "tracking_code": "DZ-781920-TR",
-  "status": "out_for_delivery"
-}`,
-  },
-  {
-    num: '04',
-    phase: 'STEP 04',
-    stepName: 'INSPECT',
-    title: 'Inspect & Confirm',
-    tag: 'HANDOVER & INSPECTION',
-    icon: CheckCircle2,
-    desc: 'Buyer receives the parcel, inspects product conformity, and verifies delivery with a secret OTP code to trigger release.',
-    protocol: 'Authenticated Buyer Receipt (OTP)',
-    actors: 'Buyer ↔ Dinari',
-    guarantee: 'Enforced Inspection Window',
-    codeEvent: 'order.buyer_confirmed',
-    executionStatus: 'Receipt Validated',
-    specs: [
-      { label: 'Protocole', val: 'Delivery Verification' },
-      { label: 'Parties', val: 'Buyer ↔ Dinari' },
-      { label: 'Garantie', val: 'Inspection Passed' },
-    ],
-    jsonPayload: `{
-  "event": "order.buyer_confirmed",
-  "order_id": "ORD-DZ-2026-8891",
-  "phase": "04_VALIDATION",
-  "buyer_confirmation": "conforme",
-  "release_authorized": true
-}`,
-  },
-  {
-    num: '05',
-    phase: 'STEP 05',
-    stepName: 'SETTLE',
-    title: 'Release & Settle',
-    tag: 'MERCHANT PAYOUT',
-    icon: BadgeCheck,
-    desc: 'Upon verified delivery confirmation, escrow is instantly lifted and net funds are credited to the seller available balance.',
-    protocol: 'Settlement immédiat & reçu officiel',
-    actors: 'Dinari ↔ Seller',
-    guarantee: 'Settlement irrévocable',
-    codeEvent: 'settlement.completed',
-    executionStatus: 'Transaction Settled Successfully',
-    specs: [
-      { label: 'Protocole', val: 'Settlement' },
-      { label: 'Parties', val: 'Dinari ↔ Seller' },
-      { label: 'Garantie', val: 'Disbursed Payout' },
-    ],
-    jsonPayload: `{
-  "event": "settlement.completed",
-  "order_id": "ORD-DZ-2026-8891",
-  "phase": "05_REGLEMENT",
-  "seller_payout": 25000,
-  "currency": "DZD",
-  "status": "settled",
-  "receipt_issued": true
-}`,
-  },
-]
-
-export default function Page() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [step, setStep] = useState(0)
-  const [activeFlowStep, setActiveFlowStep] = useState(2)
-  const [activeArch, setActiveArch] = useState(0)
-  const [activeApiTab, setActiveApiTab] = useState(0)
-  const [activeCycleStep, setActiveCycleStep] = useState(0)
-  const [copiedCode, setCopiedCode] = useState(false)
-  const [openFaq, setOpenFaq] = useState<number | null>(1)
-  const [faqCategory, setFaqCategory] = useState<'all' | 'escrow' | 'engine'>('all')
-  const [ecoTab, setEcoTab] = useState<'consumer' | 'engine'>('consumer')
-  const apkReady = Boolean(APK_DOWNLOAD_URL)
-
-  // Mobile-First Progressive Disclosure States
-  const [mobileProblemBuyerOpen, setMobileProblemBuyerOpen] = useState(false)
-  const [mobileProblemSellerOpen, setMobileProblemSellerOpen] = useState(false)
-  const [mobileBuyerAccordion, setMobileBuyerAccordion] = useState<number | null>(null)
-  const [mobileSellerAccordion, setMobileSellerAccordion] = useState<number | null>(null)
-  const [showDemoTechDetails, setShowDemoTechDetails] = useState(false)
-  const [showApkSpecs, setShowApkSpecs] = useState(false)
-  const [showEngineArchMobile, setShowEngineArchMobile] = useState(false)
-  const [showApiCodeMobile, setShowApiCodeMobile] = useState(false)
-  const [showAllSecurityMobile, setShowAllSecurityMobile] = useState(false)
-  const [showCycleDataMobile, setShowCycleDataMobile] = useState(false)
-  const [footerGroupMobile, setFooterGroupMobile] = useState<string | null>(null)
-
-  const filteredFaqs = faqs.filter((item) => {
-    if (faqCategory === 'all') return true
-    return item.category === faqCategory
-  })
-
-  const handleCopy = (text: string) => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(text)
-      setCopiedCode(true)
-      setTimeout(() => setCopiedCode(false), 2000)
-    }
-  }
-
-  return <main id="top">
-    <nav className="navbar">
-      <div className="nav-inner">
-        <Brand />
-        <div id="primary-navigation" className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
-          <a href="#how" onClick={() => setMenuOpen(false)}>How it works</a>
-          <a href="#app" onClick={() => setMenuOpen(false)}>App</a>
-          <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
-          <a className="mobile-cta" href="#download" onClick={() => setMenuOpen(false)}>Download</a>
-        </div>
-        <div className="nav-actions">
-          <a className="button button-gold nav-cta" href="#download">
-            <span>Download App</span>
-          </a>
-          <button type="button" className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="primary-navigation" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
-            {menuOpen ? <X /> : <Menu />}
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D7377]"
+            aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <Menu className="w-6 h-6" />
+            )}
           </button>
         </div>
-      </div>
-    </nav>
-    {menuOpen && <div className="mobile-backdrop" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
 
-    <section className="hero">
-      <div className="hero-grid" />
-      <div className="orb orb-one" />
-      <div className="orb orb-two" />
-      <div className="container hero-content">
-        <div className="hero-copy">
-          <div className="simple-hero-badge">
-            <span>🇩🇿 Trusted Escrow in Algeria</span>
-          </div>
-          <h1>
-            Buy without worry.<br />
-            Sell with certainty.
-          </h1>
-          <p className="hero-lead-text">
-            Dinari holds payment safely in escrow. Sellers ship knowing the money is reserved, and buyers only release funds after inspecting their delivery.
-          </p>
-          <div className="hero-buttons">
-            <a className="button button-gold hero-btn-main" href="#download">
-              <span>Download App</span> <Download className="w-4 h-4 ml-1" />
-            </a>
-            <a className="button button-outline hero-btn-sub" href="#how">
-              <span>See How It Works</span> <ArrowRight className="w-4 h-4 ml-1" />
-            </a>
-          </div>
-        </div>
-
-        <div className="hero-visual">
-          <PhoneMockup />
-        </div>
-      </div>
-    </section>
-
-    <section className="ultra-clean-how" id="how">
-      <div className="container">
-        <div className="clean-section-header">
-          <span className="clean-sub">HOW IT WORKS</span>
-          <h2>Simple, safe commerce in 3 steps.</h2>
-          <p>Both buyer and seller are protected from start to finish.</p>
-        </div>
-
-        <div className="clean-steps-row">
-          <div className="clean-step-box">
-            <div className="clean-step-tag">1</div>
-            <h3>Payment is secured</h3>
-            <p>The buyer orders and pays via CIB, Edahabia, or balance. Dinari holds the funds in safe custody.</p>
-          </div>
-
-          <div className="clean-step-arrow">→</div>
-
-          <div className="clean-step-box">
-            <div className="clean-step-tag">2</div>
-            <h3>Seller ships with peace of mind</h3>
-            <p>The seller sees the payment is guaranteed and dispatches the parcel with synchronized tracking.</p>
-          </div>
-
-          <div className="clean-step-arrow">→</div>
-
-          <div className="clean-step-box">
-            <div className="clean-step-tag">3</div>
-            <h3>Inspect &amp; release</h3>
-            <p>The buyer checks the package upon arrival and validates satisfaction. The seller receives the money instantly.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section className="ultra-clean-benefits" id="app">
-      <div className="container">
-        <div className="benefits-two-col">
-          <div className="benefit-col buyer-col">
-            <div className="benefit-pill">FOR BUYERS</div>
-            <h3>Never worry about scams again</h3>
-            <ul className="benefit-list">
-              <li>✓ Money is never sent to the seller in advance</li>
-              <li>✓ You inspect the parcel physically before validating</li>
-              <li>✓ Instant refund if the wrong item or empty box arrives</li>
-            </ul>
-          </div>
-
-          <div className="benefit-col seller-col">
-            <div className="benefit-pill seller-pill">FOR SELLERS</div>
-            <h3>Zero fake orders or unpaid deliveries</h3>
-            <ul className="benefit-list">
-              <li>✓ Funds are reserved before you spend a dinar on shipping</li>
-              <li>✓ Say goodbye to buyers refusing delivery at the door</li>
-              <li>✓ Fast, direct payout credited to your balance or bank</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section className="section download-section-v2" id="download">
-      <div className="container">
-        <div className="download-card-v2">
-          {/* Ambient orbs & grid lines inside card */}
-          <div className="download-ambient-orb orb-teal" />
-          <div className="download-ambient-orb orb-gold" />
-          <div className="download-grid-pattern" />
-          <div className="download-radar-rings" />
-
-          {/* Top Pill / Status Ribbon */}
-          <div className="download-top-ribbon">
-            <div className="download-badge-official">
-              <span className="live-ping-gold" /> OFFICIAL MOBILE RELEASE
-            </div>
-            <div className="download-release-meta">
-              <span className="release-status-dot" /> Version 1.0.5 Beta · SHA-256 Signed Binary
-            </div>
-          </div>
-
-          {/* Main Card Content: Split Layout */}
-          <div className="download-main-grid">
-            {/* Left Column: Value Prop, Specs & CTAs */}
-            <div className="download-content-col">
-              <h2 className="download-title">
-                Download<br />
-                <em>Dinari Mobile.</em>
-              </h2>
-
-              <p className="download-description">
-                The complete transaction protection experience in your pocket. Track deliveries live, confirm handoffs with secret OTPs, and protect every dinar.
-              </p>
-
-              {/* 4 Technical Specs Chips */}
-              <div className="download-specs-grid">
-                <div className="spec-card">
-                  <span className="spec-head">COMPATIBILITY</span>
-                  <b>Android 8.0+</b>
-                  <small>arm64-v8a</small>
-                </div>
-                <div className="spec-card">
-                  <span className="spec-head">FILE SIZE</span>
-                  <b>28.4 Mo</b>
-                  <small>Optimized 4G / 5G</small>
-                </div>
-                <div className="spec-card">
-                  <span className="spec-head">INSTALLATION</span>
-                  <b>Direct APK</b>
-                  <small>Sideload ready</small>
-                </div>
-                <div className="spec-card">
-                  <span className="spec-head">SECURITY</span>
-                  <b>100% Verified</b>
-                  <small>Zero malware / signed</small>
-                </div>
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-b border-gray-200 bg-white px-4 pt-3 pb-6 shadow-lg animate-in slide-in-from-top duration-200">
+            <nav className="flex flex-col gap-3" aria-label="Menu mobile">
+              <a
+                href="#services"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2.5 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50"
+              >
+                Fonctionnalités
+              </a>
+              <a
+                href="#securite"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2.5 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50"
+              >
+                Sécurité & Confiance
+              </a>
+              <a
+                href="#pour-qui"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2.5 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50"
+              >
+                Pour qui ?
+              </a>
+              <a
+                href="#vendeurs"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2.5 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50"
+              >
+                Espace Vendeurs
+              </a>
+              <a
+                href="#faq"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2.5 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50"
+              >
+                FAQ
+              </a>
+              <div className="pt-2">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    setDownloadModalOpen(true)
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0D7377] text-white text-base font-semibold hover:bg-[#095053] transition-all"
+                >
+                  <Download className="w-5 h-5" />
+                  <span>Télécharger l'app</span>
+                </button>
               </div>
+            </nav>
+          </div>
+        )}
+      </header>
+
+      {/* ===================================================================
+          2. HERO SECTION (Première impression — Vendre en 5 secondes)
+      ==================================================================== */}
+      <section className="relative pt-12 pb-20 md:pt-16 md:pb-28 bg-gradient-to-b from-[#F4F9FF] via-white to-white overflow-hidden">
+        <div className="site-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            {/* Left Column: Clear benefit copy */}
+            <div className="lg:col-span-7 flex flex-col items-start text-left">
+              {/* Informative pill */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBF7F7] border border-[#0D7377]/25 text-[#0D7377] text-xs font-semibold mb-6">
+                <ShieldCheck className="w-4 h-4 text-[#0D7377]" />
+                <span>Portefeuille digital & Paiements sécurisés en Algérie</span>
+              </div>
+
+              {/* Concrete H1 Title */}
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-extrabold text-[#1A365D] tracking-tight leading-[1.16] mb-6">
+                Payez, envoyez et achetez en toute sécurité,{' '}
+                <span className="text-[#0D7377]">partout en Algérie.</span>
+              </h1>
+
+              {/* Subtitle stating concrete uses */}
+              <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl mb-8">
+                Dinari est votre portefeuille digital au quotidien : réglez vos
+                achats par carte <strong>CIB</strong> ou <strong>Edahabia</strong>,
+                transférez de l'argent instantanément et achetez sur la
+                marketplace avec la garantie que votre argent n'est versé qu'après
+                confirmation de votre commande.
+              </p>
 
               {/* Action Buttons */}
-              <div className="download-actions-row">
-                <a
-                  className="button button-gold download-btn-primary"
-                  href={APK_DOWNLOAD_URL}
-                  download="dinari-v1.0.5.apk"
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-6">
+                <button
+                  onClick={() => setDownloadModalOpen(true)}
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#FFD93D] text-[#001428] font-bold text-base hover:bg-[#FFD700] transition-all shadow-sm active:scale-[0.98]"
                 >
-                  <Download />
-                  <div className="download-btn-text">
-                    <span>Download Android APK</span>
-                    <small>Version v1.0.5 · Instant Install</small>
-                  </div>
+                  <Download className="w-5 h-5 text-[#001428]" />
+                  <span>Télécharger l'app</span>
+                </button>
+                <a
+                  href="#services"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-gray-200 text-[#1A365D] font-semibold text-base hover:bg-gray-50 transition-all shadow-sm"
+                >
+                  <span>Découvrir les services</span>
+                  <ArrowRight className="w-4 h-4 text-gray-500" />
                 </a>
+              </div>
 
-                <a className="button download-btn-secondary" href="#produit">
-                  <Globe />
-                  <span>Open Web App</span>
+              {/* Direct APK Link & Store status */}
+              <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-gray-500">
+                <a
+                  href={APK_PATH}
+                  download
+                  className="inline-flex items-center gap-1.5 font-medium text-[#0D7377] hover:underline"
+                >
+                  <Smartphone className="w-3.5 h-3.5" />
+                  <span>Téléchargement direct APK Android (v1.0.5)</span>
                 </a>
-              </div>
-
-              {/* Safety reassurance note */}
-              <div className="download-security-pill">
-                <ShieldCheck />
-                <span>Official signed Dinari DZ package · Over-the-air updates</span>
+                <span className="hidden sm:inline text-gray-300">•</span>
+                <span className="text-gray-500 font-normal">
+                  [Bientôt disponible sur Google Play et App Store]
+                </span>
               </div>
             </div>
 
-            {/* Right Column: QR Scanner Station (Desktop Only) */}
-            <div className="download-qr-col desktop-only">
-              <div className="qr-station-box">
-                <div className="qr-station-head">
-                  <div className="qr-station-title">
-                    <Smartphone />
-                    <b>CAMERA SCAN</b>
+            {/* Right Column: Phone Mockup with real app screenshot */}
+            <div className="lg:col-span-5 flex justify-center relative">
+              {/* Subtle background glow */}
+              <div
+                className="absolute inset-0 max-w-[340px] mx-auto rounded-full bg-teal-100/50 filter blur-3xl -z-10"
+                aria-hidden="true"
+              />
+
+              <div className="relative">
+                {/* Smartphone Frame */}
+                <div className="mockup-frame">
+                  <div className="mockup-notch">
+                    <div className="mockup-speaker" />
+                    <div className="mockup-camera" />
                   </div>
-                  <span className="qr-station-badge">Direct APK Link</span>
-                </div>
-
-                <div className="qr-visual-container">
-                  <div className="qr-corner-bracket corner-tl" />
-                  <div className="qr-corner-bracket corner-tr" />
-                  <div className="qr-corner-bracket corner-bl" />
-                  <div className="qr-corner-bracket corner-br" />
-                  
-                  {/* Laser scan beam animation */}
-                  <div className="qr-scan-beam" />
-
-                  {/* QR Code with Dinari Center Emblem */}
-                  <div className="qr-white-card">
-                    <QrCode className="qr-actual-svg" />
-                    <div className="qr-center-emblem">
-                      <img src="/images/dinari-logo.png" alt="" />
-                    </div>
+                  <div className="mockup-screen">
+                    <Image
+                      src="/images/dinarii.png"
+                      alt="Interface réelle de l'application Dinari"
+                      width={412}
+                      height={896}
+                      className="w-full h-full object-cover"
+                      priority
+                    />
                   </div>
                 </div>
 
-                <div className="qr-station-foot">
-                  <b>Point your smartphone camera</b>
-                  <p>Or scan with Google Lens for an immediate direct download.</p>
-                  <div className="qr-devices-tag">
-                    Compatible Samsung, Xiaomi, Realme, Oppo, Huawei &amp; Honor
+                {/* Factual floating badge 1 */}
+                <div className="hidden sm:flex absolute -left-6 top-16 items-center gap-3 bg-white/95 backdrop-blur-sm border border-gray-100 px-4 py-3 rounded-2xl shadow-lg">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#14A085] flex-shrink-0">
+                    <CheckCircle2 className="w-5 h-5" />
+                  </div>
+                  <div className="text-left">
+                    <p className="text-xs font-bold text-[#1A365D]">
+                      CIB & Edahabia
+                    </p>
+                    <p className="text-[11px] text-gray-500">
+                      Paiements via SATIM
+                    </p>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
 
-          {/* Bottom Perks Row: 3 Mobile Superpower Cards */}
-          <div className="download-perks-strip">
-            <div className="download-perk-item">
-              <div className="perk-icon-box"><Bell /></div>
-              <div>
-                <b>Real-Time Push Alerts</b>
-                <p>Instant notifications upon escrow lock, carrier scans, and delivery handoff.</p>
-              </div>
-            </div>
-
-            <div className="download-perk-item">
-              <div className="perk-icon-box"><ShieldCheck /></div>
-              <div>
-                <b>Bilateral OTP &amp; QR Verification</b>
-                <p>Couriers cannot complete delivery without your one-time code: inspection is guaranteed.</p>
-              </div>
-            </div>
-
-            <div className="download-perk-item">
-              <div className="perk-icon-box"><Wallet /></div>
-              <div>
-                <b>DZD Wallet &amp; CIB Cards</b>
-                <p>Top up via Edahabia or CIB, and disburse to any Algerian bank account.</p>
+                {/* Factual floating badge 2 */}
+                <div className="hidden sm:flex absolute -right-6 bottom-16 items-center gap-3 bg-white/95 backdrop-blur-sm border border-gray-100 px-4 py-3 rounded-2xl shadow-lg">
+                  <div className="w-9 h-9 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-[#0D7377] flex-shrink-0">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <div className="text-left">
+                    <p className="text-xs font-bold text-[#1A365D]">
+                      Achat Protégé
+                    </p>
+                    <p className="text-[11px] text-gray-500">
+                      Argent garanti jusqu'à livraison
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section className="section faq-section-v2" id="faq">
-      <div className="faq-ambient-glow" />
-      <div className="container">
-        <div className="faq-layout-v2">
-          {/* Left Column: Title & Direct Contact Hub */}
-          <div className="faq-left-col">
-            <div className="kicker kicker-teal">
-              <span className="pulse-dot-teal" /> KNOWLEDGE BASE &amp; SUPPORT
+      {/* ===================================================================
+          3. BANDEAU DE CONFIANCE IMMÉDIATE (4 piliers factuels)
+      ==================================================================== */}
+      <section className="border-y border-gray-100 bg-[#F4F9FF]/60 py-8">
+        <div className="site-container">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Point 1 */}
+            <div className="flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-white border border-[#E2EEFC] text-[#0D7377] flex items-center justify-center flex-shrink-0 shadow-xs">
+                <CreditCard className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-[#1A365D] mb-1">
+                  Cartes CIB & Edahabia
+                </h4>
+                <p className="text-xs text-gray-600 leading-normal">
+                  Intégration bancaire officielle via le réseau SATIM.
+                </p>
+              </div>
             </div>
 
-            <h2 className="faq-title">
-              Essential<br />
-              <span className="faq-gradient-text">answers.</span>
+            {/* Point 2 */}
+            <div className="flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-white border border-[#E2EEFC] text-[#14A085] flex items-center justify-center flex-shrink-0 shadow-xs">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-[#1A365D] mb-1">
+                  Séquestre à la livraison
+                </h4>
+                <p className="text-xs text-gray-600 leading-normal">
+                  L'argent n'est versé au vendeur qu'après validation du colis.
+                </p>
+              </div>
+            </div>
+
+            {/* Point 3 */}
+            <div className="flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-white border border-[#E2EEFC] text-[#0D7377] flex items-center justify-center flex-shrink-0 shadow-xs">
+                <Lock className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-[#1A365D] mb-1">
+                  Données confidentielles
+                </h4>
+                <p className="text-xs text-gray-600 leading-normal">
+                  Vos coordonnées bancaires ne sont jamais stockées sur nos serveurs.
+                </p>
+              </div>
+            </div>
+
+            {/* Point 4 */}
+            <div className="flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-white border border-[#E2EEFC] text-[#14A085] flex items-center justify-center flex-shrink-0 shadow-xs">
+                <ArrowRightLeft className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-[#1A365D] mb-1">
+                  Transferts instantanés
+                </h4>
+                <p className="text-xs text-gray-600 leading-normal">
+                  Envoyez et recevez des dinars en quelques secondes sans délai.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          4. LES SERVICES DINARI, UN PAR UN (Le cœur du site)
+      ==================================================================== */}
+      <section id="services" className="py-20 bg-white">
+        <div className="site-container">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-xs font-bold text-[#0D7377] uppercase tracking-wider">
+              Fonctionnalités au quotidien
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1A365D] tracking-tight mt-2 mb-4">
+              Tout ce que vous pouvez faire avec Dinari
             </h2>
-
-            <p className="faq-subtitle">
-              Clear, straightforward answers about our escrow mechanisms, legal compliance, and developer integration.
+            <p className="text-base text-gray-600 leading-relaxed">
+              Une application unique conçue pour répondre aux besoins réels des
+              consommateurs et commerçants en Algérie.
             </p>
-
-            {/* Direct Assistance Card */}
-            <div className="faq-support-card">
-              <div className="support-card-head">
-                <div className="support-icon-avatar">
-                  <Headphones />
-                </div>
-                <div>
-                  <span className="support-badge-status">
-                    <span className="support-ping-dot" /> ACTIVE TEAM IN ALGIERS
-                  </span>
-                  <b>Need direct assistance?</b>
-                </div>
-              </div>
-
-              <p className="support-card-desc">
-                Our technical and customer success specialists reply within 2 hours.
-              </p>
-
-              <div className="support-card-links">
-                <a className="support-email-pill" href="mailto:contact@dinari.com">
-                  <Mail />
-                  <span>contact@dinari.com</span>
-                </a>
-                <span className="support-hours-tag">Support 7d/7 · 9am - 7pm</span>
-              </div>
-
-              <div className="support-card-cta">
-                <a className="button button-gold support-action-btn" href="mailto:contact@dinari.com">
-                  <span>Contact Support</span>
-                  <ArrowUpRight />
-                </a>
-              </div>
-            </div>
           </div>
 
-          {/* Right Column: Category Tabs & Accordion Cards */}
-          <div className="faq-right-col">
-            {/* Category Filter Pills */}
-            <div className="faq-filter-bar">
-              <button
-                type="button"
-                className={`faq-filter-btn ${faqCategory === 'all' ? 'active' : ''}`}
-                onClick={() => setFaqCategory('all')}
-              >
-                <span>All Questions</span>
-                <small>8</small>
-              </button>
-              <button
-                type="button"
-                className={`faq-filter-btn ${faqCategory === 'escrow' ? 'active' : ''}`}
-                onClick={() => setFaqCategory('escrow')}
-              >
-                <span>Escrow &amp; Consumers</span>
-                <small>4</small>
-              </button>
-              <button
-                type="button"
-                className={`faq-filter-btn ${faqCategory === 'engine' ? 'active' : ''}`}
-                onClick={() => setFaqCategory('engine')}
-              >
-                <span>Engine &amp; Developers</span>
-                <small>4</small>
-              </button>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Service 1: Portefeuille digital */}
+            <div className="flex flex-col justify-between p-7 rounded-2xl bg-[#F4F9FF] border border-[#E2EEFC] hover:border-[#0D7377]/40 transition-all">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2EEFC] flex items-center justify-center text-[#0D7377] mb-6 shadow-xs">
+                  <Wallet className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-[#1A365D] mb-3">
+                  Portefeuille digital
+                </h3>
+                <p className="text-sm font-semibold text-[#0D7377] mb-3">
+                  "Votre argent, toujours avec vous. Rechargez, consultez votre solde et votre historique en un coup d'œil."
+                </p>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Gardez une visibilité totale sur votre solde en Dinars (DZD).
+                  Rechargez votre compte quand vous le souhaitez et suivez chaque
+                  dépense ou encaissement en temps réel sur votre smartphone.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-[#E2EEFC]/80 flex items-center gap-2 text-xs font-semibold text-gray-700">
+                <Check className="w-4 h-4 text-[#14A085]" />
+                <span>Solde DZD consultable 24h/24</span>
+              </div>
             </div>
 
-            {/* Accordion Cards List */}
-            <div className="faq-accordion-list">
-              {filteredFaqs.map((item) => {
-                const isOpen = openFaq === item.id
-                return (
-                  <div className={`faq-card-v2 ${isOpen ? 'open' : ''}`} key={item.id}>
-                    <button
-                      type="button"
-                      className="faq-card-trigger"
-                      onClick={() => setOpenFaq(isOpen ? null : item.id)}
-                      aria-expanded={isOpen}
-                    >
-                      <div className="faq-trigger-left">
-                        <span className="faq-item-num">0{item.id}</span>
-                        <div className="faq-trigger-text">
-                          <span className="faq-tag-pill">{item.tag}</span>
-                          <h3>{item.q}</h3>
-                        </div>
-                      </div>
-                      <div className="faq-chevron-box" aria-hidden="true">
-                        <ChevronDown />
-                      </div>
-                    </button>
+            {/* Service 2: Paiement CIB / Edahabia */}
+            <div className="flex flex-col justify-between p-7 rounded-2xl bg-[#F4F9FF] border border-[#E2EEFC] hover:border-[#0D7377]/40 transition-all">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2EEFC] flex items-center justify-center text-[#0D7377] mb-6 shadow-xs">
+                  <CreditCard className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-[#1A365D] mb-3">
+                  Paiement CIB / Edahabia
+                </h3>
+                <p className="text-sm font-semibold text-[#0D7377] mb-3">
+                  "Payez vos achats en ligne directement avec votre carte, en toute sécurité — vos informations bancaires ne sont jamais stockées."
+                </p>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Réglez en toute confiance avec votre carte bancaire CIB de
+                  n'importe quelle banque algérienne ou votre carte postale Edahabia.
+                  La transaction est gérée via la passerelle officielle sécurisée SATIM.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-[#E2EEFC]/80 flex items-center gap-2 text-xs font-semibold text-gray-700">
+                <Check className="w-4 h-4 text-[#14A085]" />
+                <span>Compatible CIB & Edahabia via SATIM</span>
+              </div>
+            </div>
 
-                    {isOpen && (
-                      <div className="faq-card-content">
-                        <p>{item.a}</p>
-                        <div className="faq-card-badges">
-                          {item.badges.map((b) => (
-                            <span className="faq-micro-chip" key={b}>
-                              <CheckCircle2 />
-                              <span>{b}</span>
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
+            {/* Service 3: Transferts instantanés */}
+            <div className="flex flex-col justify-between p-7 rounded-2xl bg-[#F4F9FF] border border-[#E2EEFC] hover:border-[#0D7377]/40 transition-all">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2EEFC] flex items-center justify-center text-[#0D7377] mb-6 shadow-xs">
+                  <ArrowRightLeft className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-[#1A365D] mb-3">
+                  Transferts instantanés
+                </h3>
+                <p className="text-sm font-semibold text-[#0D7377] mb-3">
+                  "Envoyez de l'argent à un proche ou un vendeur en quelques secondes, par numéro ou par QR code."
+                </p>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Besoin de dépanner un proche, partager l'addition ou régler un
+                  service ? Entrez simplement son numéro de téléphone ou scannez
+                  son compte : l'argent arrive immédiatement sur son compte Dinari.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-[#E2EEFC]/80 flex items-center gap-2 text-xs font-semibold text-gray-700">
+                <Check className="w-4 h-4 text-[#14A085]" />
+                <span>Instantané et sans délai d'attente</span>
+              </div>
+            </div>
+
+            {/* Service 4: QR Code personnel et boutique */}
+            <div className="flex flex-col justify-between p-7 rounded-2xl bg-[#F4F9FF] border border-[#E2EEFC] hover:border-[#0D7377]/40 transition-all">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2EEFC] flex items-center justify-center text-[#0D7377] mb-6 shadow-xs">
+                  <QrCode className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-[#1A365D] mb-3">
+                  QR Code personnel & boutique
+                </h3>
+                <p className="text-sm font-semibold text-[#0D7377] mb-3">
+                  "Recevez un paiement instantanément en montrant simplement votre code."
+                </p>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Chaque utilisateur et chaque commerçant dispose d'un QR code
+                  dédié. Fini la monnaie manquante et les manipulations d'espèces :
+                  un scan rapide confirme le paiement sur place en un instant.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-[#E2EEFC]/80 flex items-center gap-2 text-xs font-semibold text-gray-700">
+                <Check className="w-4 h-4 text-[#14A085]" />
+                <span>Paiement sans contact ni espèces</span>
+              </div>
+            </div>
+
+            {/* Service 5: Achats protégés (marketplace) */}
+            <div className="flex flex-col justify-between p-7 rounded-2xl bg-[#F4F9FF] border border-[#14A085]/30 hover:border-[#14A085] transition-all relative">
+              <div className="absolute top-4 right-4">
+                <span className="px-2.5 py-1 rounded-full bg-[#14A085]/15 text-[#14A085] text-[11px] font-bold">
+                  Séquestre garanti
+                </span>
+              </div>
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2EEFC] flex items-center justify-center text-[#14A085] mb-6 shadow-xs">
+                  <ShieldCheck className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-[#1A365D] mb-3">
+                  Achats protégés (Marketplace)
+                </h3>
+                <p className="text-sm font-semibold text-[#14A085] mb-3">
+                  "Achetez en ligne l'esprit tranquille : votre argent n'est versé au vendeur qu'une fois votre commande bien reçue."
+                </p>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Finie la peur de commander sur internet. Lors de votre achat, le
+                  montant est mis sous séquestre sécurisé. Le vendeur expédie votre
+                  colis, et vos fonds ne sont débloqués que si le produit reçu est
+                  bien conforme.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-[#E2EEFC]/80 flex items-center gap-2 text-xs font-semibold text-gray-700">
+                <Check className="w-4 h-4 text-[#14A085]" />
+                <span>Protection contre les colis non conformes</span>
+              </div>
+            </div>
+
+            {/* Service 6: Espace vendeur */}
+            <div
+              id="vendeurs"
+              className="flex flex-col justify-between p-7 rounded-2xl bg-[#F4F9FF] border border-[#E2EEFC] hover:border-[#0D7377]/40 transition-all"
+            >
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2EEFC] flex items-center justify-center text-[#0D7377] mb-6 shadow-xs">
+                  <ShoppingBag className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-[#1A365D] mb-3">
+                  Espace vendeur
+                </h3>
+                <p className="text-sm font-semibold text-[#0D7377] mb-3">
+                  "Vendez en ligne et soyez payé simplement, sans gérer vous-même les paiements par carte."
+                </p>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Ouvrez votre boutique en quelques clics depuis l'application.
+                  Proposez le paiement digital à vos clients, éliminez le risque de
+                  colis refusés au paiement à la livraison (COD) et recevez vos
+                  fonds garantis dès confirmation de livraison.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-[#E2EEFC]/80 flex items-center gap-2 text-xs font-semibold text-gray-700">
+                <Check className="w-4 h-4 text-[#14A085]" />
+                <span>Zéro frais d'infrastructure bancaire</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    {/* =========================================================================
-        Final CTA Section - 2 Clear Pathways (App vs Engine)
-        ========================================================================= */}
-    {/* =========================================================================
-        Final CTA Section - Unified Minimalist Closing Pathway
-        Palette: #012456, #008080, #0fdce2, #f2f2f2
-        ========================================================================= */}
-    <section className="closing-cta-section" id="rejoindre">
-      <div className="container">
-        <div className="closing-cta-card">
-          <div className="closing-cta-badge">
-            <span className="closing-badge-dot" />
-            <span>TRANSACTION SECURITY FOR ALGERIA</span>
+      {/* ===================================================================
+          5. POURQUOI DINARI EST FIABLE (Section Confiance - Fond Navy #001428)
+      ==================================================================== */}
+      <section
+        id="securite"
+        className="py-20 md:py-28 bg-[#001428] text-white relative overflow-hidden"
+      >
+        <div className="site-container relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-xs font-bold text-[#FFD700] uppercase tracking-wider">
+              Confiance & Fiabilité
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-2 mb-4">
+              Pourquoi vous pouvez faire confiance à Dinari
+            </h2>
+            <p className="text-base text-gray-300 leading-relaxed">
+              Une sécurité rigoureuse, basée sur des standards bancaires officiels
+              et une protection concrète de chaque dinar.
+            </p>
           </div>
 
-          <h2 className="closing-cta-title">
-            A modern foundation for<br />
-            <em>digital commerce trust.</em>
-          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            {/* Point 1 */}
+            <div className="bg-[#002242] p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-[#0D7377]/30 border border-[#0D7377]/40 text-[#FFD700] flex items-center justify-center mb-5">
+                  <Building2 className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2.5">
+                  Standards bancaires SATIM
+                </h3>
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  Les paiements par carte CIB et Edahabia s'effectuent via les
+                  canaux officiels du réseau interbancaire algérien (SATIM).
+                  Vos codes confidentiels ne nous sont jamais transmis.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-white/10 text-xs text-gray-400">
+                Normes interbancaires nationales
+              </div>
+            </div>
 
-          <p className="closing-cta-desc">
-            Whether you are an individual buying online, a merchant securing receivables, or a marketplace building custom workflows: Dinari protects every transaction.
+            {/* Point 2 */}
+            <div className="bg-[#002242] p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-[#14A085]/30 border border-[#14A085]/40 text-[#14A085] flex items-center justify-center mb-5">
+                  <ShieldCheck className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2.5">
+                  Argent garanti jusqu'à livraison
+                </h3>
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  Sur notre marketplace, l'argent de votre commande est consigné
+                  en séquestre. Le vendeur n'est rémunéré que lorsque vous avez
+                  reçu et validé votre article.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-white/10 text-xs text-gray-400">
+                Séquestre vérifié à la réception
+              </div>
+            </div>
+
+            {/* Point 3 */}
+            <div className="bg-[#002242] p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-[#0D7377]/30 border border-[#0D7377]/40 text-[#FFD700] flex items-center justify-center mb-5">
+                  <Lock className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2.5">
+                  Protection des données (SSL/TLS)
+                </h3>
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  Toutes les communications au sein de l'application sont
+                  intégralement chiffrées. Dinari ne stocke jamais votre code PIN
+                  ni le numéro complet de votre carte bancaire.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-white/10 text-xs text-gray-400">
+                Zéro stockage de coordonnées sensibles
+              </div>
+            </div>
+
+            {/* Point 4 */}
+            <div className="bg-[#002242] p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-[#14A085]/30 border border-[#14A085]/40 text-[#14A085] flex items-center justify-center mb-5">
+                  <Headphones className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2.5">
+                  Médiation humaine en Algérie
+                </h3>
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  En cas de litige, colis endommagé ou marchandise non conforme,
+                  notre équipe d'assistance basée en Algérie examine les éléments
+                  pour garantir un arbitrage impartial.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-white/10 text-xs text-gray-400">
+                Support et résolution équitable
+              </div>
+            </div>
+          </div>
+
+          {/* Legal Transparency & Status box */}
+          <div className="max-w-4xl mx-auto rounded-2xl bg-white/5 border border-white/10 p-6 md:p-8 text-center text-sm text-gray-300">
+            <p className="font-semibold text-white mb-2">
+              Note d'information & Transparence réglementaire
+            </p>
+            <p className="leading-relaxed mb-3">
+              Dinari est une plateforme technologique algérienne de portefeuille
+              digital, de sécurisation de transactions et d'achats en ligne.{' '}
+              <span className="text-[#FFD700] font-medium">
+                Dinari n'est pas un établissement bancaire
+              </span>
+              , ne collecte pas de dépôts d'épargne avec intérêts et n'octroie
+              aucun crédit.
+            </p>
+            <p className="text-xs text-gray-400">
+              [À COMPLÉTER: Statut d'homologation SATIM et cadre réglementaire officiel]
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          6. POUR QUI ? (2 colonnes distinctes)
+      ==================================================================== */}
+      <section id="pour-qui" className="py-20 bg-gray-50 border-b border-gray-100">
+        <div className="site-container">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-xs font-bold text-[#0D7377] uppercase tracking-wider">
+              Une solution pour tous
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1A365D] tracking-tight mt-2 mb-4">
+              Dinari s'adresse à tout le monde
+            </h2>
+            <p className="text-base text-gray-600 leading-relaxed">
+              Que vous souhaitiez simplifier vos dépenses personnelles ou faire
+              grandir votre commerce, découvrez comment Dinari vous accompagne.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {/* Colonne 1: Pour vous au quotidien */}
+            <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-xs flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-[#0D7377] text-xs font-bold mb-5">
+                  <UserCheck className="w-4 h-4" />
+                  <span>Pour vous, au quotidien</span>
+                </div>
+                <h3 className="text-2xl font-bold text-[#1A365D] mb-3">
+                  Particuliers & Acheteurs
+                </h3>
+                <p className="text-sm text-gray-600 mb-6 leading-relaxed">
+                  Prenez le contrôle de vos dépenses quotidiennes sans les
+                  inconvénients de la monnaie physique ni la peur d'acheter en ligne.
+                </p>
+
+                <ul className="space-y-3.5 mb-6 text-sm text-gray-700">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#14A085] flex-shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Commandez en ligne sans stress</strong> : l'argent n'est versé qu'une fois votre colis inspecté.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#14A085] flex-shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Payez avec votre carte CIB ou Edahabia</strong> sans saisir vos coordonnées sur des sites inconnus.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#14A085] flex-shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Envoyez de l'argent instantanément</strong> à vos proches juste avec un numéro de téléphone.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#14A085] flex-shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Réglez chez les commerçants</strong> en scannant simplement leur QR code.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="pt-4 border-t border-gray-100">
+                <button
+                  onClick={() => setDownloadModalOpen(true)}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0D7377] text-white text-sm font-semibold hover:bg-[#095053] transition-all"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Installer l'application gratuite</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Colonne 2: Pour votre activité */}
+            <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-xs flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-[#B27B00] text-xs font-bold mb-5">
+                  <Store className="w-4 h-4 text-[#B27B00]" />
+                  <span>Pour votre activité</span>
+                </div>
+                <h3 className="text-2xl font-bold text-[#1A365D] mb-3">
+                  Commerçants & Vendeurs
+                </h3>
+                <p className="text-sm text-gray-600 mb-6 leading-relaxed">
+                  Développez vos ventes partout en Algérie avec des encaissements
+                  sécurisés et zéro tracas de terminaux bancaires physiques.
+                </p>
+
+                <ul className="space-y-3.5 mb-6 text-sm text-gray-700">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#0D7377] flex-shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Éliminez les refus à la livraison</strong> : expédiez uniquement les commandes déjà financées et garanties.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#0D7377] flex-shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Acceptez les cartes CIB & Edahabia</strong> sans investissement matériel lourd.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#0D7377] flex-shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Encaissez au comptoir via QR code</strong> en quelques secondes sans manipuler d'espèces.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#0D7377] flex-shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Suivez votre trésorerie en direct</strong> et transférez vos fonds vers votre compte bancaire ou postal.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="pt-4 border-t border-gray-100">
+                <a
+                  href="#vendeurs"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#1A365D] text-white text-sm font-semibold hover:bg-[#001428] transition-all"
+                >
+                  <Store className="w-4 h-4" />
+                  <span>Ouvrir ma boutique Dinari</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          7. FAQ (Questions fréquentes posées par un Algérien)
+      ==================================================================== */}
+      <section id="faq" className="py-20 bg-white">
+        <div className="site-container max-w-4xl">
+          <div className="text-center mb-16">
+            <span className="text-xs font-bold text-[#0D7377] uppercase tracking-wider">
+              Vos questions
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1A365D] tracking-tight mt-2 mb-4">
+              Questions fréquemment posées
+            </h2>
+            <p className="text-base text-gray-600 leading-relaxed">
+              Des réponses directes et sans détour pour tout comprendre sur le
+              fonctionnement de Dinari.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {/* Q1 */}
+            <div className="border border-gray-200 rounded-2xl overflow-hidden">
+              <button
+                onClick={() => toggleFaq(0)}
+                className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-gray-50 transition-colors"
+                aria-expanded={openFaqIndex === 0}
+              >
+                <span className="text-base sm:text-lg font-bold text-[#1A365D]">
+                  Dinari est-il une banque ?
+                </span>
+                <ChevronDown
+                  className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
+                    openFaqIndex === 0 ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {openFaqIndex === 0 && (
+                <div className="px-6 pb-6 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#F4F9FF]/40">
+                  <p>
+                    <strong>Non.</strong> Dinari n'est pas un établissement
+                    bancaire ni un établissement de crédit. Dinari est une
+                    application technologique de portefeuille digital et
+                    d'intermédiation de paiement. Nous ne proposons pas de prêts,
+                    nous ne collectons pas de dépôts avec intérêts et nous ne
+                    faisons aucun placement avec votre argent.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Q2 */}
+            <div className="border border-gray-200 rounded-2xl overflow-hidden">
+              <button
+                onClick={() => toggleFaq(1)}
+                className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-gray-50 transition-colors"
+                aria-expanded={openFaqIndex === 1}
+              >
+                <span className="text-base sm:text-lg font-bold text-[#1A365D]">
+                  Quelles cartes bancaires puis-je utiliser sur Dinari ?
+                </span>
+                <ChevronDown
+                  className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
+                    openFaqIndex === 1 ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {openFaqIndex === 1 && (
+                <div className="px-6 pb-6 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#F4F9FF]/40">
+                  <p>
+                    Vous pouvez utiliser l'ensemble des cartes émises en Algérie :
+                  </p>
+                  <ul className="list-disc list-inside mt-2 space-y-1">
+                    <li>
+                      La carte interbancaire <strong>CIB</strong> (délivrée par
+                      toutes les banques publiques et privées en Algérie).
+                    </li>
+                    <li>
+                      La carte <strong>Edahabia</strong> (délivrée par Algérie
+                      Poste).
+                    </li>
+                  </ul>
+                  <p className="mt-2">
+                    Toutes les opérations par carte sont traitées conformément
+                    aux protocoles sécurisés officiels de la SATIM.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Q3 */}
+            <div className="border border-gray-200 rounded-2xl overflow-hidden">
+              <button
+                onClick={() => toggleFaq(2)}
+                className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-gray-50 transition-colors"
+                aria-expanded={openFaqIndex === 2}
+              >
+                <span className="text-base sm:text-lg font-bold text-[#1A365D]">
+                  Comment fonctionne la protection sur mes achats (séquestre) ?
+                </span>
+                <ChevronDown
+                  className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
+                    openFaqIndex === 2 ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {openFaqIndex === 2 && (
+                <div className="px-6 pb-6 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#F4F9FF]/40">
+                  <p>
+                    Le fonctionnement est simple et sécurise les deux parties :
+                  </p>
+                  <ol className="list-decimal list-inside mt-2 space-y-1.5">
+                    <li>
+                      Lorsque vous validez une commande sur la marketplace, le
+                      montant de l'achat est placé sous séquestre sécurisé.
+                    </li>
+                    <li>
+                      Le vendeur est informé que la commande est financée et
+                      procède à l'expédition en toute sérénité.
+                    </li>
+                    <li>
+                      À la réception, vous disposez d'un délai pour vérifier votre
+                      article.
+                    </li>
+                    <li>
+                      Dès que vous confirmez la bonne réception, les fonds sont
+                      débloqués et transmis au vendeur. En cas d'anomalie, notre
+                      service de médiation intervient.
+                    </li>
+                  </ol>
+                </div>
+              )}
+            </div>
+
+            {/* Q4 */}
+            <div className="border border-gray-200 rounded-2xl overflow-hidden">
+              <button
+                onClick={() => toggleFaq(3)}
+                className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-gray-50 transition-colors"
+                aria-expanded={openFaqIndex === 3}
+              >
+                <span className="text-base sm:text-lg font-bold text-[#1A365D]">
+                  Mes coordonnées bancaires sont-elles enregistrées par Dinari ?
+                </span>
+                <ChevronDown
+                  className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
+                    openFaqIndex === 3 ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {openFaqIndex === 3 && (
+                <div className="px-6 pb-6 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#F4F9FF]/40">
+                  <p>
+                    <strong>Non.</strong> Lorsque vous effectuez un paiement par
+                    carte, la saisie s'effectue directement sur l'interface
+                    sécurisée de la SATIM. Dinari ne voit, ne traite et ne
+                    conserve jamais vos numéros de carte bancaire ni votre code
+                    confidentiel.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Q5 */}
+            <div className="border border-gray-200 rounded-2xl overflow-hidden">
+              <button
+                onClick={() => toggleFaq(4)}
+                className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-gray-50 transition-colors"
+                aria-expanded={openFaqIndex === 4}
+              >
+                <span className="text-base sm:text-lg font-bold text-[#1A365D]">
+                  Comment puis-je devenir vendeur sur Dinari ?
+                </span>
+                <ChevronDown
+                  className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
+                    openFaqIndex === 4 ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {openFaqIndex === 4 && (
+                <div className="px-6 pb-6 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#F4F9FF]/40">
+                  <p>
+                    Il vous suffit de télécharger l'application Dinari sur votre
+                    smartphone, de créer votre compte utilisateur et de vous
+                    rendre dans la section « Espace Vendeur ». Vous pourrez y
+                    renseigner les informations de votre activité, ajouter vos
+                    produits et commencer à recevoir des paiements sécurisés dès
+                    validation de votre profil.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Q6 */}
+            <div className="border border-gray-200 rounded-2xl overflow-hidden">
+              <button
+                onClick={() => toggleFaq(5)}
+                className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-gray-50 transition-colors"
+                aria-expanded={openFaqIndex === 5}
+              >
+                <span className="text-base sm:text-lg font-bold text-[#1A365D]">
+                  Comment télécharger et installer l'application Dinari ?
+                </span>
+                <ChevronDown
+                  className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
+                    openFaqIndex === 5 ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {openFaqIndex === 5 && (
+                <div className="px-6 pb-6 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#F4F9FF]/40">
+                  <p>
+                    L'application Dinari pour Android est disponible en
+                    téléchargement direct au format APK officiel sur ce site web :{' '}
+                    <a
+                      href={APK_PATH}
+                      download
+                      className="text-[#0D7377] font-semibold underline hover:text-[#095053]"
+                    >
+                      Télécharger dinari-v1.0.5.apk
+                    </a>
+                    .
+                  </p>
+                  <p className="mt-2 text-xs text-gray-500">
+                    [À COMPLÉTER: Disponibilité officielle sur Google Play Store et Apple App Store]
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          8. CTA FINAL (Téléchargement de l'application)
+      ==================================================================== */}
+      <section
+        id="telecharger"
+        className="py-16 md:py-24 bg-[#0D7377] text-white relative overflow-hidden"
+      >
+        <div className="site-container relative z-10 text-center max-w-3xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
+            Téléchargez Dinari dès maintenant
+          </h2>
+          <p className="text-base sm:text-lg text-teal-50 leading-relaxed max-w-xl mx-auto mb-8">
+            Rejoignez une nouvelle expérience de paiement simple, moderne et
+            sécurisée, conçue pour vous en Algérie.
           </p>
 
-          <div className="closing-pathways-grid">
-            <a className="closing-pathway-card app-path" href="#download">
-              <div className="closing-path-icon teal">
-                <Smartphone className="w-5 h-5" />
-              </div>
-              <div className="closing-path-body">
-                <strong>Discover the App</strong>
-                <span>For buyers &amp; local merchants</span>
-              </div>
-              <ArrowRight className="closing-path-arrow" />
-            </a>
-
-            <a className="closing-pathway-card engine-path" href="/engine">
-              <div className="closing-path-icon cyan">
-                <Code2 className="w-5 h-5" />
-              </div>
-              <div className="closing-path-body">
-                <strong>Explore Dinari Engine</strong>
-                <span>For platforms, marketplaces &amp; APIs</span>
-              </div>
-              <ArrowUpRight className="closing-path-arrow" />
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+            <a
+              href={APK_PATH}
+              download
+              className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-[#FFD93D] text-[#001428] font-bold text-base hover:bg-[#FFD700] transition-all shadow-md active:scale-[0.98] w-full sm:w-auto"
+            >
+              <Smartphone className="w-5 h-5 text-[#001428]" />
+              <span>Télécharger l'APK (Android v1.0.5)</span>
             </a>
           </div>
 
-          <div className="closing-direct-support">
-            <span className="closing-support-dot" />
-            <span>Direct engineering &amp; institutional support:</span>
-            <a href="mailto:contact@dinari.com">contact@dinari.com</a>
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-teal-100">
+            <span className="px-3 py-1.5 rounded-full bg-white/10 border border-white/15">
+              [Bientôt disponible sur Google Play]
+            </span>
+            <span className="px-3 py-1.5 rounded-full bg-white/10 border border-white/15">
+              [Bientôt disponible sur l'App Store]
+            </span>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    {/* =========================================================================
-        Minimalist FinTech Footer
-        ========================================================================= */}
-    <footer className="site-footer" id="footer">
-      <div className="container">
-        <div className="footer-main-row">
-          {/* Identity & Mission */}
-          <div className="footer-brand-col">
-            <Brand />
-            <p className="footer-mission-text">
-              The trust and transaction-protection platform for digital commerce in Algeria. Protecting buyers and guaranteeing merchant settlement.
+      {/* ===================================================================
+          9. FOOTER
+      ==================================================================== */}
+      <footer className="bg-[#001428] text-white pt-16 pb-12 border-t border-white/10">
+        <div className="site-container">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
+            {/* Brand Col */}
+            <div className="lg:col-span-2">
+              <Link href="/" className="inline-flex items-center gap-3 mb-4">
+                <div className="relative w-8 h-8 flex-shrink-0">
+                  <Image
+                    src="/images/dinari-logo.png"
+                    alt="Logo Dinari"
+                    fill
+                    sizes="32px"
+                    className="object-contain"
+                  />
+                </div>
+                <span className="text-xl font-bold tracking-tight text-white">
+                  Dinari
+                </span>
+              </Link>
+              <p className="text-sm text-gray-300 leading-relaxed max-w-sm mb-6">
+                L'application algérienne de portefeuille digital et d'achats
+                protégés. Réglez par carte CIB/Edahabia, transférez sans délai et
+                achetez en ligne en toute sérénité.
+              </p>
+              <div className="text-xs text-gray-400">
+                [À COMPLÉTER: Liens officiels vers réseaux sociaux Dinari]
+              </div>
+            </div>
+
+            {/* Links Col 1: Fonctionnalités */}
+            <div>
+              <h4 className="text-xs font-bold text-[#FFD700] uppercase tracking-wider mb-4">
+                Fonctionnalités
+              </h4>
+              <ul className="space-y-2.5 text-sm text-gray-300">
+                <li>
+                  <a href="#services" className="hover:text-white transition-colors">
+                    Portefeuille digital
+                  </a>
+                </li>
+                <li>
+                  <a href="#services" className="hover:text-white transition-colors">
+                    Cartes CIB & Edahabia
+                  </a>
+                </li>
+                <li>
+                  <a href="#services" className="hover:text-white transition-colors">
+                    Transferts instantanés
+                  </a>
+                </li>
+                <li>
+                  <a href="#services" className="hover:text-white transition-colors">
+                    Paiement QR Code
+                  </a>
+                </li>
+                <li>
+                  <a href="#services" className="hover:text-white transition-colors">
+                    Achats protégés
+                  </a>
+                </li>
+                <li>
+                  <a href="#vendeurs" className="hover:text-white transition-colors">
+                    Espace Vendeur
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Links Col 2: Sécurité & Légal */}
+            <div>
+              <h4 className="text-xs font-bold text-[#FFD700] uppercase tracking-wider mb-4">
+                Sécurité & Légal
+              </h4>
+              <ul className="space-y-2.5 text-sm text-gray-300">
+                <li>
+                  <a href="#securite" className="hover:text-white transition-colors">
+                    Standards SATIM
+                  </a>
+                </li>
+                <li>
+                  <a href="#securite" className="hover:text-white transition-colors">
+                    Système de séquestre
+                  </a>
+                </li>
+                <li>
+                  <span className="text-gray-400 cursor-not-allowed">
+                    [À COMPLÉTER: CGU]
+                  </span>
+                </li>
+                <li>
+                  <span className="text-gray-400 cursor-not-allowed">
+                    [À COMPLÉTER: Confidentialité]
+                  </span>
+                </li>
+                <li>
+                  <span className="text-gray-400 cursor-not-allowed">
+                    [À COMPLÉTER: Mentions Légales]
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Links Col 3: Support & Contact */}
+            <div>
+              <h4 className="text-xs font-bold text-[#FFD700] uppercase tracking-wider mb-4">
+                Support & Contact
+              </h4>
+              <ul className="space-y-2.5 text-sm text-gray-300">
+                <li className="flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-[#0D7377]" />
+                  <a
+                    href="mailto:contact@dinari.com"
+                    className="hover:text-white transition-colors"
+                  >
+                    contact@dinari.com
+                  </a>
+                </li>
+                <li className="flex items-center gap-2 text-gray-400">
+                  <MapPin className="w-4 h-4 text-[#0D7377]" />
+                  <span>Alger, Algérie</span>
+                </li>
+                <li className="pt-2">
+                  <a
+                    href="#faq"
+                    className="text-xs text-[#FFD700] hover:underline"
+                  >
+                    Consulter la FAQ
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Bottom disclaimer */}
+          <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+            <p className="text-center md:text-left">
+              Dinari est une plateforme technologique algérienne indépendante de
+              portefeuille digital et de paiements sécurisés. Dinari n'est pas un
+              établissement de crédit ou une banque.
             </p>
-            <div className="footer-hq-meta">
-              <span>Algiers, Algeria</span>
-              <span className="footer-meta-sep">•</span>
-              <a href="mailto:contact@dinari.com">contact@dinari.com</a>
-            </div>
+            <p className="text-center md:text-right flex-shrink-0">
+              © {new Date().getFullYear()} Dinari. Tous droits réservés.
+            </p>
           </div>
+        </div>
+      </footer>
 
-          {/* Clean 3-Column Navigation Grid */}
-          <div className="footer-links-grid">
-            <div className="footer-nav-col">
-              <h4>Ecosystem</h4>
-              <ul>
-                <li><a href="#download">Dinari Mobile App <span className="footer-version-pill">v1.0.5</span></a></li>
-                <li><a href="/engine">Dinari Engine (B2B)</a></li>
-                <li><a href="#fonctionnement">How It Works</a></li>
-                <li><a href="#produit">Escrow Workflow</a></li>
-              </ul>
+      {/* ===================================================================
+          MODAL: TÉLÉCHARGER L'APPLICATION
+      ==================================================================== */}
+      {downloadModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="download-modal-title"
+        >
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-gray-100 animate-in zoom-in-95 duration-150 text-left">
+            <button
+              onClick={() => setDownloadModalOpen(false)}
+              className="absolute top-5 right-5 p-2 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+              aria-label="Fermer la fenêtre"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-100 text-[#0D7377] flex items-center justify-center mb-5">
+              <Smartphone className="w-6 h-6" />
             </div>
 
-            <div className="footer-nav-col">
-              <h4>Security &amp; Trust</h4>
-              <ul>
-                <li><a href="#securite">Escrow Mechanism</a></li>
-                <li><a href="#securite">Carrier Tracking</a></li>
-                <li><a href="#faq">Dispute Resolution</a></li>
-                <li><a href="#securite">Data Privacy</a></li>
-              </ul>
+            <h3
+              id="download-modal-title"
+              className="text-2xl font-bold text-[#1A365D] mb-2"
+            >
+              Télécharger Dinari
+            </h3>
+            <p className="text-sm text-gray-600 leading-relaxed mb-6">
+              Installez l'application dès aujourd'hui sur votre smartphone Android
+              pour profiter de paiements protégés en Algérie.
+            </p>
+
+            <div className="space-y-3.5 mb-6">
+              {/* Option 1: Direct Android APK */}
+              <a
+                href={APK_PATH}
+                download
+                className="w-full flex items-center justify-between p-4 rounded-2xl border-2 border-[#0D7377] bg-teal-50/50 hover:bg-teal-50 transition-colors group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#0D7377] text-white flex items-center justify-center">
+                    <Download className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-[#1A365D]">
+                      Téléchargement direct APK
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      Version officielle 1.0.5 (Android)
+                    </p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-[#0D7377] group-hover:translate-x-1 transition-transform">
+                  Télécharger →
+                </span>
+              </a>
+
+              {/* Option 2: Google Play */}
+              <div className="flex items-center justify-between p-4 rounded-2xl border border-gray-200 bg-gray-50 opacity-80">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-gray-200 text-gray-600 flex items-center justify-center">
+                    <Store className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-gray-800">
+                      Google Play Store
+                    </p>
+                    <p className="text-xs text-gray-500">Pour smartphones Android</p>
+                  </div>
+                </div>
+                <span className="text-[11px] font-semibold text-gray-500 bg-gray-200/80 px-2.5 py-1 rounded-full">
+                  [Bientôt disponible]
+                </span>
+              </div>
+
+              {/* Option 3: Apple App Store */}
+              <div className="flex items-center justify-between p-4 rounded-2xl border border-gray-200 bg-gray-50 opacity-80">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-gray-200 text-gray-600 flex items-center justify-center">
+                    <Store className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-gray-800">
+                      Apple App Store
+                    </p>
+                    <p className="text-xs text-gray-500">Pour iPhone (iOS)</p>
+                  </div>
+                </div>
+                <span className="text-[11px] font-semibold text-gray-500 bg-gray-200/80 px-2.5 py-1 rounded-full">
+                  [Bientôt disponible]
+                </span>
+              </div>
             </div>
 
-            <div className="footer-nav-col">
-              <h4>Developers</h4>
-              <ul>
-                <li><a href="/engine#api">API Documentation</a></li>
-                <li><a href="/engine#sandbox">Sandbox DZD</a></li>
-                <li><a href="#faq">FAQ</a></li>
-                <li><a href="mailto:contact@dinari.com">Partner Support</a></li>
-              </ul>
+            <div className="pt-2 text-center">
+              <button
+                onClick={() => setDownloadModalOpen(false)}
+                className="text-xs font-semibold text-gray-500 hover:text-gray-800"
+              >
+                Fermer
+              </button>
             </div>
           </div>
         </div>
-
-        {/* Bottom Bar: Copyright, Legal & Back to Top */}
-        <div className="footer-sub-row">
-          <p>© 2026 Dinari Technologies Inc. All rights reserved.</p>
-          <div className="footer-legal-links">
-            <a href="#footer">Terms</a>
-            <span className="footer-sep">•</span>
-            <a href="#footer">Privacy</a>
-            <span className="footer-sep">•</span>
-            <a href="#footer">Arbitration Charter</a>
-          </div>
-          <a href="#top" className="footer-top-btn" aria-label="Back to top">
-            <span>Back to top</span>
-            <ArrowUp className="w-3.5 h-3.5" />
-          </a>
-        </div>
-      </div>
-    </footer>
-  </main>
+      )}
+    </div>
+  )
 }

@@ -3,13 +3,46 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Dinari — Everyday Finance. Protected Transactions. Smarter Business.',
-  description: 'Dinari connects everyday finance, business management, and trusted digital commerce with built-in programmable escrow.',
-  generator: 'v0.app',
+  metadataBase: new URL('https://dinari.com'),
+  title: 'Dinari — Portefeuille digital & Paiements sécurisés en Algérie',
+  description:
+    'Dinari est votre portefeuille digital pour payer par carte CIB et Edahabia via SATIM, envoyer de l’argent instantanément et acheter en ligne avec la garantie que votre argent est protégé jusqu’à la livraison.',
+  applicationName: 'Dinari',
+  authors: [{ name: 'Dinari' }],
+  keywords: [
+    'Dinari',
+    'Fintech Algérie',
+    'Portefeuille digital',
+    'Paiement CIB',
+    'Carte Edahabia',
+    'SATIM',
+    'Paiement en ligne Algérie',
+    'Achat protégé',
+    'Séquestre',
+    'Transfert d argent instantané',
+  ],
   openGraph: {
-    title: 'Dinari — Everyday Finance. Protected Transactions. Smarter Business.',
-    description: 'Connecting everyday finance, business management, and trusted commerce.',
+    title: 'Dinari — Portefeuille digital & Paiements sécurisés en Algérie',
+    description:
+      'Gérez votre argent, payez par carte CIB/Edahabia, transférez instantanément et achetez sur la marketplace en toute confiance.',
     type: 'website',
+    locale: 'fr_DZ',
+    siteName: 'Dinari',
+    images: [
+      {
+        url: '/images/dinari-logo.png',
+        width: 962,
+        height: 742,
+        alt: 'Dinari Algérie',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Dinari — Portefeuille digital & Paiements sécurisés en Algérie',
+    description:
+      'Payez par carte CIB/Edahabia, transférez instantanément et profitez d’achats protégés avec séquestre jusqu’à livraison.',
+    images: ['/images/dinari-logo.png'],
   },
   icons: {
     icon: [
@@ -26,11 +59,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: '#001428',
 }
 
 export default function RootLayout({
@@ -39,8 +71,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className="antialiased">
+    <html lang="fr" className="scroll-smooth">
+      <body className="antialiased bg-white text-[#1A1A1A]">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
