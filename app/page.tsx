@@ -41,12 +41,6 @@ import {
   ContactFormSection,
 } from '@/components/ContactAndTrack'
 
-const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_DINARI_API_URL || 'https://api.dinari.dz'
-).replace(/\/$/, '')
-const APK_DOWNLOAD_URL =
-  process.env.NEXT_PUBLIC_DINARI_APK_URL ||
-  `${API_BASE_URL}/downloads/dinari-app.apk`
 const WEB_APP_URL =
   process.env.NEXT_PUBLIC_DINARI_WEB_URL || 'https://app.dinari.dz'
 
@@ -1063,41 +1057,31 @@ export default function HomePage() {
                 </a>
               </div>
 
-              <div className="group p-6 sm:p-7 rounded-3xl bg-white text-[#0F172A] border border-[#E2E8F0] shadow-xl flex flex-col justify-between">
-                <div className="flex flex-col sm:flex-row gap-5 items-start sm:items-center justify-between mb-5">
-                  <div>
-                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FCCB1A] text-[#001428] text-[11px] font-bold mb-2.5">
-                      {t.downloadSection.androidBadge}
-                    </span>
-                    <h3 className="font-heading text-xl font-semibold text-[#001A3B] mb-1.5">
-                      {t.downloadSection.androidTitle}
-                    </h3>
-                    <p className="text-sm text-[#475569] leading-relaxed">
-                      {t.downloadSection.androidDesc}
-                    </p>
-                  </div>
-
-                  <div className="p-2 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] flex-shrink-0 text-center self-center sm:self-start">
-                    <QrCodeSvg ariaLabel={t.downloadSection.qrAriaLabel} />
-                    <span className="block text-[10px] font-semibold text-[#475569] mt-1">
-                      {t.downloadSection.qrCaption}
-                    </span>
-                  </div>
-                </div>
-
+              <div className="p-6 sm:p-7 rounded-3xl bg-white text-[#0F172A] border border-[#E2E8F0] shadow-xl flex flex-col justify-between">
                 <div>
-                  <a
-                    href={APK_DOWNLOAD_URL}
-                    download="dinari-app.apk"
-                    className="w-full py-3.5 px-5 rounded-full bg-[#FCCB1A] text-[#001428] font-bold text-sm hover:brightness-95 transition-all flex items-center justify-center gap-2 shadow-sm"
-                  >
-                    <Download className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-[2px]" />
-                    <span>{t.downloadSection.androidCta}</span>
-                  </a>
-                  <p className="text-[11px] text-[#64748B] text-center mt-2">
-                    {t.downloadSection.androidHelp}
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className="w-11 h-11 rounded-2xl bg-[#001A3B] text-white flex items-center justify-center">
+                      <ArrowRight className="w-5 h-5" />
+                    </div>
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FCCB1A] text-[#001428] text-[11px] font-bold">
+                      {t.nav.track}
+                    </span>
+                  </div>
+                  <h3 className="font-heading text-xl font-semibold text-[#001A3B] mb-2">
+                    {t.trackSection.title}
+                  </h3>
+                  <p className="text-sm text-[#475569] leading-relaxed mb-6">
+                    {t.trackSection.subtitle}
                   </p>
                 </div>
+
+                <Link
+                  href="/track"
+                  className="w-full py-3.5 px-5 rounded-full bg-[#FCCB1A] text-[#001428] font-bold text-sm hover:brightness-95 transition-all flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <span>{t.trackSection.submitLabel}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
             </div>
 
@@ -1264,15 +1248,6 @@ export default function HomePage() {
                     className="hover:text-[#001A3B] transition-colors"
                   >
                     {t.downloadSection.browserCta}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={APK_DOWNLOAD_URL}
-                    download="dinari-app.apk"
-                    className="hover:text-[#001A3B] transition-colors"
-                  >
-                    {t.downloadSection.androidCta}
                   </a>
                 </li>
                 <li>
