@@ -13,3 +13,10 @@ __v0_jsx-dev-runtime.ts
 node_modules
 .next/
 .DS_Store
+local-downloads/
+.agents/
+/dist/
+.vinext/
+.wrangler/
+skills-lock.json
+tsconfig.tsbuildinfo

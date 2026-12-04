@@ -1,1480 +1,1442 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
-  Wallet,
-  CreditCard,
-  ArrowRightLeft,
-  QrCode,
   ShieldCheck,
-  ShoppingBag,
   CheckCircle2,
-  Lock,
-  Headphones,
-  Smartphone,
+  Sparkles,
   ChevronDown,
   Menu,
   X,
   Download,
-  Store,
-  UserCheck,
-  Building2,
+  Globe,
+  ExternalLink,
   Mail,
+  Phone,
   MapPin,
   Check,
+  Clock,
+  Hourglass,
+  Cookie,
   ArrowRight,
-  Shield,
-  FileText,
+  ArrowDown,
+  Info,
 } from 'lucide-react'
+import { PRICING_TIERS, type Locale, type PlanId } from '@/lib/dinari-data'
+import { COPY } from '@/lib/dinari-i18n'
+import {
+  HeroFloatingPhone,
+  StepMiniVisual,
+  StorefrontGalleryPreview,
+  SecurityShieldSvg,
+  QrCodeSvg,
+  HeroGoldUnderlineSvg,
+  OutlyDarkComparisonPanel,
+} from '@/components/DinariVisuals'
+import { CommissionSimulator } from '@/components/CommissionSimulator'
+import {
+  QuickTrackSection,
+  ContactFormSection,
+} from '@/components/ContactAndTrack'
 
-const APK_PATH = '/downloads/dinari-v1.0.5.apk'
+const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_DINARI_API_URL || 'https://api.dinari.dz'
+).replace(/\/$/, '')
+const APK_DOWNLOAD_URL =
+  process.env.NEXT_PUBLIC_DINARI_APK_URL ||
+  `${API_BASE_URL}/downloads/dinari-app.apk`
+const WEB_APP_URL =
+  process.env.NEXT_PUBLIC_DINARI_WEB_URL || 'https://app.dinari.dz'
 
 export default function HomePage() {
+  const [locale, setLocale] = useState<Locale>('en')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [downloadModalOpen, setDownloadModalOpen] = useState(false)
-  const [legalModalContent, setLegalModalContent] = useState<null | {
-    title: string
-    body: React.ReactNode
-  }>(null)
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0)
+  const [activeStep, setActiveStep] = useState(0)
+  const [showcaseTab, setShowcaseTab] = useState<'flow' | 'mobile' | 'themes'>('flow')
+  const [selectedPlan, setSelectedPlan] = useState<PlanId>('eddhamen')
+  const [expandedPlanIds, setExpandedPlanIds] = useState<Record<string, boolean>>({})
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0)
+  const [cookieConsent, setCookieConsent] = useState<'pending' | 'accepted' | 'refused'>('accepted')
+  const [legalModal, setLegalModal] = useState<null | 'legal' | 'privacy'>(null)
 
-  const toggleFaq = (index: number) => {
-    setOpenFaqIndex(openFaqIndex === index ? null : index)
+  const t = COPY[locale]
+  const isRtl = locale === 'ar'
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('dinari_cookie_consent')
+      if (saved === 'accepted' || saved === 'refused') {
+        setCookieConsent(saved)
+      } else {
+        setCookieConsent('pending')
+      }
+    } catch {
+      setCookieConsent('pending')
+    }
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = locale
+    document.documentElement.dir = isRtl ? 'rtl' : 'ltr'
+  }, [locale, isRtl])
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false)
+        setLegalModal(null)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  const handleCookieChoice = (choice: 'accepted' | 'refused') => {
+    setCookieConsent(choice)
+    try {
+      window.localStorage.setItem('dinari_cookie_consent', choice)
+    } catch {
+      // Ignore storage restriction
+    }
+  }
+
+  const handleStepKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      setActiveStep(isRtl ? (idx + 3) % 4 : (idx + 1) % 4)
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      setActiveStep(isRtl ? (idx + 1) % 4 : (idx + 3) % 4)
+    }
+  }
+
+  const currencyUnit = locale === 'en' ? 'DZD' : locale === 'ar' ? 'دج' : 'DA'
+  const numFormatLocale = locale === 'fr' ? 'fr-FR' : 'en-US'
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: 'Dinari',
+        url: 'https://www.dinari.dz',
+        logo: 'https://www.dinari.dz/images/dinari-logo.png',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Dely Ibrahim, Algiers',
+          addressCountry: 'DZ',
+        },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          email: 'contact@dinari.dz',
+          telephone: '+213-794-46-14-81',
+          contactType: 'customer support',
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: t.faqSection.items.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      },
+    ],
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#1A1A1A] flex flex-col font-sans">
+    <div
+      dir={isRtl ? 'rtl' : 'ltr'}
+      className="min-h-screen dinari-outly-mesh text-[#0F172A] flex flex-col font-sans selection:bg-[#FCCB1A] selection:text-[#001428]"
+    >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       {/* ===================================================================
-          1. HEADER (Navigation)
+          OUTLY FLOATING PILL NAVBAR (Centered Frosted Capsule)
       ==================================================================== */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all">
-        <div className="site-container flex items-center justify-between h-20">
-          {/* Logo */}
+      <header className="fixed top-3.5 sm:top-4 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none">
+        <div className="max-w-5xl mx-auto h-14 sm:h-[60px] rounded-full bg-white/90 backdrop-blur-xl border border-[#E2E8F0] shadow-[0_14px_38px_rgba(0,20,40,0.08)] px-4 sm:px-5 flex items-center justify-between gap-3 pointer-events-auto">
+          {/* Left: Dinari Brand */}
           <Link
             href="/"
-            className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D7377] rounded-lg"
-            aria-label="Dinari Accueil"
+            className="flex items-center gap-2 rounded-full shrink-0 whitespace-nowrap"
+            aria-label="Dinari"
           >
-            <div className="relative w-10 h-10 flex-shrink-0">
+            <div className="relative w-7 h-7 sm:w-8 sm:h-8 flex-shrink-0">
               <Image
                 src="/images/dinari-logo.png"
-                alt="Logo Dinari"
+                alt="Dinari Logo"
                 fill
-                sizes="40px"
+                sizes="32px"
                 className="object-contain"
                 priority
               />
             </div>
-            <div className="flex flex-col">
-              <span className="text-2xl font-extrabold tracking-tight text-[#1A365D]">
-                Dinari
-              </span>
-              <span className="text-[10px] font-semibold text-[#0D7377] -mt-1 tracking-wider uppercase">
-                Algérie
-              </span>
-            </div>
+            <span className="font-heading text-lg sm:text-xl font-semibold text-[#001A3B]">
+              Dinari
+            </span>
           </Link>
 
-          {/* Desktop Nav */}
+          {/* Center: 4 Ultra-Clean Links */}
           <nav
-            className="hidden md:flex items-center gap-8"
-            aria-label="Navigation principale"
+            className="hidden lg:flex items-center gap-7 whitespace-nowrap"
+            aria-label={t.nav.ariaLabel}
           >
             <a
-              href="#services"
-              className="text-sm font-medium text-gray-700 hover:text-[#0D7377] transition-colors"
+              href="#method"
+              className="text-sm font-medium text-[#475569] hover:text-[#001A3B] transition-colors"
             >
-              Fonctionnalités
+              {t.nav.method}
             </a>
             <a
-              href="#securite"
-              className="text-sm font-medium text-gray-700 hover:text-[#0D7377] transition-colors"
+              href="#workflow"
+              className="text-sm font-medium text-[#475569] hover:text-[#001A3B] transition-colors"
             >
-              Sécurité & Confiance
+              {t.nav.workflow}
             </a>
             <a
-              href="#pour-qui"
-              className="text-sm font-medium text-gray-700 hover:text-[#0D7377] transition-colors"
+              href="#pricing"
+              className="text-sm font-medium text-[#475569] hover:text-[#001A3B] transition-colors"
             >
-              Pour qui ?
-            </a>
-            <a
-              href="#vendeurs"
-              className="text-sm font-medium text-gray-700 hover:text-[#0D7377] transition-colors"
-            >
-              Espace Vendeurs
+              {t.nav.pricing}
             </a>
             <a
               href="#faq"
-              className="text-sm font-medium text-gray-700 hover:text-[#0D7377] transition-colors"
+              className="text-sm font-medium text-[#475569] hover:text-[#001A3B] transition-colors"
             >
-              FAQ
+              {t.nav.faq}
             </a>
           </nav>
 
-          {/* Action Button */}
-          <div className="hidden md:flex items-center gap-4">
-            <button
-              onClick={() => setDownloadModalOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D7377] text-white text-sm font-semibold hover:bg-[#095053] active:scale-[0.98] transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D7377] focus-visible:ring-offset-2"
+          {/* Right: Track Link + EN | FR | عربي Pill + Teal Get Started Pill + Mobile Burger */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <Link
+              href="/track"
+              className="hidden md:inline-block text-xs font-medium text-[#475569] hover:text-[#0D7377] transition-colors whitespace-nowrap"
             >
-              <Download className="w-4 h-4" />
-              <span>Télécharger l'app</span>
+              {t.nav.track}
+            </Link>
+
+            <div
+              dir="ltr"
+              className="hidden sm:inline-flex items-center p-0.5 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-[11px] font-semibold"
+              role="group"
+              aria-label="Language switcher"
+            >
+              {(['en', 'fr', 'ar'] as Locale[]).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  aria-pressed={locale === code}
+                  onClick={() => setLocale(code)}
+                  className={`px-2 py-1 rounded-full ${
+                    locale === code
+                      ? 'bg-[#FCCB1A] text-[#001428]'
+                      : 'bg-transparent text-[#475569] hover:text-[#001A3B]'
+                  }`}
+                >
+                  {code === 'ar' ? 'عربي' : code.toUpperCase()}
+                </button>
+              ))}
+            </div>
+
+            <a
+              href="#download"
+              className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-[#0D7377] text-white font-semibold text-xs sm:text-sm whitespace-nowrap hover:bg-[#0A595C] transition-colors shadow-sm"
+            >
+              {t.nav.cta}
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="lg:hidden w-10 h-10 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#001A3B]"
+              aria-label={t.nav.openMenu}
+              aria-expanded={mobileMenuOpen}
+            >
+              <Menu className="w-4 h-4" />
             </button>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D7377]"
-            aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
-          </button>
         </div>
-
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="md:hidden border-b border-gray-200 bg-white px-4 pt-3 pb-6 shadow-lg animate-in slide-in-from-top duration-200">
-            <nav className="flex flex-col gap-3" aria-label="Menu mobile">
-              <a
-                href="#services"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50"
-              >
-                Fonctionnalités
-              </a>
-              <a
-                href="#securite"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50"
-              >
-                Sécurité & Confiance
-              </a>
-              <a
-                href="#pour-qui"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50"
-              >
-                Pour qui ?
-              </a>
-              <a
-                href="#vendeurs"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50"
-              >
-                Espace Vendeurs
-              </a>
-              <a
-                href="#faq"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-50"
-              >
-                FAQ
-              </a>
-              <div className="pt-2">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false)
-                    setDownloadModalOpen(true)
-                  }}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0D7377] text-white text-base font-semibold hover:bg-[#095053] transition-all"
-                >
-                  <Download className="w-5 h-5" />
-                  <span>Télécharger l'app</span>
-                </button>
-              </div>
-            </nav>
-          </div>
-        )}
       </header>
 
-      {/* ===================================================================
-          2. HERO SECTION (Première impression — Vendre en 5 secondes)
-      ==================================================================== */}
-      <section className="relative pt-12 pb-20 md:pt-16 md:pb-28 bg-gradient-to-b from-[#F4F9FF] via-white to-white overflow-hidden">
-        <div className="site-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            {/* Left Column: Clear benefit copy */}
-            <div className="lg:col-span-7 flex flex-col items-start text-left">
-              {/* Informative pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBF7F7] border border-[#0D7377]/25 text-[#0D7377] text-xs font-semibold mb-6">
-                <ShieldCheck className="w-4 h-4 text-[#0D7377]" />
-                <span>Portefeuille digital & Paiements sécurisés en Algérie</span>
-              </div>
-
-              {/* Concrete H1 Title */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-extrabold text-[#1A365D] tracking-tight leading-[1.16] mb-6">
-                Payez, envoyez et achetez en toute sécurité,{' '}
-                <span className="text-[#0D7377]">partout en Algérie.</span>
-              </h1>
-
-              {/* Subtitle stating concrete uses */}
-              <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl mb-8">
-                Dinari est votre portefeuille digital au quotidien : réglez vos
-                achats par carte <strong>CIB</strong> ou <strong>Edahabia</strong>,
-                transférez de l'argent instantanément et achetez sur la
-                marketplace avec la garantie que votre argent n'est versé qu'après
-                confirmation de votre commande.
-              </p>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-6">
-                <button
-                  onClick={() => setDownloadModalOpen(true)}
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#FFD93D] text-[#001428] font-bold text-base hover:bg-[#FFD700] transition-all shadow-sm active:scale-[0.98]"
-                >
-                  <Download className="w-5 h-5 text-[#001428]" />
-                  <span>Télécharger l'app</span>
-                </button>
-                <a
-                  href="#services"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-gray-200 text-[#1A365D] font-semibold text-base hover:bg-gray-50 transition-all shadow-sm"
-                >
-                  <span>Découvrir les services</span>
-                  <ArrowRight className="w-4 h-4 text-gray-500" />
-                </a>
-              </div>
-
-              {/* Direct APK Link & Store status */}
-              <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-gray-500">
-                <a
-                  href={APK_PATH}
-                  download
-                  className="inline-flex items-center gap-1.5 font-medium text-[#0D7377] hover:underline"
-                >
-                  <Smartphone className="w-3.5 h-3.5" />
-                  <span>Téléchargement direct APK Android (v1.0.5)</span>
-                </a>
-                <span className="hidden sm:inline text-gray-300">•</span>
-                <span className="text-gray-500 font-normal">
-                  Bientôt disponible sur Google Play et App Store
-                </span>
-              </div>
-            </div>
-
-            {/* Right Column: Phone Mockup with real app screenshot */}
-            <div className="lg:col-span-5 flex justify-center relative">
-              {/* Subtle background glow */}
-              <div
-                className="absolute inset-0 max-w-[340px] mx-auto rounded-full bg-teal-100/50 filter blur-3xl -z-10"
-                aria-hidden="true"
-              />
-
-              <div className="relative">
-                {/* Smartphone Frame */}
-                <div className="mockup-frame">
-                  <div className="mockup-notch">
-                    <div className="mockup-speaker" />
-                    <div className="mockup-camera" />
-                  </div>
-                  <div className="mockup-screen">
-                    <Image
-                      src="/images/dinarii.png"
-                      alt="Interface réelle de l'application Dinari"
-                      width={412}
-                      height={896}
-                      className="w-full h-full object-cover"
-                      priority
-                    />
-                  </div>
-                </div>
-
-                {/* Factual floating badge 1 */}
-                <div className="hidden sm:flex absolute -left-6 top-16 items-center gap-3 bg-white/95 backdrop-blur-sm border border-gray-100 px-4 py-3 rounded-2xl shadow-lg">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#14A085] flex-shrink-0">
-                    <CheckCircle2 className="w-5 h-5" />
-                  </div>
-                  <div className="text-left">
-                    <p className="text-xs font-bold text-[#1A365D]">
-                      CIB & Edahabia
-                    </p>
-                    <p className="text-[11px] text-gray-500">
-                      Paiements 100% sécurisés
-                    </p>
-                  </div>
-                </div>
-
-                {/* Factual floating badge 2 */}
-                <div className="hidden sm:flex absolute -right-6 bottom-16 items-center gap-3 bg-white/95 backdrop-blur-sm border border-gray-100 px-4 py-3 rounded-2xl shadow-lg">
-                  <div className="w-9 h-9 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-[#0D7377] flex-shrink-0">
-                    <ShieldCheck className="w-5 h-5" />
-                  </div>
-                  <div className="text-left">
-                    <p className="text-xs font-bold text-[#1A365D]">
-                      Achat Protégé
-                    </p>
-                    <p className="text-[11px] text-gray-500">
-                      Argent garanti jusqu'à livraison
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          3. BANDEAU DE CONFIANCE IMMÉDIATE (4 piliers factuels)
-      ==================================================================== */}
-      <section className="border-y border-gray-100 bg-[#F4F9FF]/60 py-8">
-        <div className="site-container">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Point 1 */}
-            <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-white border border-[#E2EEFC] text-[#0D7377] flex items-center justify-center flex-shrink-0 shadow-xs">
-                <CreditCard className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-[#1A365D] mb-1">
-                  Cartes CIB & Edahabia
-                </h4>
-                <p className="text-xs text-gray-600 leading-normal">
-                  Réglez directement avec votre carte bancaire ou postale en toute simplicité.
-                </p>
-              </div>
-            </div>
-
-            {/* Point 2 */}
-            <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-white border border-[#E2EEFC] text-[#14A085] flex items-center justify-center flex-shrink-0 shadow-xs">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-[#1A365D] mb-1">
-                  Séquestre à la livraison
-                </h4>
-                <p className="text-xs text-gray-600 leading-normal">
-                  L'argent n'est versé au vendeur qu'après validation du colis.
-                </p>
-              </div>
-            </div>
-
-            {/* Point 3 */}
-            <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-white border border-[#E2EEFC] text-[#0D7377] flex items-center justify-center flex-shrink-0 shadow-xs">
-                <Lock className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-[#1A365D] mb-1">
-                  Données confidentielles
-                </h4>
-                <p className="text-xs text-gray-600 leading-normal">
-                  Vos coordonnées bancaires ne sont jamais stockées sur nos serveurs.
-                </p>
-              </div>
-            </div>
-
-            {/* Point 4 */}
-            <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-white border border-[#E2EEFC] text-[#14A085] flex items-center justify-center flex-shrink-0 shadow-xs">
-                <ArrowRightLeft className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-[#1A365D] mb-1">
-                  Transferts instantanés
-                </h4>
-                <p className="text-xs text-gray-600 leading-normal">
-                  Envoyez et recevez des dinars en quelques secondes sans délai.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          4. LES SERVICES DINARI, UN PAR UN (Le cœur du site)
-      ==================================================================== */}
-      <section id="services" className="py-20 bg-white">
-        <div className="site-container">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-bold text-[#0D7377] uppercase tracking-wider">
-              Fonctionnalités au quotidien
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1A365D] tracking-tight mt-2 mb-4">
-              Tout ce que vous pouvez faire avec Dinari
-            </h2>
-            <p className="text-base text-gray-600 leading-relaxed">
-              Une application unique conçue pour répondre aux besoins réels des
-              consommateurs et commerçants en Algérie.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Service 1: Portefeuille digital */}
-            <div className="flex flex-col justify-between p-7 rounded-2xl bg-[#F4F9FF] border border-[#E2EEFC] hover:border-[#0D7377]/40 transition-all">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2EEFC] flex items-center justify-center text-[#0D7377] mb-6 shadow-xs">
-                  <Wallet className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-[#1A365D] mb-3">
-                  Portefeuille digital
-                </h3>
-                <p className="text-sm font-semibold text-[#0D7377] mb-3">
-                  "Votre argent, toujours avec vous. Rechargez, consultez votre solde et votre historique en un coup d'œil."
-                </p>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  Gardez une visibilité totale sur votre solde en Dinars (DZD).
-                  Rechargez votre compte quand vous le souhaitez et suivez chaque
-                  dépense ou encaissement en temps réel sur votre smartphone.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-[#E2EEFC]/80 flex items-center gap-2 text-xs font-semibold text-gray-700">
-                <Check className="w-4 h-4 text-[#14A085]" />
-                <span>Solde DZD consultable 24h/24</span>
-              </div>
-            </div>
-
-            {/* Service 2: Paiement CIB / Edahabia */}
-            <div className="flex flex-col justify-between p-7 rounded-2xl bg-[#F4F9FF] border border-[#E2EEFC] hover:border-[#0D7377]/40 transition-all">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2EEFC] flex items-center justify-center text-[#0D7377] mb-6 shadow-xs">
-                  <CreditCard className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-[#1A365D] mb-3">
-                  Paiement CIB / Edahabia
-                </h3>
-                <p className="text-sm font-semibold text-[#0D7377] mb-3">
-                  "Payez vos achats en ligne directement avec votre carte, en toute sécurité — vos informations bancaires ne sont jamais stockées."
-                </p>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  Réglez en toute confiance avec votre carte bancaire CIB de
-                  n'importe quelle banque algérienne ou votre carte postale Edahabia.
-                  La transaction est traitée via une passerelle bancaire sécurisée.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-[#E2EEFC]/80 flex items-center gap-2 text-xs font-semibold text-gray-700">
-                <Check className="w-4 h-4 text-[#14A085]" />
-                <span>Compatible CIB & Edahabia</span>
-              </div>
-            </div>
-
-            {/* Service 3: Transferts instantanés */}
-            <div className="flex flex-col justify-between p-7 rounded-2xl bg-[#F4F9FF] border border-[#E2EEFC] hover:border-[#0D7377]/40 transition-all">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2EEFC] flex items-center justify-center text-[#0D7377] mb-6 shadow-xs">
-                  <ArrowRightLeft className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-[#1A365D] mb-3">
-                  Transferts instantanés
-                </h3>
-                <p className="text-sm font-semibold text-[#0D7377] mb-3">
-                  "Envoyez de l'argent à un proche ou un vendeur en quelques secondes, par numéro ou par QR code."
-                </p>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  Besoin de dépanner un proche, partager l'addition ou régler un
-                  service ? Entrez simplement son numéro de téléphone ou scannez
-                  son compte : l'argent arrive immédiatement sur son compte Dinari.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-[#E2EEFC]/80 flex items-center gap-2 text-xs font-semibold text-gray-700">
-                <Check className="w-4 h-4 text-[#14A085]" />
-                <span>Instantané et sans délai d'attente</span>
-              </div>
-            </div>
-
-            {/* Service 4: QR Code personnel et boutique */}
-            <div className="flex flex-col justify-between p-7 rounded-2xl bg-[#F4F9FF] border border-[#E2EEFC] hover:border-[#0D7377]/40 transition-all">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2EEFC] flex items-center justify-center text-[#0D7377] mb-6 shadow-xs">
-                  <QrCode className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-[#1A365D] mb-3">
-                  QR Code personnel & boutique
-                </h3>
-                <p className="text-sm font-semibold text-[#0D7377] mb-3">
-                  "Recevez un paiement instantanément en montrant simplement votre code."
-                </p>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  Chaque utilisateur et chaque commerçant dispose d'un QR code
-                  dédié. Fini la monnaie manquante et les manipulations d'espèces :
-                  un scan rapide confirme le paiement sur place en un instant.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-[#E2EEFC]/80 flex items-center gap-2 text-xs font-semibold text-gray-700">
-                <Check className="w-4 h-4 text-[#14A085]" />
-                <span>Paiement sans contact ni espèces</span>
-              </div>
-            </div>
-
-            {/* Service 5: Achats protégés (marketplace) */}
-            <div className="flex flex-col justify-between p-7 rounded-2xl bg-[#F4F9FF] border border-[#14A085]/30 hover:border-[#14A085] transition-all relative">
-              <div className="absolute top-4 right-4">
-                <span className="px-2.5 py-1 rounded-full bg-[#14A085]/15 text-[#14A085] text-[11px] font-bold">
-                  Séquestre garanti
-                </span>
-              </div>
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2EEFC] flex items-center justify-center text-[#14A085] mb-6 shadow-xs">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-[#1A365D] mb-3">
-                  Achats protégés (Marketplace)
-                </h3>
-                <p className="text-sm font-semibold text-[#14A085] mb-3">
-                  "Achetez en ligne l'esprit tranquille : votre argent n'est versé au vendeur qu'une fois votre commande bien reçue."
-                </p>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  Finie la peur de commander sur internet. Lors de votre achat, le
-                  montant est mis sous séquestre sécurisé. Le vendeur expédie votre
-                  colis, et vos fonds ne sont débloqués que si le produit reçu est
-                  bien conforme.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-[#E2EEFC]/80 flex items-center gap-2 text-xs font-semibold text-gray-700">
-                <Check className="w-4 h-4 text-[#14A085]" />
-                <span>Protection contre les colis non conformes</span>
-              </div>
-            </div>
-
-            {/* Service 6: Espace vendeur */}
-            <div
-              id="vendeurs"
-              className="flex flex-col justify-between p-7 rounded-2xl bg-[#F4F9FF] border border-[#E2EEFC] hover:border-[#0D7377]/40 transition-all"
-            >
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2EEFC] flex items-center justify-center text-[#0D7377] mb-6 shadow-xs">
-                  <ShoppingBag className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-[#1A365D] mb-3">
-                  Espace vendeur
-                </h3>
-                <p className="text-sm font-semibold text-[#0D7377] mb-3">
-                  "Vendez en ligne et soyez payé simplement, sans gérer vous-même les paiements par carte."
-                </p>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  Ouvrez votre boutique en quelques clics depuis l'application.
-                  Proposez le paiement digital à vos clients, éliminez le risque de
-                  colis refusés au paiement à la livraison (COD) et recevez vos
-                  fonds garantis dès confirmation de livraison.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-[#E2EEFC]/80 flex items-center gap-2 text-xs font-semibold text-gray-700">
-                <Check className="w-4 h-4 text-[#14A085]" />
-                <span>Zéro frais d'infrastructure bancaire</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          5. POURQUOI DINARI EST FIABLE (Section Confiance - Fond Navy #001428)
-      ==================================================================== */}
-      <section
-        id="securite"
-        className="py-20 md:py-28 bg-[#001428] text-white relative overflow-hidden"
+      {/* Mobile Drawer */}
+      <div
+        className={`fixed inset-0 z-[60] lg:hidden transition-opacity duration-200 ${
+          mobileMenuOpen
+            ? 'opacity-100 pointer-events-auto'
+            : 'opacity-0 pointer-events-none'
+        }`}
+        aria-hidden={!mobileMenuOpen}
       >
-        <div className="site-container relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-bold text-[#FFD700] uppercase tracking-wider">
-              Confiance & Fiabilité
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-2 mb-4">
-              Pourquoi vous pouvez faire confiance à Dinari
-            </h2>
-            <p className="text-base text-gray-300 leading-relaxed">
-              Une sécurité rigoureuse, pensée pour protéger chaque transaction
-              et garantir la sérénité des acheteurs comme des vendeurs en Algérie.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-            {/* Point 1 */}
-            <div className="bg-[#002242] p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-[#0D7377]/30 border border-[#0D7377]/40 text-[#FFD700] flex items-center justify-center mb-5">
-                  <CreditCard className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2.5">
-                  Paiements par carte sécurisés
-                </h3>
-                <p className="text-sm text-gray-300 leading-relaxed">
-                  Vos paiements par carte CIB et Edahabia s'effectuent via une
-                  passerelle bancaire sécurisée. Vos codes confidentiels ne
-                  nous sont jamais transmis.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-white/10 text-xs text-gray-400">
-                Cartes bancaires CIB & Edahabia
-              </div>
-            </div>
-
-            {/* Point 2 */}
-            <div className="bg-[#002242] p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-[#14A085]/30 border border-[#14A085]/40 text-[#14A085] flex items-center justify-center mb-5">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2.5">
-                  Argent garanti jusqu'à livraison
-                </h3>
-                <p className="text-sm text-gray-300 leading-relaxed">
-                  Sur notre marketplace, l'argent de votre commande est consigné
-                  en séquestre. Le vendeur n'est rémunéré que lorsque vous avez
-                  reçu et validé votre article.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-white/10 text-xs text-gray-400">
-                Séquestre vérifié à la réception
-              </div>
-            </div>
-
-            {/* Point 3 */}
-            <div className="bg-[#002242] p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-[#0D7377]/30 border border-[#0D7377]/40 text-[#FFD700] flex items-center justify-center mb-5">
-                  <Lock className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2.5">
-                  Protection des données (SSL/TLS)
-                </h3>
-                <p className="text-sm text-gray-300 leading-relaxed">
-                  Toutes les communications au sein de l'application sont
-                  intégralement chiffrées. Dinari ne stocke jamais votre code PIN
-                  ni le numéro complet de votre carte bancaire.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-white/10 text-xs text-gray-400">
-                Zéro stockage de coordonnées sensibles
-              </div>
-            </div>
-
-            {/* Point 4 */}
-            <div className="bg-[#002242] p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-[#14A085]/30 border border-[#14A085]/40 text-[#14A085] flex items-center justify-center mb-5">
-                  <Headphones className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2.5">
-                  Médiation humaine en Algérie
-                </h3>
-                <p className="text-sm text-gray-300 leading-relaxed">
-                  En cas de litige, colis endommagé ou marchandise non conforme,
-                  notre équipe d'assistance basée en Algérie examine les éléments
-                  pour garantir un arbitrage impartial.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-white/10 text-xs text-gray-400">
-                Support et résolution équitable
-              </div>
-            </div>
-          </div>
-
-          {/* Legal Transparency box */}
-          <div className="max-w-4xl mx-auto rounded-2xl bg-white/5 border border-white/10 p-6 md:p-8 text-center text-sm text-gray-300">
-            <p className="font-semibold text-white mb-2">
-              Note d'information & Transparence
-            </p>
-            <p className="leading-relaxed">
-              Dinari est une plateforme technologique algérienne de portefeuille
-              digital, de sécurisation de transactions et d'achats en ligne.{' '}
-              <span className="text-[#FFD700] font-medium">
-                Dinari n'est pas un établissement bancaire
+        <div
+          className="absolute inset-0 bg-black/45 backdrop-blur-xs"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+        <aside
+          className={`absolute top-0 bottom-0 right-0 w-[84%] max-w-xs bg-white text-[#001A3B] p-6 flex flex-col justify-between shadow-2xl border-l border-[#E2E8F0] transition-transform duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div>
+            <div className="flex items-center justify-between pb-4 border-b border-[#E2E8F0]">
+              <span className="font-heading text-lg font-semibold text-[#001A3B]">
+                Dinari
               </span>
-              , ne collecte pas de dépôts d'épargne avec intérêts et n'octroie
-              aucun crédit.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          6. POUR QUI ? (2 colonnes distinctes)
-      ==================================================================== */}
-      <section id="pour-qui" className="py-20 bg-gray-50 border-b border-gray-100">
-        <div className="site-container">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-bold text-[#0D7377] uppercase tracking-wider">
-              Une solution pour tous
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1A365D] tracking-tight mt-2 mb-4">
-              Dinari s'adresse à tout le monde
-            </h2>
-            <p className="text-base text-gray-600 leading-relaxed">
-              Que vous souhaitiez simplifier vos dépenses personnelles ou faire
-              grandir votre commerce, découvrez comment Dinari vous accompagne.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {/* Colonne 1: Pour vous au quotidien */}
-            <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-xs flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-[#0D7377] text-xs font-bold mb-5">
-                  <UserCheck className="w-4 h-4" />
-                  <span>Pour vous, au quotidien</span>
-                </div>
-                <h3 className="text-2xl font-bold text-[#1A365D] mb-3">
-                  Particuliers & Acheteurs
-                </h3>
-                <p className="text-sm text-gray-600 mb-6 leading-relaxed">
-                  Prenez le contrôle de vos dépenses quotidiennes sans les
-                  inconvénients de la monnaie physique ni la peur d'acheter en ligne.
-                </p>
-
-                <ul className="space-y-3.5 mb-6 text-sm text-gray-700">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#14A085] flex-shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Commandez en ligne sans stress</strong> : l'argent n'est versé qu'une fois votre colis inspecté.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#14A085] flex-shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Payez avec votre carte CIB ou Edahabia</strong> sans saisir vos coordonnées sur des sites inconnus.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#14A085] flex-shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Envoyez de l'argent instantanément</strong> à vos proches juste avec un numéro de téléphone.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#14A085] flex-shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Réglez chez les commerçants</strong> en scannant simplement leur QR code.
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="pt-4 border-t border-gray-100">
-                <button
-                  onClick={() => setDownloadModalOpen(true)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0D7377] text-white text-sm font-semibold hover:bg-[#095053] transition-all"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Installer l'application gratuite</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-9 h-9 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#001A3B]"
+                aria-label={t.nav.closeMenu}
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
-            {/* Colonne 2: Pour votre activité */}
-            <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-xs flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-[#B27B00] text-xs font-bold mb-5">
-                  <Store className="w-4 h-4 text-[#B27B00]" />
-                  <span>Pour votre activité</span>
-                </div>
-                <h3 className="text-2xl font-bold text-[#1A365D] mb-3">
-                  Commerçants & Vendeurs
-                </h3>
-                <p className="text-sm text-gray-600 mb-6 leading-relaxed">
-                  Développez vos ventes partout en Algérie avec des encaissements
-                  sécurisés et zéro tracas de terminaux bancaires physiques.
-                </p>
-
-                <ul className="space-y-3.5 mb-6 text-sm text-gray-700">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#0D7377] flex-shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Éliminez les refus à la livraison</strong> : expédiez uniquement les commandes déjà financées et garanties.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#0D7377] flex-shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Acceptez les cartes CIB & Edahabia</strong> sans investissement matériel lourd.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#0D7377] flex-shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Encaissez au comptoir via QR code</strong> en quelques secondes sans manipuler d'espèces.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#0D7377] flex-shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Suivez votre trésorerie en direct</strong> et transférez vos fonds vers votre compte bancaire ou postal.
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="pt-4 border-t border-gray-100">
+            <nav className="mt-5 flex flex-col gap-1">
+              {[
+                { href: '#method', label: t.nav.method },
+                { href: '#workflow', label: t.nav.workflow },
+                { href: '#pricing', label: t.nav.pricing },
+                { href: '#faq', label: t.nav.faq },
+              ].map((item) => (
                 <a
-                  href="#vendeurs"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#1A365D] text-white text-sm font-semibold hover:bg-[#001428] transition-all"
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#001A3B] hover:bg-[#F4F9FF] transition-colors"
                 >
-                  <Store className="w-4 h-4" />
-                  <span>Ouvrir ma boutique Dinari</span>
+                  {item.label}
                 </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          7. FAQ (Questions fréquentes posées par un Algérien)
-      ==================================================================== */}
-      <section id="faq" className="py-20 bg-white">
-        <div className="site-container max-w-4xl">
-          <div className="text-center mb-16">
-            <span className="text-xs font-bold text-[#0D7377] uppercase tracking-wider">
-              Vos questions
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1A365D] tracking-tight mt-2 mb-4">
-              Questions fréquemment posées
-            </h2>
-            <p className="text-base text-gray-600 leading-relaxed">
-              Des réponses directes et transparentes pour tout comprendre sur le
-              fonctionnement de Dinari.
-            </p>
+              ))}
+              <Link
+                href="/track"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#0D7377] hover:bg-[#F4F9FF] transition-colors"
+              >
+                {t.nav.track}
+              </Link>
+            </nav>
           </div>
 
-          <div className="space-y-4">
-            {/* Q1 */}
-            <div className="border border-gray-200 rounded-2xl overflow-hidden">
-              <button
-                onClick={() => toggleFaq(0)}
-                className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-gray-50 transition-colors"
-                aria-expanded={openFaqIndex === 0}
-              >
-                <span className="text-base sm:text-lg font-bold text-[#1A365D]">
-                  Dinari est-il une banque ?
-                </span>
-                <ChevronDown
-                  className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
-                    openFaqIndex === 0 ? 'rotate-180' : ''
+          <div className="space-y-4 pt-5 border-t border-[#E2E8F0]">
+            <div dir="ltr" className="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-[#F1F5F9]">
+              {(['en', 'fr', 'ar'] as Locale[]).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setLocale(code)}
+                  className={`py-2 rounded-full text-xs font-semibold ${
+                    locale === code
+                      ? 'bg-[#FCCB1A] text-[#001428]'
+                      : 'text-[#475569]'
                   }`}
-                />
-              </button>
-              {openFaqIndex === 0 && (
-                <div className="px-6 pb-6 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#F4F9FF]/40">
-                  <p>
-                    <strong>Non.</strong> Dinari n'est pas un établissement
-                    bancaire ni un établissement de crédit. Dinari est une
-                    application technologique de portefeuille digital et
-                    d'intermédiation de paiement. Nous ne proposons pas de prêts,
-                    nous ne collectons pas de dépôts avec intérêts et nous ne
-                    faisons aucun placement avec votre argent.
-                  </p>
-                </div>
-              )}
+                >
+                  {code === 'ar' ? 'عربي' : code.toUpperCase()}
+                </button>
+              ))}
             </div>
-
-            {/* Q2 */}
-            <div className="border border-gray-200 rounded-2xl overflow-hidden">
-              <button
-                onClick={() => toggleFaq(1)}
-                className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-gray-50 transition-colors"
-                aria-expanded={openFaqIndex === 1}
-              >
-                <span className="text-base sm:text-lg font-bold text-[#1A365D]">
-                  Quelles cartes puis-je utiliser sur Dinari ?
-                </span>
-                <ChevronDown
-                  className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
-                    openFaqIndex === 1 ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {openFaqIndex === 1 && (
-                <div className="px-6 pb-6 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#F4F9FF]/40">
-                  <p>
-                    Vous pouvez utiliser l'ensemble des cartes émises en Algérie :
-                  </p>
-                  <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li>
-                      La carte interbancaire <strong>CIB</strong> (délivrée par
-                      toutes les banques en Algérie).
-                    </li>
-                    <li>
-                      La carte <strong>Edahabia</strong> (délivrée par Algérie
-                      Poste).
-                    </li>
-                  </ul>
-                  <p className="mt-2">
-                    Toutes les opérations par carte sont traitées conformément
-                    aux protocoles de sécurité les plus rigoureux.
-                  </p>
-                </div>
-              )}
-            </div>
-
-            {/* Q3 */}
-            <div className="border border-gray-200 rounded-2xl overflow-hidden">
-              <button
-                onClick={() => toggleFaq(2)}
-                className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-gray-50 transition-colors"
-                aria-expanded={openFaqIndex === 2}
-              >
-                <span className="text-base sm:text-lg font-bold text-[#1A365D]">
-                  Comment fonctionne la protection sur mes achats (séquestre) ?
-                </span>
-                <ChevronDown
-                  className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
-                    openFaqIndex === 2 ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {openFaqIndex === 2 && (
-                <div className="px-6 pb-6 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#F4F9FF]/40">
-                  <p>
-                    Le fonctionnement est simple et sécurise les deux parties :
-                  </p>
-                  <ol className="list-decimal list-inside mt-2 space-y-1.5">
-                    <li>
-                      Lorsque vous validez une commande sur la marketplace, le
-                      montant de l'achat est placé sous séquestre sécurisé.
-                    </li>
-                    <li>
-                      Le vendeur est informé que la commande est financée et
-                      procède à l'expédition en toute sérénité.
-                    </li>
-                    <li>
-                      À la réception, vous disposez d'un délai pour vérifier votre
-                      article.
-                    </li>
-                    <li>
-                      Dès que vous confirmez la bonne réception, les fonds sont
-                      débloqués et transmis au vendeur. En cas d'anomalie, notre
-                      service de médiation intervient.
-                    </li>
-                  </ol>
-                </div>
-              )}
-            </div>
-
-            {/* Q4 */}
-            <div className="border border-gray-200 rounded-2xl overflow-hidden">
-              <button
-                onClick={() => toggleFaq(3)}
-                className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-gray-50 transition-colors"
-                aria-expanded={openFaqIndex === 3}
-              >
-                <span className="text-base sm:text-lg font-bold text-[#1A365D]">
-                  Mes coordonnées bancaires sont-elles enregistrées par Dinari ?
-                </span>
-                <ChevronDown
-                  className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
-                    openFaqIndex === 3 ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {openFaqIndex === 3 && (
-                <div className="px-6 pb-6 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#F4F9FF]/40">
-                  <p>
-                    <strong>Non.</strong> Lorsque vous effectuez un paiement par
-                    carte, la saisie s'effectue directement sur une interface
-                    bancaire sécurisée. Dinari ne voit, ne traite et ne
-                    conserve jamais vos numéros de carte bancaire ni votre code
-                    confidentiel.
-                  </p>
-                </div>
-              )}
-            </div>
-
-            {/* Q5 */}
-            <div className="border border-gray-200 rounded-2xl overflow-hidden">
-              <button
-                onClick={() => toggleFaq(4)}
-                className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-gray-50 transition-colors"
-                aria-expanded={openFaqIndex === 4}
-              >
-                <span className="text-base sm:text-lg font-bold text-[#1A365D]">
-                  Comment puis-je devenir vendeur sur Dinari ?
-                </span>
-                <ChevronDown
-                  className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
-                    openFaqIndex === 4 ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {openFaqIndex === 4 && (
-                <div className="px-6 pb-6 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#F4F9FF]/40">
-                  <p>
-                    Il vous suffit de télécharger l'application Dinari sur votre
-                    smartphone, de créer votre compte utilisateur et de vous
-                    rendre dans la section « Espace Vendeur ». Vous pourrez y
-                    renseigner les informations de votre activité, ajouter vos
-                    produits et commencer à recevoir des paiements sécurisés dès
-                    activation de votre profil.
-                  </p>
-                </div>
-              )}
-            </div>
-
-            {/* Q6 */}
-            <div className="border border-gray-200 rounded-2xl overflow-hidden">
-              <button
-                onClick={() => toggleFaq(5)}
-                className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-gray-50 transition-colors"
-                aria-expanded={openFaqIndex === 5}
-              >
-                <span className="text-base sm:text-lg font-bold text-[#1A365D]">
-                  Comment télécharger et installer l'application Dinari ?
-                </span>
-                <ChevronDown
-                  className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
-                    openFaqIndex === 5 ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {openFaqIndex === 5 && (
-                <div className="px-6 pb-6 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#F4F9FF]/40">
-                  <p>
-                    L'application Dinari pour Android est disponible en
-                    téléchargement direct au format APK officiel sur ce site web :{' '}
-                    <a
-                      href={APK_PATH}
-                      download
-                      className="text-[#0D7377] font-semibold underline hover:text-[#095053]"
-                    >
-                      Télécharger dinari-v1.0.5.apk
-                    </a>
-                    .
-                  </p>
-                  <p className="mt-2 text-xs text-gray-500">
-                    La disponibilité sur Google Play Store et Apple App Store sera annoncée prochainement.
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          8. CTA FINAL (Téléchargement de l'application)
-      ==================================================================== */}
-      <section
-        id="telecharger"
-        className="py-16 md:py-24 bg-[#0D7377] text-white relative overflow-hidden"
-      >
-        <div className="site-container relative z-10 text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Téléchargez Dinari dès maintenant
-          </h2>
-          <p className="text-base sm:text-lg text-teal-50 leading-relaxed max-w-xl mx-auto mb-8">
-            Rejoignez une nouvelle expérience de paiement simple, moderne et
-            sécurisée, conçue pour vous en Algérie.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
             <a
-              href={APK_PATH}
-              download
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-[#FFD93D] text-[#001428] font-bold text-base hover:bg-[#FFD700] transition-all shadow-md active:scale-[0.98] w-full sm:w-auto"
+              href="#download"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full py-3 px-4 rounded-full bg-[#0D7377] text-white font-semibold text-sm text-center block"
             >
-              <Smartphone className="w-5 h-5 text-[#001428]" />
-              <span>Télécharger l'APK (Android v1.0.5)</span>
+              {t.nav.cta}
             </a>
           </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-teal-100">
-            <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15">
-              Disponible en téléchargement direct Android
-            </span>
-            <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15">
-              Bientôt sur Google Play & App Store
-            </span>
-          </div>
-        </div>
-      </section>
+        </aside>
+      </div>
 
       {/* ===================================================================
-          9. FOOTER
+          MAIN FLOW (Outly Generous Airy Spacing: space-y-16 sm:space-y-24)
       ==================================================================== */}
-      <footer className="bg-[#001428] text-white pt-16 pb-12 border-t border-white/10">
+      <main className="flex-1 pt-28 sm:pt-36 pb-16 space-y-16 sm:space-y-24">
+        {/* =================================================================
+            SECTION 1 — OUTLY CENTERED EDITORIAL HERO + 4-COLUMN STRIP
+        ================================================================== */}
+        <section className="site-container">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#E2E8F0] shadow-2xs text-xs font-medium text-[#001A3B] mb-6">
+              <Sparkles className="w-3.5 h-3.5 text-[#0D7377]" />
+              <span>{t.hero.badge}</span>
+            </div>
+
+            <h1 className="font-heading text-[2.25rem] sm:text-5xl xl:text-[3.35rem] font-semibold text-[#001A3B] leading-[1.1] tracking-tight text-balance mb-6">
+              {t.hero.titlePrefix}
+              <span className="relative inline-block text-[#0D7377] mt-1 sm:mt-0">
+                <span>{t.hero.titleHighlight}</span>
+                <HeroGoldUnderlineSvg />
+              </span>
+            </h1>
+
+            <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl mx-auto mb-8">
+              {t.hero.subtitle}
+            </p>
+
+            {/* Dual Outly Pill CTAs */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-4">
+              <a
+                href="#download"
+                className="w-full sm:w-auto min-h-[50px] px-7 py-3 rounded-full bg-[#001428] text-white font-semibold text-sm sm:text-base hover:bg-[#001A3B] transition-all shadow-[0_14px_30px_rgba(0,20,40,0.16)] inline-flex items-center justify-center gap-2"
+              >
+                <span>{t.hero.ctaPrimary}</span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              </a>
+              <a
+                href="#workflow"
+                className="w-full sm:w-auto min-h-[50px] px-7 py-3 rounded-full bg-white/90 border border-[#E2E8F0] text-[#001A3B] font-semibold text-sm sm:text-base hover:border-[#0D7377] transition-colors inline-flex items-center justify-center"
+              >
+                {t.hero.ctaSecondary}
+              </a>
+            </div>
+
+            <p className="text-xs text-[#64748B]">{t.hero.microNote}</p>
+          </div>
+
+          {/* Section 1B — Clean 4-Column Divided Factual Strip */}
+          <div className="max-w-5xl mx-auto mt-10 rounded-2xl bg-white/90 border border-[#E2E8F0] shadow-[0_10px_32px_rgba(0,20,40,0.04)] grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x lg:divide-[#E2E8F0]">
+            {t.hero.metrics.map((m) => (
+              <div key={m.value + m.label} className="p-5 sm:p-6 text-center">
+                <div
+                  className={`font-heading text-2xl sm:text-3xl font-semibold tabular-nums tracking-tight ${
+                    m.highlight ? 'text-[#059669]' : 'text-[#001A3B]'
+                  }`}
+                >
+                  {m.value}
+                </div>
+                <p className="text-xs text-[#475569] mt-1 leading-snug">{m.label}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Minimal Factual Capability Pills Row */}
+          <div className="max-w-4xl mx-auto mt-6 flex flex-wrap items-center justify-center gap-2">
+            {t.hero.capabilityPills.map((pill) => (
+              <span
+                key={pill}
+                className="px-3.5 py-1 rounded-full bg-white/75 border border-[#E2E8F0] text-xs font-medium text-[#475569]"
+              >
+                {pill}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        {/* =================================================================
+            SECTION 2 — DARK CONTRAST ANCHOR CARD (Outly Section 3 Pattern)
+        ================================================================== */}
+        <section className="site-container">
+          <div className="rounded-[2rem] bg-dinari-showcase text-white p-7 sm:p-11 lg:p-12 border border-white/10 shadow-[0_24px_60px_rgba(0,20,40,0.18)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-5">
+                <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#FCCB1A] mb-3">
+                  {t.darkComparison.eyebrow}
+                </span>
+                <h2 className="font-heading text-2xl sm:text-4xl font-semibold leading-[1.18] mb-4">
+                  <span className="text-white/55 block">{t.darkComparison.titleMuted}</span>
+                  <span className="text-white">{t.darkComparison.titleBright}</span>
+                </h2>
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                  {t.darkComparison.desc}
+                </p>
+                <Link
+                  href="/track"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#FCCB1A] hover:underline"
+                >
+                  <span>{t.darkComparison.cta}</span>
+                  <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                </Link>
+              </div>
+
+              <div className="lg:col-span-7">
+                <OutlyDarkComparisonPanel locale={locale} />
+                <p className="text-[11px] text-slate-400 mt-3">{t.darkComparison.footnote}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =================================================================
+            SECTION 3 — SIX-CARD NUMBERED TRUST METHOD GRID (01 - 06)
+        ================================================================== */}
+        <section id="method" className="site-container">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#0D7377] mb-2">
+              {t.methodSection.eyebrow}
+            </span>
+            <h2 className="font-heading text-3xl sm:text-[2.5rem] font-semibold text-[#001A3B] leading-[1.18] mb-3">
+              {t.methodSection.title}
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+              {t.methodSection.subtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {t.methodSection.cards.map((card) => (
+              <div
+                key={card.num}
+                className="rounded-3xl bg-white/85 border border-[#E2E8F0] p-6 sm:p-7 flex flex-col justify-between hover:border-[#0D7377]/50 transition-colors"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-5">
+                    <span className="font-mono text-xs font-semibold text-[#64748B]">
+                      {card.num}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-[#0D7377]/10 text-[#0D7377] text-[11px] font-semibold">
+                      {card.badge}
+                    </span>
+                  </div>
+                  <h3 className="font-heading text-lg font-semibold text-[#001A3B] mb-2">
+                    {card.title}
+                  </h3>
+                  <p className="text-sm text-[#475569] leading-relaxed mb-5">
+                    {card.desc}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-[#E2E8F0] text-xs text-[#475569] leading-relaxed">
+                  <span className="font-semibold text-[#0D7377]">
+                    {t.methodSection.inDinariLabel}{' '}
+                  </span>
+                  <span>{card.highlight}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* =================================================================
+            SECTION 4 — INTERACTIVE WORKFLOW + MACOS WINDOW SHOWCASE
+        ================================================================== */}
+        <section id="workflow" className="site-container">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#0D7377] mb-2">
+              {t.stepsSection.eyebrow}
+            </span>
+            <h2 className="font-heading text-3xl sm:text-[2.5rem] font-semibold text-[#001A3B] leading-[1.18] mb-3">
+              {t.stepsSection.title}
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+              {t.stepsSection.subtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left: Outly Clickable Numbered Steps */}
+            <div className="lg:col-span-5 space-y-2.5" role="tablist" aria-label={t.stepsSection.title}>
+              {t.stepsSection.steps.map((step, idx) => {
+                const isActive = activeStep === idx && showcaseTab === 'flow'
+                return (
+                  <button
+                    key={step.num}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      setShowcaseTab('flow')
+                      setActiveStep(idx)
+                    }}
+                    onKeyDown={(e) => handleStepKeyDown(e, idx)}
+                    className={`w-full text-start p-4 sm:p-5 rounded-2xl transition-all border ${
+                      isActive
+                        ? 'bg-white border-[#E2E8F0] shadow-[0_12px_32px_rgba(0,20,40,0.06)]'
+                        : 'bg-transparent border-transparent hover:bg-white/60'
+                    }`}
+                  >
+                    <div className="flex items-start gap-3.5">
+                      <span
+                        className={`font-mono text-xs font-semibold mt-1 px-2 py-0.5 rounded-md ${
+                          isActive
+                            ? 'bg-[#FCCB1A] text-[#001428]'
+                            : 'text-[#64748B] bg-[#F1F5F9]'
+                        }`}
+                      >
+                        {step.num}
+                      </span>
+                      <div>
+                        <h3 className="font-heading text-base font-semibold text-[#001A3B]">
+                          {step.title}
+                        </h3>
+                        {isActive && (
+                          <p className="text-xs sm:text-sm text-[#475569] mt-1.5 leading-relaxed">
+                            {step.desc}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </button>
+                )
+              })}
+              <p className="text-xs text-[#64748B] px-2 pt-1">
+                {t.stepsSection.exampleCaption}
+              </p>
+            </div>
+
+            {/* Right: macOS Browser Window Container (hosts Flow / 3D Mobile Wallet / Themes) */}
+            <div className="lg:col-span-7 rounded-3xl border border-[#E2E8F0] bg-white shadow-[0_20px_55px_rgba(0,20,40,0.08)] overflow-hidden">
+              {/* macOS Window Chrome Top Bar */}
+              <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <div dir="ltr" className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FCCB1A]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
+                  </div>
+                  <span className="text-[11px] font-mono text-[#64748B] bg-white border border-[#E2E8F0] px-2.5 py-0.5 rounded-md">
+                    app.dinari.dz
+                  </span>
+                </div>
+
+                {/* Inner Preview Tabs */}
+                <div className="inline-flex p-0.5 rounded-full bg-[#E2E8F0]/70 text-[11px] font-semibold">
+                  {(
+                    [
+                      { id: 'flow', label: t.stepsSection.tabWalkthrough },
+                      { id: 'mobile', label: t.stepsSection.tabMobile },
+                      { id: 'themes', label: t.stepsSection.tabStudio },
+                    ] as const
+                  ).map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setShowcaseTab(tab.id)}
+                      className={`px-3 py-1 rounded-full transition-colors ${
+                        showcaseTab === tab.id
+                          ? 'bg-[#001428] text-white'
+                          : 'text-[#475569] hover:text-[#001A3B]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* macOS Window Viewport Content */}
+              <div className="p-4 sm:p-6">
+                {showcaseTab === 'flow' && (
+                  <StepMiniVisual activeStep={activeStep} locale={locale} />
+                )}
+                {showcaseTab === 'mobile' && (
+                  <div className="rounded-2xl bg-dinari-showcase p-4 sm:p-6 overflow-hidden">
+                    <HeroFloatingPhone locale={locale} />
+                  </div>
+                )}
+                {showcaseTab === 'themes' && (
+                  <StorefrontGalleryPreview locale={locale} compact />
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Channel & Safety Pills Row */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+            {t.stepsSection.channelPills.map((ch) => (
+              <span
+                key={ch}
+                className="px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#475569]"
+              >
+                {ch}
+              </span>
+            ))}
+            <span className="px-3.5 py-1.5 rounded-full bg-[#10B981]/12 border border-[#10B981]/30 text-xs font-semibold text-[#065F46]">
+              {t.stepsSection.safetyPill}
+            </span>
+          </div>
+        </section>
+
+        {/* =================================================================
+            SECTION 5 — THREE-COLUMN AUDIENCE USE CASES
+        ================================================================== */}
+        <section className="site-container">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="font-heading text-3xl sm:text-[2.5rem] font-semibold text-[#001A3B] leading-[1.18] mb-2.5">
+              {t.audiences.title}
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569]">
+              {t.audiences.subtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {t.audiences.cards.map((card) => (
+              <div
+                key={card.eyebrow}
+                className="rounded-3xl bg-white/85 border border-[#E2E8F0] p-6 sm:p-7 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#0D7377] mb-3">
+                    {card.eyebrow}
+                  </span>
+                  <p className="font-heading text-lg font-semibold text-[#001A3B] leading-snug mb-5">
+                    {card.hook}
+                  </p>
+                  <div className="rounded-2xl bg-[#F4F9FF] border border-[#BBDEFB]/60 p-4 mb-4">
+                    <div className="font-heading text-2xl font-semibold text-[#001A3B]">
+                      {card.statValue}
+                    </div>
+                    <p className="text-xs text-[#475569] mt-0.5">{card.statLabel}</p>
+                  </div>
+                  <p className="text-xs text-[#64748B] mb-5">{card.attribution}</p>
+                </div>
+                <a
+                  href={card.href}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D7377] hover:underline"
+                >
+                  <span>{card.cta}</span>
+                  <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* =================================================================
+            SECTION 6 — SOFT PASTEL COMPARISON PANEL + 4-THEME STUDIO
+        ================================================================== */}
+        <section id="before-after" className="site-container">
+          <div className="rounded-[2rem] dinari-pastel-panel border border-[#0D7377]/20 p-6 sm:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5">
+                <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#0D7377] mb-2">
+                  {t.beforeAfter.eyebrow}
+                </span>
+                <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#001A3B] leading-tight mb-3">
+                  {t.beforeAfter.title}
+                </h2>
+                <p className="text-sm text-[#475569] mb-6">{t.beforeAfter.subtitle}</p>
+
+                <div className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden">
+                  <div className="grid grid-cols-2 bg-[#F8FAFC] border-b border-[#E2E8F0] text-[11px] font-semibold">
+                    <div className="px-4 py-2.5 text-[#64748B] border-e border-[#E2E8F0]">
+                      {t.beforeAfter.dmColTitle}
+                    </div>
+                    <div className="px-4 py-2.5 text-[#0D7377]">
+                      {t.beforeAfter.dinariColTitle}
+                    </div>
+                  </div>
+                  <div className="divide-y divide-[#E2E8F0]">
+                    {t.beforeAfter.rows.map((r) => (
+                      <div key={r.before} className="grid grid-cols-2 text-xs">
+                        <div className="px-4 py-3 text-[#64748B] border-e border-[#E2E8F0] flex items-start gap-2">
+                          <X className="w-3.5 h-3.5 text-rose-500 flex-shrink-0 mt-0.5" />
+                          <span>{r.before}</span>
+                        </div>
+                        <div className="px-4 py-3 font-medium text-[#001A3B] flex items-start gap-2">
+                          <Check className="w-3.5 h-3.5 text-[#10B981] flex-shrink-0 mt-0.5" />
+                          <span>{r.after}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                <div className="rounded-3xl bg-white border border-[#E2E8F0] p-4 sm:p-5 shadow-xs">
+                  <StorefrontGalleryPreview locale={locale} compact />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =================================================================
+            SECTION 7 — SIMULATOR + OUTLY GRADIENT-FRAMED OFFER & TIERS
+        ================================================================== */}
+        <section id="pricing" className="site-container">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#0D7377] mb-2">
+              {t.pricingSection.eyebrow}
+            </span>
+            <h2 className="font-heading text-3xl sm:text-[2.5rem] font-semibold text-[#001A3B] leading-[1.18] mb-3">
+              {t.pricingSection.title}
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569]">
+              {t.pricingSection.subtitle}
+            </p>
+          </div>
+
+          <CommissionSimulator
+            locale={locale}
+            selectedPlan={selectedPlan}
+            onSelectPlan={setSelectedPlan}
+          />
+
+          {/* Signature 1px Gradient-Bordered Offer Card */}
+          <div className="dinari-gradient-frame p-px rounded-[2rem] shadow-[0_18px_50px_rgba(0,20,40,0.06)]">
+            <div className="bg-white rounded-[calc(2rem-1px)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+              {/* Left: Universal Guarantees */}
+              <div className="lg:col-span-5 p-6 sm:p-9 flex flex-col justify-between">
+                <div>
+                  <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#0D7377] mb-2">
+                    {t.pricingSection.eyebrow}
+                  </span>
+                  <h3 className="font-heading text-2xl font-semibold text-[#001A3B] mb-4">
+                    {t.pricingSection.guaranteeBoxTitle}
+                  </h3>
+                  <ul className="space-y-3 mb-6">
+                    {t.pricingSection.guarantees.map((g) => (
+                      <li key={g} className="flex items-start gap-3 text-sm text-[#475569]">
+                        <span className="w-5 h-5 rounded-full bg-[#0D7377]/12 text-[#0D7377] flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <Check className="w-3 h-3 stroke-[2.6]" />
+                        </span>
+                        <span>{g}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-2xl bg-[#10B981]/10 border border-[#10B981]/30 p-4">
+                  <p className="text-xs font-semibold text-[#065F46] mb-1">
+                    {t.pricingSection.guaranteeBoxTitle}
+                  </p>
+                  <p className="text-xs text-[#065F46]/90 leading-relaxed">
+                    {t.pricingSection.guaranteeBoxDesc}
+                  </p>
+                </div>
+              </div>
+
+              {/* Right: Interactive 4 Plans Grid */}
+              <div className="lg:col-span-7 bg-[#F8FAFC] p-6 sm:p-9 border-t lg:border-t-0 lg:border-s border-[#E2E8F0]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                  {PRICING_TIERS.map((tier) => {
+                    const isSelected = selectedPlan === tier.id
+                    const isExpanded = Boolean(expandedPlanIds[tier.id])
+                    const rateFormatted =
+                      locale === 'en'
+                        ? `${tier.ratePercent}%`
+                        : `${tier.ratePercent.toString().replace('.', ',')} %`
+                    return (
+                      <div
+                        key={tier.id}
+                        className={`rounded-2xl bg-white p-5 border flex flex-col justify-between transition-all ${
+                          isSelected
+                            ? 'border-[#0D7377] ring-2 ring-[#0D7377]/15'
+                            : tier.goldBorder
+                              ? 'border-[#FCCB1A]'
+                              : 'border-[#E2E8F0]'
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-1">
+                            <h4 className="font-heading text-base font-semibold text-[#001A3B]">
+                              {tier.name}
+                            </h4>
+                            {tier.badge && (
+                              <span
+                                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                  tier.goldBorder
+                                    ? 'bg-[#FCCB1A] text-[#001428]'
+                                    : 'bg-[#0D7377] text-white'
+                                }`}
+                              >
+                                {tier.badge[locale]}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-baseline gap-1 mt-2">
+                            <span className="font-heading text-2xl font-semibold text-[#001A3B] tabular-nums">
+                              {new Intl.NumberFormat(numFormatLocale).format(tier.monthlyDzd)} {currencyUnit}
+                            </span>
+                            <span className="text-[11px] text-[#64748B]">
+                              {t.pricingSection.perMonth}
+                            </span>
+                          </div>
+                          <p className="text-xs font-semibold text-[#0D7377] mb-2">
+                            {rateFormatted} {t.pricingSection.onSalesNote}
+                          </p>
+                          <p className="text-xs text-[#475569] leading-relaxed mb-3">
+                            {tier.summary[locale]}
+                          </p>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedPlanIds((prev) => ({
+                                ...prev,
+                                [tier.id]: !prev[tier.id],
+                              }))
+                            }
+                            className="text-[11px] font-semibold text-[#0D7377] inline-flex items-center gap-1 mb-2"
+                            aria-expanded={isExpanded}
+                          >
+                            <span>
+                              {isExpanded ? t.pricingSection.hideIncluded : t.pricingSection.seeIncluded}
+                            </span>
+                            <ChevronDown
+                              className={`w-3 h-3 transition-transform ${
+                                isExpanded ? 'rotate-180' : ''
+                              }`}
+                            />
+                          </button>
+
+                          {isExpanded && (
+                            <ul className="space-y-1.5 text-[11px] text-[#475569] mb-3 pt-2 border-t border-[#E2E8F0]">
+                              {tier.extraFeatures[locale].map((feat) => (
+                                <li key={feat} className="flex items-start gap-1.5">
+                                  <Check className="w-3 h-3 text-[#10B981] flex-shrink-0 mt-0.5" />
+                                  <span>{feat}</span>
+                                </li>
+                              ))}
+                              {tier.breakEven && (
+                                <li className="font-medium text-[#001A3B] pt-1">
+                                  {tier.breakEven[locale]}
+                                </li>
+                              )}
+                            </ul>
+                          )}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedPlan(tier.id)}
+                          className={`w-full py-2 px-3 rounded-full text-xs font-semibold transition-colors ${
+                            isSelected
+                              ? 'bg-[#001428] text-white'
+                              : 'bg-[#F8FAFC] text-[#001A3B] border border-[#E2E8F0] hover:border-[#0D7377]'
+                          }`}
+                        >
+                          {t.pricingSection.chooseOffer}
+                        </button>
+                      </div>
+                    )
+                  })}
+                </div>
+
+                <a
+                  href="#download"
+                  className="w-full py-3.5 px-6 rounded-full bg-[#001428] text-white font-semibold text-sm hover:bg-[#001A3B] transition-colors flex items-center justify-center gap-2"
+                >
+                  <span>{t.hero.ctaPrimary}</span>
+                  <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                </a>
+                <p className="text-[11px] text-[#64748B] text-center mt-2.5">
+                  {t.pricingSection.ctaNote}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =================================================================
+            SECTION 8 — SECURITY & HONEST ROLLOUT + PARCEL TRACKING + ACCESS
+        ================================================================== */}
+        <section id="security" className="site-container space-y-10">
+          <div className="rounded-3xl bg-white/90 border border-[#E2E8F0] p-6 sm:p-9">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#E2E8F0]">
+              <div className="flex items-center gap-3.5">
+                <SecurityShieldSvg />
+                <div>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0D7377]">
+                    {t.securitySection.eyebrow}
+                  </span>
+                  <h2 className="font-heading text-xl sm:text-2xl font-semibold text-[#001A3B]">
+                    {t.securitySection.title}
+                  </h2>
+                </div>
+              </div>
+              <p className="text-xs sm:text-sm text-[#475569] max-w-md">
+                {t.securitySection.subtitle}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {t.securitySection.col1Points.map((pt) => (
+                  <div
+                    key={pt.title}
+                    className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]"
+                  >
+                    <h3 className="font-heading text-sm font-semibold text-[#001A3B] mb-1">
+                      {pt.title}
+                    </h3>
+                    <p className="text-xs text-[#475569] leading-relaxed">{pt.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="space-y-3">
+                {t.securitySection.col2Items.map((item) => {
+                  const isReady = item.status === 'ready'
+                  const isPending = item.status === 'pending'
+                  return (
+                    <div
+                      key={item.title}
+                      className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        {isReady ? (
+                          <CheckCircle2 className="w-4 h-4 text-[#10B981] flex-shrink-0" />
+                        ) : isPending ? (
+                          <Hourglass className="w-4 h-4 text-[#F59E0B] flex-shrink-0" />
+                        ) : (
+                          <Clock className="w-4 h-4 text-[#64748B] flex-shrink-0" />
+                        )}
+                        <span className="text-xs sm:text-sm font-semibold text-[#001A3B]">
+                          {item.title}
+                        </span>
+                      </div>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 self-start sm:self-auto ${
+                          isReady
+                            ? 'bg-[#10B981]/15 text-[#065F46]'
+                            : isPending
+                              ? 'bg-[#FCCB1A] text-[#001428]'
+                              : 'bg-slate-200 text-slate-700'
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-[#F4F9FF] border border-[#BBDEFB]/60 p-4 flex items-start gap-3">
+              <Info className="w-4 h-4 text-[#0D7377] flex-shrink-0 mt-0.5" />
+              <p className="text-xs text-[#475569] leading-relaxed">
+                <strong className="text-[#001A3B]">{t.securitySection.platformNoticeTitle}:</strong>{' '}
+                {t.securitySection.platformNoticeText}
+              </p>
+            </div>
+          </div>
+
+          <QuickTrackSection locale={locale} />
+        </section>
+
+        {/* =================================================================
+            SECTION 9 — ACCESS CARDS (WEB PWA & SIGNED ANDROID APK v1.0.0)
+        ================================================================== */}
+        <section id="download" className="site-container">
+          <div className="rounded-[2rem] bg-dinari-showcase text-white p-7 sm:p-11 border border-white/10 shadow-[0_24px_60px_rgba(0,20,40,0.18)]">
+            <div className="text-center max-w-2xl mx-auto mb-9">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-[#FCCB1A] text-[#001428] text-xs font-bold uppercase tracking-wider mb-3">
+                {t.downloadSection.eyebrow}
+              </span>
+              <h2 className="font-heading text-3xl sm:text-4xl font-semibold text-white mb-2.5">
+                {t.downloadSection.title}
+              </h2>
+              <p className="text-sm sm:text-base text-slate-300">
+                {t.downloadSection.subtitle}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <div className="p-6 sm:p-7 rounded-3xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className="w-11 h-11 rounded-2xl bg-[#0D7377] text-white flex items-center justify-center">
+                      <Globe className="w-5 h-5" />
+                    </div>
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-slate-100 text-[11px] font-semibold">
+                      {t.downloadSection.browserBadge}
+                    </span>
+                  </div>
+                  <h3 className="font-heading text-xl font-semibold text-white mb-2">
+                    {t.downloadSection.browserTitle}
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed mb-6">
+                    {t.downloadSection.browserDesc}
+                  </p>
+                </div>
+                <a
+                  href={WEB_APP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3.5 px-5 rounded-full bg-white text-[#001428] font-semibold text-sm hover:bg-slate-100 transition-colors flex items-center justify-center gap-2"
+                >
+                  <span>{t.downloadSection.browserCta}</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+
+              <div className="group p-6 sm:p-7 rounded-3xl bg-white text-[#0F172A] border border-[#E2E8F0] shadow-xl flex flex-col justify-between">
+                <div className="flex flex-col sm:flex-row gap-5 items-start sm:items-center justify-between mb-5">
+                  <div>
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FCCB1A] text-[#001428] text-[11px] font-bold mb-2.5">
+                      {t.downloadSection.androidBadge}
+                    </span>
+                    <h3 className="font-heading text-xl font-semibold text-[#001A3B] mb-1.5">
+                      {t.downloadSection.androidTitle}
+                    </h3>
+                    <p className="text-sm text-[#475569] leading-relaxed">
+                      {t.downloadSection.androidDesc}
+                    </p>
+                  </div>
+
+                  <div className="p-2 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] flex-shrink-0 text-center self-center sm:self-start">
+                    <QrCodeSvg ariaLabel={t.downloadSection.qrAriaLabel} />
+                    <span className="block text-[10px] font-semibold text-[#475569] mt-1">
+                      {t.downloadSection.qrCaption}
+                    </span>
+                  </div>
+                </div>
+
+                <div>
+                  <a
+                    href={APK_DOWNLOAD_URL}
+                    download="dinari-app.apk"
+                    className="w-full py-3.5 px-5 rounded-full bg-[#FCCB1A] text-[#001428] font-bold text-sm hover:brightness-95 transition-all flex items-center justify-center gap-2 shadow-sm"
+                  >
+                    <Download className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-[2px]" />
+                    <span>{t.downloadSection.androidCta}</span>
+                  </a>
+                  <p className="text-[11px] text-[#64748B] text-center mt-2">
+                    {t.downloadSection.androidHelp}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-center text-xs text-slate-300">{t.downloadSection.storesNote}</p>
+          </div>
+        </section>
+
+        {/* =================================================================
+            SECTION 10 — OUTLY STYLE FAQ ACCORDION
+        ================================================================== */}
+        <section id="faq" className="site-container">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#0D7377] mb-2">
+              {t.faqSection.eyebrow}
+            </span>
+            <h2 className="font-heading text-3xl sm:text-[2.5rem] font-semibold text-[#001A3B]">
+              {t.faqSection.title}
+            </h2>
+          </div>
+
+          <div className="max-w-5xl mx-auto space-y-3">
+            {t.faqSection.items.map((item, idx) => {
+              const isOpen = openFaqIdx === idx
+              return (
+                <div
+                  key={item.q}
+                  className={`rounded-3xl border overflow-hidden transition-colors ${
+                    isOpen
+                      ? 'dinari-pastel-panel border-[#0D7377]/30'
+                      : 'bg-white/85 border-[#E2E8F0]'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                    className="w-full flex items-center justify-between gap-4 p-5 sm:px-7 sm:py-5 text-start transition-colors"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-item-${idx}`}
+                  >
+                    <span className="font-heading text-base sm:text-lg font-semibold text-[#001A3B]">
+                      {item.q}
+                    </span>
+                    {isOpen ? (
+                      <ArrowDown className="w-4 h-4 text-[#0D7377] flex-shrink-0" />
+                    ) : (
+                      <ArrowRight className="w-4 h-4 text-[#0D7377] flex-shrink-0 rtl:rotate-180" />
+                    )}
+                  </button>
+                  <div
+                    id={`faq-item-${idx}`}
+                    className={`grid-accordion ${isOpen ? 'is-open' : ''}`}
+                  >
+                    <div className="grid-accordion-inner">
+                      <div className="px-5 sm:px-7 pb-5 sm:pb-6 text-sm sm:text-base text-[#475569] leading-relaxed">
+                        {item.a}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* =================================================================
+            SECTION 11 — 58-WILAYA ONBOARDING CONTACT FORM
+        ================================================================== */}
+        <ContactFormSection locale={locale} />
+      </main>
+
+      {/* ===================================================================
+          OUTLY LIGHT FOOTER + OVERSIZED CROPPED WORDMARK
+      ==================================================================== */}
+      <footer className="bg-white border-t border-[#E2E8F0] pt-14 overflow-hidden">
         <div className="site-container">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
-            {/* Brand Col */}
-            <div className="lg:col-span-2">
-              <Link href="/" className="inline-flex items-center gap-3 mb-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
+            {/* Left Brand */}
+            <div className="lg:col-span-4 space-y-4">
+              <Link href="/" className="inline-flex items-center gap-2.5">
                 <div className="relative w-8 h-8 flex-shrink-0">
                   <Image
                     src="/images/dinari-logo.png"
-                    alt="Logo Dinari"
+                    alt="Dinari"
                     fill
                     sizes="32px"
                     className="object-contain"
                   />
                 </div>
-                <span className="text-xl font-bold tracking-tight text-white">
+                <span className="font-heading text-xl font-semibold text-[#001A3B]">
                   Dinari
                 </span>
               </Link>
-              <p className="text-sm text-gray-300 leading-relaxed max-w-sm mb-6">
-                L'application algérienne de portefeuille digital et d'achats
-                protégés. Réglez par carte CIB/Edahabia, transférez sans délai et
-                achetez en ligne en toute sérénité.
+              <p className="text-sm text-[#475569] leading-relaxed max-w-xs">
+                {t.footer.tagline}
               </p>
-              <p className="text-xs text-gray-400">
-                Application officielle Dinari Algérie.
+              <p className="inline-flex items-center gap-2 text-xs text-[#64748B]">
+                <MapPin className="w-3.5 h-3.5 text-[#0D7377]" />
+                <span>{t.footer.address}</span>
               </p>
             </div>
 
-            {/* Links Col 1: Fonctionnalités */}
-            <div>
-              <h4 className="text-xs font-bold text-[#FFD700] uppercase tracking-wider mb-4">
-                Fonctionnalités
+            {/* 4 Clean Outly Columns */}
+            <div className="lg:col-span-2">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#001A3B] mb-4">
+                {t.footer.colPlatformTitle}
               </h4>
-              <ul className="space-y-2.5 text-sm text-gray-300">
+              <ul className="space-y-2.5 text-sm text-[#475569]">
                 <li>
-                  <a href="#services" className="hover:text-white transition-colors">
-                    Portefeuille digital
+                  <a href="#method" className="hover:text-[#001A3B] transition-colors">
+                    {t.nav.method}
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-white transition-colors">
-                    Cartes CIB & Edahabia
+                  <a href="#workflow" className="hover:text-[#001A3B] transition-colors">
+                    {t.nav.workflow}
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-white transition-colors">
-                    Transferts instantanés
+                  <a href="#pricing" className="hover:text-[#001A3B] transition-colors">
+                    {t.nav.pricing}
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-white transition-colors">
-                    Paiement QR Code
-                  </a>
-                </li>
-                <li>
-                  <a href="#services" className="hover:text-white transition-colors">
-                    Achats protégés
-                  </a>
-                </li>
-                <li>
-                  <a href="#vendeurs" className="hover:text-white transition-colors">
-                    Espace Vendeur
+                  <a href="#security" className="hover:text-[#001A3B] transition-colors">
+                    {t.securitySection.eyebrow}
                   </a>
                 </li>
               </ul>
             </div>
 
-            {/* Links Col 2: Sécurité & Légal */}
-            <div>
-              <h4 className="text-xs font-bold text-[#FFD700] uppercase tracking-wider mb-4">
-                Sécurité & Légal
+            <div className="lg:col-span-2">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#001A3B] mb-4">
+                {t.footer.colSolutionsTitle}
               </h4>
-              <ul className="space-y-2.5 text-sm text-gray-300">
+              <ul className="space-y-2.5 text-sm text-[#475569]">
                 <li>
-                  <a href="#securite" className="hover:text-white transition-colors">
-                    Sécurité des paiements
+                  <a href="#workflow" className="hover:text-[#001A3B] transition-colors">
+                    {t.stepsSection.tabWalkthrough}
                   </a>
                 </li>
                 <li>
-                  <a href="#securite" className="hover:text-white transition-colors">
-                    Système de séquestre
+                  <a href="#before-after" className="hover:text-[#001A3B] transition-colors">
+                    {t.stepsSection.tabStudio}
                   </a>
                 </li>
                 <li>
-                  <button
-                    onClick={() =>
-                      setLegalModalContent({
-                        title: "Conditions d'utilisation (CGU)",
-                        body: (
-                          <div className="space-y-3 text-sm text-gray-600 leading-relaxed">
-                            <p>
-                              <strong>1. Objet du service :</strong> Dinari est
-                              une application de portefeuille digital et
-                              d'intermédiation technique facilitant les paiements
-                              et les achats protégés entre acheteurs et vendeurs
-                              en Algérie.
-                            </p>
-                            <p>
-                              <strong>2. Nature de la plateforme :</strong> Dinari
-                              n'est pas un établissement de crédit ni une banque.
-                              Aucune opération d'épargne avec intérêts ni d'octroi
-                              de crédit n'est proposée.
-                            </p>
-                            <p>
-                              <strong>3. Séquestre sur les achats :</strong> Pour
-                              chaque transaction réalisée via la marketplace, les
-                              fonds restent consignés sous séquestre jusqu'à la
-                              confirmation de réception conforme par l'acheteur.
-                            </p>
-                            <p>
-                              <strong>4. Cartes de paiement :</strong> Les
-                              opérations par carte CIB et Edahabia sont exécutées
-                              sur des passerelles de paiement sécurisées. Dinari
-                              ne conserve aucune donnée confidentielle de carte.
-                            </p>
-                          </div>
-                        ),
-                      })
-                    }
-                    className="hover:text-white transition-colors text-left"
-                  >
-                    Conditions d'utilisation (CGU)
-                  </button>
-                </li>
-                <li>
-                  <button
-                    onClick={() =>
-                      setLegalModalContent({
-                        title: 'Politique de confidentialité',
-                        body: (
-                          <div className="space-y-3 text-sm text-gray-600 leading-relaxed">
-                            <p>
-                              <strong>1. Protection des données :</strong> Vos
-                              données personnelles sont traitées avec la plus
-                              stricte confidentialité et protégées par des
-                              protocoles de chiffrement conformes aux standards
-                              actuels (SSL/TLS).
-                            </p>
-                            <p>
-                              <strong>2. Coordonnées bancaires :</strong> Vos
-                              codes secrets (code PIN) et vos numéros complets de
-                              carte ne transitent jamais en clair et ne sont
-                              jamais stockés sur nos serveurs.
-                            </p>
-                            <p>
-                              <strong>3. Utilisation des données :</strong> Vos
-                              informations ne sont utilisées que pour le bon
-                              fonctionnement de vos transferts, commandes et
-                              notifications de livraison.
-                            </p>
-                          </div>
-                        ),
-                      })
-                    }
-                    className="hover:text-white transition-colors text-left"
-                  >
-                    Politique de confidentialité
-                  </button>
-                </li>
-                <li>
-                  <button
-                    onClick={() =>
-                      setLegalModalContent({
-                        title: 'Mentions légales',
-                        body: (
-                          <div className="space-y-3 text-sm text-gray-600 leading-relaxed">
-                            <p>
-                              <strong>Éditeur :</strong> Plateforme Dinari
-                              Algérie.
-                            </p>
-                            <p>
-                              <strong>Activité :</strong> Solution technologique
-                              de paiement et portefeuille digital.
-                            </p>
-                            <p>
-                              <strong>Contact :</strong> contact@dinari.com — Alger,
-                              Algérie.
-                            </p>
-                            <p>
-                              <strong>Statut :</strong> Dinari est une solution
-                              technologique d'intermédiation et ne constitue pas
-                              un établissement bancaire.
-                            </p>
-                          </div>
-                        ),
-                      })
-                    }
-                    className="hover:text-white transition-colors text-left"
-                  >
-                    Mentions légales
-                  </button>
+                  <a href="#pricing" className="hover:text-[#001A3B] transition-colors">
+                    {t.pricingSection.simTitle}
+                  </a>
                 </li>
               </ul>
             </div>
 
-            {/* Links Col 3: Support & Contact */}
-            <div>
-              <h4 className="text-xs font-bold text-[#FFD700] uppercase tracking-wider mb-4">
-                Support & Contact
+            <div className="lg:col-span-2">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#001A3B] mb-4">
+                {t.footer.colAccessTitle}
               </h4>
-              <ul className="space-y-2.5 text-sm text-gray-300">
+              <ul className="space-y-2.5 text-sm text-[#475569]">
+                <li>
+                  <a
+                    href={WEB_APP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#001A3B] transition-colors"
+                  >
+                    {t.downloadSection.browserCta}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={APK_DOWNLOAD_URL}
+                    download="dinari-app.apk"
+                    className="hover:text-[#001A3B] transition-colors"
+                  >
+                    {t.downloadSection.androidCta}
+                  </a>
+                </li>
+                <li>
+                  <Link href="/track" className="hover:text-[#001A3B] transition-colors">
+                    {t.nav.track}
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className="lg:col-span-2">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#001A3B] mb-4">
+                {t.footer.colCompanyTitle}
+              </h4>
+              <ul className="space-y-2.5 text-sm text-[#475569]">
                 <li className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-[#0D7377]" />
-                  <a
-                    href="mailto:contact@dinari.com"
-                    className="hover:text-white transition-colors"
-                  >
-                    contact@dinari.com
+                  <Mail className="w-3.5 h-3.5 text-[#0D7377] flex-shrink-0" />
+                  <a href="mailto:contact@dinari.dz" className="hover:text-[#001A3B] truncate">
+                    contact@dinari.dz
                   </a>
                 </li>
-                <li className="flex items-center gap-2 text-gray-400">
-                  <MapPin className="w-4 h-4 text-[#0D7377]" />
-                  <span>Alger, Algérie</span>
-                </li>
-                <li className="pt-2">
-                  <a
-                    href="#faq"
-                    className="text-xs text-[#FFD700] hover:underline"
-                  >
-                    Consulter la FAQ
+                <li className="flex items-center gap-2">
+                  <Phone className="w-3.5 h-3.5 text-[#0D7377] flex-shrink-0" />
+                  <a href="tel:+213794461481" dir="ltr" className="hover:text-[#001A3B]">
+                    +213 (0) 794 46 14 81
                   </a>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setLegalModal('legal')}
+                    className="hover:text-[#001A3B] transition-colors"
+                  >
+                    {t.footer.legalNotice}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setLegalModal('privacy')}
+                    className="hover:text-[#001A3B] transition-colors"
+                  >
+                    {t.footer.privacy}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setCookieConsent('pending')}
+                    className="hover:text-[#001A3B] transition-colors"
+                  >
+                    {t.footer.cookies}
+                  </button>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* Bottom disclaimer */}
-          <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-            <p className="text-center md:text-left">
-              Dinari est une plateforme technologique algérienne indépendante de
-              portefeuille digital et de paiements sécurisés. Dinari n'est pas un
-              établissement de crédit ou une banque.
-            </p>
-            <p className="text-center md:text-right flex-shrink-0">
-              © {new Date().getFullYear()} Dinari. Tous droits réservés.
-            </p>
+          <div className="py-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#64748B]">
+            <p>© {new Date().getFullYear()} {t.footer.copyright}</p>
+            <p>www.dinari.dz</p>
           </div>
+        </div>
+
+        {/* Outly Signature Massive Subtle Bottom Wordmark */}
+        <div
+          aria-hidden="true"
+          className="select-none pointer-events-none text-center font-heading font-semibold text-[22vw] sm:text-[180px] lg:text-[230px] leading-[0.76] tracking-tight text-[#001A3B]/[0.045] -mb-2"
+        >
+          Dinari
         </div>
       </footer>
 
-      {/* ===================================================================
-          MODAL: TÉLÉCHARGER L'APPLICATION
-      ==================================================================== */}
-      {downloadModalOpen && (
+      {/* Minimal Cookie Banner */}
+      {cookieConsent === 'pending' && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="download-modal-title"
+          className="fixed bottom-4 left-4 right-4 z-40 max-w-xl mx-auto rounded-2xl bg-[#001428]/95 text-white border border-white/15 p-4 sm:p-5 shadow-2xl backdrop-blur-md"
+          role="region"
+          aria-label={t.footer.cookies}
         >
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-gray-100 animate-in zoom-in-95 duration-150 text-left">
-            <button
-              onClick={() => setDownloadModalOpen(false)}
-              className="absolute top-5 right-5 p-2 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
-              aria-label="Fermer la fenêtre"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-100 text-[#0D7377] flex items-center justify-center mb-5">
-              <Smartphone className="w-6 h-6" />
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <Cookie className="w-5 h-5 text-[#FCCB1A] flex-shrink-0 mt-0.5" />
+              <p className="text-xs text-slate-200 leading-relaxed">
+                {t.cookiesBanner.text}
+              </p>
             </div>
-
-            <h3
-              id="download-modal-title"
-              className="text-2xl font-bold text-[#1A365D] mb-2"
-            >
-              Télécharger Dinari
-            </h3>
-            <p className="text-sm text-gray-600 leading-relaxed mb-6">
-              Installez l'application dès aujourd'hui sur votre smartphone Android
-              pour profiter de paiements protégés en Algérie.
-            </p>
-
-            <div className="space-y-3.5 mb-6">
-              {/* Option 1: Direct Android APK */}
-              <a
-                href={APK_PATH}
-                download
-                className="w-full flex items-center justify-between p-4 rounded-2xl border-2 border-[#0D7377] bg-teal-50/50 hover:bg-teal-50 transition-colors group"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#0D7377] text-white flex items-center justify-center">
-                    <Download className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-[#1A365D]">
-                      Téléchargement direct APK
-                    </p>
-                    <p className="text-xs text-gray-500">
-                      Version officielle 1.0.5 (Android)
-                    </p>
-                  </div>
-                </div>
-                <span className="text-xs font-bold text-[#0D7377] group-hover:translate-x-1 transition-transform">
-                  Télécharger →
-                </span>
-              </a>
-
-              {/* Option 2: Google Play */}
-              <div className="flex items-center justify-between p-4 rounded-2xl border border-gray-200 bg-gray-50 opacity-80">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-gray-200 text-gray-600 flex items-center justify-center">
-                    <Store className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-gray-800">
-                      Google Play Store
-                    </p>
-                    <p className="text-xs text-gray-500">Pour smartphones Android</p>
-                  </div>
-                </div>
-                <span className="text-[11px] font-semibold text-gray-500 bg-gray-200/80 px-2.5 py-1 rounded-full">
-                  Bientôt disponible
-                </span>
-              </div>
-
-              {/* Option 3: Apple App Store */}
-              <div className="flex items-center justify-between p-4 rounded-2xl border border-gray-200 bg-gray-50 opacity-80">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-gray-200 text-gray-600 flex items-center justify-center">
-                    <Store className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-gray-800">
-                      Apple App Store
-                    </p>
-                    <p className="text-xs text-gray-500">Pour iPhone (iOS)</p>
-                  </div>
-                </div>
-                <span className="text-[11px] font-semibold text-gray-500 bg-gray-200/80 px-2.5 py-1 rounded-full">
-                  Bientôt disponible
-                </span>
-              </div>
-            </div>
-
-            <div className="pt-2 text-center">
+            <div className="flex items-center gap-2 shrink-0">
               <button
-                onClick={() => setDownloadModalOpen(false)}
-                className="text-xs font-semibold text-gray-500 hover:text-gray-800"
+                type="button"
+                onClick={() => handleCookieChoice('refused')}
+                className="px-4 py-2 rounded-full border border-white/25 text-xs font-semibold text-white hover:bg-white/10 transition-colors"
               >
-                Fermer
+                {t.cookiesBanner.refuse}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleCookieChoice('accepted')}
+                className="px-4 py-2 rounded-full bg-[#FCCB1A] text-[#001428] text-xs font-bold hover:brightness-95 transition-colors"
+              >
+                {t.cookiesBanner.accept}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* ===================================================================
-          MODAL: TEXTES LÉGAUX (CGU, Confidentialité, Mentions légales)
-      ==================================================================== */}
-      {legalModalContent && (
+      {/* Legal Notice / Privacy Modal */}
+      {legalModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
+          onClick={() => setLegalModal(null)}
         >
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border border-gray-100 animate-in zoom-in-95 duration-150 text-left max-h-[85vh] overflow-y-auto">
-            <button
-              onClick={() => setLegalModalContent(null)}
-              className="absolute top-5 right-5 p-2 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
-              aria-label="Fermer la fenêtre"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 text-[#0D7377] flex items-center justify-center mb-4">
-              <FileText className="w-5 h-5" />
-            </div>
-
-            <h3 className="text-xl font-bold text-[#1A365D] mb-4">
-              {legalModalContent.title}
-            </h3>
-
-            <div className="mb-6">{legalModalContent.body}</div>
-
-            <div className="pt-3 border-t border-gray-100 text-right">
+          <div
+            className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#E2E8F0] text-[#0F172A] max-h-[85vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-heading text-xl font-semibold text-[#001A3B]">
+                {legalModal === 'legal' ? t.footer.legalNotice : t.footer.privacy}
+              </h3>
               <button
-                onClick={() => setLegalModalContent(null)}
-                className="px-5 py-2 rounded-xl bg-[#0D7377] text-white text-xs font-semibold hover:bg-[#095053] transition-colors"
+                type="button"
+                onClick={() => setLegalModal(null)}
+                className="p-2 rounded-full hover:bg-slate-100 text-[#475569]"
+                aria-label={t.nav.closeMenu}
               >
-                Fermer
+                <X className="w-5 h-5" />
               </button>
             </div>
+
+            {legalModal === 'legal' ? (
+              <div className="space-y-3 text-sm text-[#475569] leading-relaxed">
+                <p>
+                  <strong className="text-[#001A3B]">{t.legalModal.publisherLabel}:</strong>{' '}
+                  {t.legalModal.publisherValue}
+                </p>
+                <p>
+                  <strong className="text-[#001A3B]">{t.legalModal.registrationLabel}:</strong>{' '}
+                  {t.legalModal.registrationValue}
+                </p>
+                <p>
+                  <strong className="text-[#001A3B]">{t.legalModal.contactLabel}:</strong>{' '}
+                  contact@dinari.dz • +213 (0) 794 46 14 81
+                </p>
+                <p>
+                  <strong className="text-[#001A3B]">{t.legalModal.activityLabel}:</strong>{' '}
+                  {t.legalModal.activityValue}
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-3 text-sm text-[#475569] leading-relaxed">
+                <p>
+                  <strong className="text-[#001A3B]">{t.legalModal.privacyDataLabel}:</strong>{' '}
+                  {t.legalModal.privacyDataValue}
+                </p>
+                <p>
+                  <strong className="text-[#001A3B]">{t.legalModal.privacyCookiesLabel}:</strong>{' '}
+                  {t.legalModal.privacyCookiesValue}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       )}

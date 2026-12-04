@@ -1,141 +1,407 @@
 @import 'tailwindcss';
 
-:root {
-  /* Strict Brand Palette */
-  --teal: #0D7377;
-  --teal-hover: #095053;
-  --teal-light: #EBF7F7;
-  --green: #14A085;
-  --green-hover: #0F826C;
-  --gold: #FFD700;
-  --gold-btn: #FFD93D;
-  --gold-hover: #F2CA2E;
-  --navy: #001428;
-  --navy-light: #002242;
-  --navy-text: #1A365D;
-  --ice-blue: #F4F9FF;
-  --ice-blue-border: #E2EEFC;
-  --ink: #1A1A1A;
-  --gray: #757575;
-  --gray-light: #F5F5F5;
-  --gray-border: #E5E7EB;
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-cairo), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-cairo), var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+}
 
-  /* Status Colors */
-  --status-success: #4CAF50;
-  --status-error: #E53935;
-  --status-warning: #FF9800;
+:root {
+  --dinari-navy: #001A3B;
+  --dinari-dark: #001428;
+  --dinari-footer: #000B1A;
+  --dinari-teal-deep: #005C5B;
+  --dinari-teal: #0D7377;
+  --dinari-green: #63A047;
+  --dinari-emerald: #10B981;
+  --dinari-gold: #FCCB1A;
+  --dinari-amber: #F59E0B;
+  --dinari-ice: #F4F9FF;
+  --dinari-border: #E2E8F0;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   background-color: #FFFFFF;
-  color: var(--ink);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #0F172A;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
-/* Container */
+[dir="rtl"] {
+  font-family: var(--font-cairo), var(--font-inter), sans-serif;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] .font-heading {
+  font-family: var(--font-cairo), var(--font-jakarta), sans-serif;
+  letter-spacing: 0;
+}
+
+/* Container matching Outly airy max-w-7xl spacing */
 .site-container {
-  width: min(1200px, calc(100% - 32px));
+  width: min(1240px, calc(100% - 32px));
   margin: 0 auto;
 }
 
 @media (min-width: 768px) {
   .site-container {
-    width: min(1200px, calc(100% - 48px));
+    width: min(1240px, calc(100% - 64px));
   }
 }
 
-/* Smartphone Mockup */
-.mockup-frame {
+/* Outly-Inspired Soft Atmospheric Mesh Background with Dinari Teal & Gold Tints */
+.dinari-outly-mesh {
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(at 12% 4%, rgba(13, 115, 119, 0.085) 0px, transparent 46%),
+    radial-gradient(at 88% 2%, rgba(252, 203, 26, 0.11) 0px, transparent 42%),
+    radial-gradient(at 82% 42%, rgba(99, 160, 71, 0.05) 0px, transparent 48%),
+    radial-gradient(at 16% 78%, rgba(13, 115, 119, 0.055) 0px, transparent 46%);
+}
+
+/* Soft Tinted Lead/Showcase Panel matching Outly gradient banners in Dinari tones */
+.dinari-pastel-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(13, 115, 119, 0.065) 0%,
+    rgba(255, 255, 255, 0.92) 52%,
+    rgba(252, 203, 26, 0.10) 100%
+  );
+}
+
+/* 1px Editorial Gradient Frame (Teal -> Border -> Dinari Gold) */
+.dinari-gradient-frame {
+  background: linear-gradient(
+    120deg,
+    rgba(13, 115, 119, 0.45) 0%,
+    rgba(226, 232, 240, 0.95) 50%,
+    rgba(252, 203, 26, 0.65) 100%
+  );
+}
+
+/* Hero Gradient kept for Dark Contrast Anchor Card */
+.bg-dinari-showcase {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(252, 203, 26, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 48%, rgba(99, 160, 71, 0.20) 0%, transparent 55%),
+    linear-gradient(135deg, #001428 0%, #00233D 55%, #00464D 100%);
+}
+
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Navbar Link Gold Underline */
+.nav-link-underline {
   position: relative;
-  width: 300px;
-  max-width: 100%;
-  border-radius: 40px;
-  background: #001428;
-  padding: 10px;
-  box-shadow: 0 25px 60px -15px rgba(0, 20, 40, 0.25), 0 0 0 1px rgba(0, 20, 40, 0.08);
-  margin: 0 auto;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: #FCCB1A;
+  transform: scaleX(0);
+  transform-origin: inline-start;
+  transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Hero Green Breathing Halo */
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-halo {
+  animation: pulseRing 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Phone Rise + Gentle Shield Float (Stops on Hover) */
+@keyframes phoneEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bubbleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-phone-enter {
+  animation: phoneEnter 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bubble-float {
+  animation: bubbleFloat 4.5s ease-in-out infinite;
+}
+
+.hover-pause-float:hover .animate-bubble-float {
+  animation-play-state: paused;
+}
+
+/* 3D Hardware Perspective for Chargily-style Tilted Mockup */
+.dinari-phone-tilt {
+  transform: rotate(-2.5deg);
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (min-width: 640px) {
-  .mockup-frame {
-    width: 320px;
+  .dinari-phone-tilt {
+    transform: perspective(1200px) rotateY(-12deg) rotateX(4deg) rotate(-5deg);
+  }
+  .hover-pause-float:hover .dinari-phone-tilt {
+    transform: perspective(1200px) rotateY(-6deg) rotateX(2deg) rotate(-2deg);
   }
 }
 
-.mockup-screen {
+/* Gold Primary CTA Shimmer */
+.btn-gold-shimmer {
   position: relative;
-  border-radius: 32px;
   overflow: hidden;
-  background: #001428;
-  aspect-ratio: 412 / 896;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
 }
 
-.mockup-screen img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-}
-
-.mockup-notch {
+.btn-gold-shimmer::before {
+  content: "";
   position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90px;
-  height: 20px;
-  background: #001428;
-  border-radius: 12px;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  top: 0;
+  bottom: 0;
+  width: 60%;
+  left: -75%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
 }
 
-.mockup-speaker {
-  width: 36px;
-  height: 3px;
-  border-radius: 2px;
-  background: #2A3B4C;
+.btn-gold-shimmer:hover {
+  transform: translateY(-2px);
 }
 
-.mockup-camera {
-  width: 6px;
-  height: 6px;
+.btn-gold-shimmer:hover::before {
+  animation: shimmerSweep 420ms ease forwards;
+}
+
+.btn-gold-shimmer:active {
+  transform: scale(0.98);
+}
+
+@keyframes shimmerSweep {
+  to {
+    left: 135%;
+  }
+}
+
+/* Step Transitions & Vector Animations */
+@keyframes stepCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-step-card {
+  animation: stepCardEnter 220ms ease-out both;
+}
+
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-check {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: drawCheck 380ms ease-out forwards;
+}
+
+@keyframes drawShield {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-shield path {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+}
+
+.animate-draw-shield.is-visible path {
+  animation: drawShield 650ms ease-out forwards;
+}
+
+@keyframes truckCruise {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(42px);
+  }
+}
+
+.animate-truck-cruise {
+  animation: truckCruise 2.4s ease-in-out infinite;
+}
+
+@keyframes themeFadeZoom {
+  from {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-theme-preview {
+  animation: themeFadeZoom 220ms ease-out both;
+}
+
+/* Scroll Reveal Cards */
+.reveal-card {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms ease-out, transform 420ms ease-out, border-color 180ms ease;
+}
+
+.reveal-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Grid Accordion (FAQ & Mobile Tier Details) */
+.grid-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.grid-accordion.is-open {
+  grid-template-rows: 1fr;
+}
+
+.grid-accordion-inner {
+  overflow: hidden;
+}
+
+/* Range Input clean fintech styling */
+input[type="range"].dinari-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  outline: none;
+}
+
+input[type="range"].dinari-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: #1A2836;
+  background: #0D7377;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 20, 40, 0.25);
+  cursor: pointer;
 }
 
-/* Custom Scrollbar for modern feel */
-::-webkit-scrollbar {
-  width: 8px;
+input[type="range"].dinari-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0D7377;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 20, 40, 0.25);
+  cursor: pointer;
 }
 
-::-webkit-scrollbar-track {
-  background: #F5F5F5;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
-}
-
-/* Accessible focus outlines */
+/* Accessibility Focus */
 a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--teal);
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #FCCB1A;
   outline-offset: 2px;
+}
+
+/* Strict prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
