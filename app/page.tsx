@@ -283,24 +283,26 @@ export default function HomePage() {
         </section>
 
         {/* 02 · THREE PILLARS */}
-        <section id="pillars" className="site-container">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <section id="pillars" className="site-container pt-4 sm:pt-0">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
             {pillars.map((p) => (
               <Link
                 key={p.id}
                 href={p.href}
-                className="group rounded-[2rem] bg-[#F7F8FA] hover:bg-white border border-[#E2E8F0]/80 p-8 hover:border-[#001428]/20 hover:-translate-y-1 transition-all shadow-[0_8px_24px_rgba(0,20,40,0.03)] hover:shadow-[0_20px_40px_rgba(0,20,40,0.08)] flex flex-col justify-between"
+                className="group rounded-2xl sm:rounded-[2rem] bg-[#F7F8FA] hover:bg-white border border-[#E2E8F0]/80 p-5 sm:p-8 hover:border-[#001428]/20 hover:-translate-y-1 transition-all shadow-[0_8px_24px_rgba(0,20,40,0.03)] hover:shadow-[0_20px_40px_rgba(0,20,40,0.08)] flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-11 h-11 rounded-2xl bg-[#0D7377]/10 text-[#0D7377] flex items-center justify-center mb-5">
-                    {p.icon === 'wallet' && <Wallet className="w-5 h-5" />}
-                    {p.icon === 'market' && <Store className="w-5 h-5" />}
-                    {p.icon === 'dhamen' && <ShieldCheck className="w-5 h-5" />}
+                  <div className="flex items-center gap-3.5 sm:block mb-2 sm:mb-0">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-[#0D7377]/10 text-[#0D7377] flex items-center justify-center sm:mb-5 flex-shrink-0">
+                      {p.icon === 'wallet' && <Wallet className="w-5 h-5" />}
+                      {p.icon === 'market' && <Store className="w-5 h-5" />}
+                      {p.icon === 'dhamen' && <ShieldCheck className="w-5 h-5" />}
+                    </div>
+                    <h2 className="font-heading text-lg sm:text-xl font-semibold text-[#001A3B] sm:mb-2">
+                      {p.title}
+                    </h2>
                   </div>
-                  <h2 className="font-heading text-xl font-semibold text-[#001A3B] mb-2">
-                    {p.title}
-                  </h2>
-                  <p className="text-sm text-[#475569] mb-5">{p.desc}</p>
+                  <p className="text-sm text-[#475569] mb-3 sm:mb-5">{p.desc}</p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D7377] group-hover:underline">
                   <span>{p.cta}</span>
