@@ -242,9 +242,9 @@ export default function HomePage() {
 
       <main className="flex-1 pt-28 sm:pt-36 pb-20 flex flex-col gap-20 sm:gap-28 lg:gap-32">
         {/* 01 · HERO */}
-        <section className="site-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
-            <div className="lg:col-span-7 text-start">
+        <section className="site-container py-4 sm:py-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
+            <div className="lg:col-span-8 text-start">
               <div className="flex items-center justify-between gap-3 sm:gap-5 mb-5">
                 <h1 className="font-heading text-[1.75rem] sm:text-5xl xl:text-[3.35rem] font-semibold text-[#001A3B] leading-[1.15] tracking-tight text-balance">
                   {t.hero.titlePrefix}
@@ -278,7 +278,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="hidden lg:flex lg:col-span-5 items-center justify-center">
+            <div className="hidden lg:flex lg:col-span-4 items-center justify-center">
               <HeroDinari3DMark />
             </div>
           </div>
