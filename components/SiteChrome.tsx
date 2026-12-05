@@ -204,8 +204,8 @@ export function SiteNavbar({
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = NAV_LABELS[locale]
   return (
-    <footer className="border-t border-[#E2E8F0] bg-[#F7F8FA] py-10 mt-16">
-      <div className="site-container flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <footer className="border-t border-[#E2E8F0] bg-[#F7F8FA] py-12 mt-16">
+      <div className="site-container flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         <div className="flex items-start gap-3">
           <Image
             src="/images/dinari-logo.png"
@@ -218,10 +218,10 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <Link href="/" className="font-heading font-bold text-base text-[#001A3B]">
               DINARI
             </Link>
-            <p className="text-xs text-[#64748B] mt-0.5 max-w-sm">{t.tagline}</p>
+            <p className="text-xs text-[#64748B] mt-1 max-w-xs leading-relaxed">{t.tagline}</p>
           </div>
         </div>
-        <nav className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-[#475569]">
+        <nav className="grid grid-cols-3 sm:flex sm:flex-wrap gap-x-6 gap-y-2.5 text-xs font-semibold text-[#475569]">
           <Link href="/wallet" className="hover:text-[#001A3B] transition-colors">Wallet</Link>
           <Link href="/dhamen" className="hover:text-[#001A3B] transition-colors">Dhamen</Link>
           <Link href="/sellers" className="hover:text-[#001A3B] transition-colors">Sellers</Link>
@@ -230,10 +230,10 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <Link href="/track" className="hover:text-[#001A3B] transition-colors">Track</Link>
         </nav>
       </div>
-      <div className="site-container mt-8 pt-5 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#64748B]">
+      <div className="site-container mt-8 pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#64748B]">
         <span>{t.copyright}</span>
-        <a href="mailto:contact@dinari.dz" className="hover:text-[#001A3B] transition-colors">
-          contact@dinari.dz
+        <a href="mailto:contact@dinarimob.dz" className="font-medium hover:text-[#001A3B] transition-colors">
+          contact@dinarimob.dz
         </a>
       </div>
     </footer>

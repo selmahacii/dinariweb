@@ -1,11 +1,10 @@
 'use client'
 
 import React, { useState, useEffect, Suspense } from 'react'
-import Link from 'next/link'
-import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
-import { ArrowLeft, Package, Search, ShieldCheck, AlertCircle, Truck } from 'lucide-react'
+import { Package, Search, ShieldCheck, AlertCircle, Truck } from 'lucide-react'
 import type { Locale } from '@/lib/dinari-data'
+import { SiteNavbar, SiteFooter } from '@/components/SiteChrome'
 
 const API_BASE = (process.env.NEXT_PUBLIC_DINARI_API_URL || '').replace(/\/$/, '')
 
@@ -182,56 +181,10 @@ function TrackPageInner() {
   }, [searchParams])
 
   return (
-    <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen bg-[#F4F9FF] text-[#0F172A] flex flex-col">
-      <header className="bg-[#001428] text-white border-b border-white/10">
-        <div className="site-container h-16 flex items-center justify-between gap-4">
-          <Link href="/" className="inline-flex items-center gap-2.5 shrink-0">
-            <div className="relative w-8 h-8">
-              <Image
-                src="/images/dinari-logo.png"
-                alt="Dinari"
-                fill
-                sizes="32px"
-                className="object-contain"
-              />
-            </div>
-            <span className="font-heading text-lg font-extrabold">Dinari</span>
-          </Link>
+    <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen dinari-outly-mesh text-[#0F172A] flex flex-col">
+      <SiteNavbar locale={locale} onLocaleChange={setLocale} />
 
-          <div className="flex items-center gap-3">
-            <div
-              className="inline-flex items-center p-0.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold"
-              role="group"
-              aria-label="Language switcher"
-            >
-              {(['en', 'fr', 'ar'] as Locale[]).map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => setLocale(code)}
-                  className={`px-2 py-1 rounded-lg transition-colors ${
-                    locale === code
-                      ? 'bg-[#FCCB1A] text-[#001428]'
-                      : 'text-slate-200 hover:text-white'
-                  }`}
-                >
-                  {code === 'ar' ? 'عربي' : code.toUpperCase()}
-                </button>
-              ))}
-            </div>
-
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-300 hover:text-white transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span className="hidden sm:inline">{t.backHome}</span>
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      <main className="flex-1 py-12 sm:py-20">
+      <main className="flex-1 pt-28 sm:pt-36 pb-16">
         <div className="site-container max-w-md">
           <div className="bg-white rounded-[24px] border border-[#E2E8F0] shadow-[0_12px_36px_rgba(0,26,59,0.06)] p-6 sm:p-8">
             <div className="w-12 h-12 rounded-2xl bg-[#0D7377]/10 text-[#0D7377] flex items-center justify-center mb-5">
@@ -334,6 +287,7 @@ function TrackPageInner() {
           </div>
         </div>
       </main>
+      <SiteFooter locale={locale} />
     </div>
   )
 }
