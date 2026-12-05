@@ -38,7 +38,8 @@ export function HeroDinari3DMark() {
     'M 254 132 L 350 132 L 314 206 Q 308 220 292 220 L 218 220 Z',
   ]
 
-  const depthLayers = [18, 15, 12, 9, 6, 3]
+  // 26 sub-pixel steps eliminate sawtooth ridges for a smooth solid 3D extrusion
+  const depthSteps = Array.from({ length: 26 }, (_, i) => 18 - i * 0.68)
 
   return (
     <div
@@ -52,41 +53,54 @@ export function HeroDinari3DMark() {
       <div
         className="relative w-full transition-transform duration-500 ease-out hover:scale-[1.03]"
         style={{
-          transform: 'rotateX(12deg) rotateY(-16deg) rotateZ(-2deg)',
+          transform: 'rotateX(10deg) rotateY(-14deg) rotateZ(-2deg)',
           transformStyle: 'preserve-3d',
         }}
       >
         <svg
           viewBox="0 0 400 280"
-          className="w-full h-auto drop-shadow-[0_26px_38px_rgba(0,20,40,0.22)]"
+          className="w-full h-auto drop-shadow-[0_22px_34px_rgba(0,20,40,0.18)]"
         >
           <defs>
             <linearGradient id="dinari3dFace" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#FFE97D" />
-              <stop offset="45%" stopColor="#FFD324" />
-              <stop offset="100%" stopColor="#F4B400" />
+              <stop offset="0%" stopColor="#FFF099" />
+              <stop offset="35%" stopColor="#FFD83D" />
+              <stop offset="75%" stopColor="#FCCB1A" />
+              <stop offset="100%" stopColor="#EEA800" />
             </linearGradient>
-            <linearGradient id="dinari3dBevel" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#FFF6B8" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#E6A400" stopOpacity="0.2" />
+            <linearGradient id="dinari3dBevel" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FFFBE0" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#D99400" stopOpacity="0.35" />
             </linearGradient>
+            <linearGradient id="dinari3dSide" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#D69500" />
+              <stop offset="100%" stopColor="#946200" />
+            </linearGradient>
+            <filter id="dinariShadowBlur" x="-20%" y="-40%" width="140%" height="180%">
+              <feGaussianBlur stdDeviation="7" />
+            </filter>
           </defs>
 
-          {/* Ground contact shadow */}
-          <ellipse cx="206" cy="252" rx="126" ry="14" fill="rgba(0, 26, 59, 0.14)" />
+          {/* Soft diffused ground shadow */}
+          <ellipse
+            cx="206"
+            cy="252"
+            rx="124"
+            ry="13"
+            fill="rgba(0, 26, 59, 0.16)"
+            filter="url(#dinariShadowBlur)"
+          />
 
-          {/* Extruded 3D depth layers */}
-          {depthLayers.map((offset, idx) => (
-            <g
-              key={offset}
-              transform={`translate(${offset * 0.72}, ${offset})`}
-              fill={idx === 0 ? '#9E6E00' : idx < 3 ? '#B88200' : '#D49A00'}
-            >
-              {blocks.map((d, bIdx) => (
-                <path key={bIdx} d={d} />
-              ))}
-            </g>
-          ))}
+          {/* Smooth solid 3D extrusion body */}
+          <g fill="url(#dinari3dSide)">
+            {depthSteps.map((offset) => (
+              <g key={offset} transform={`translate(${offset * 0.72}, ${offset})`}>
+                {blocks.map((d, bIdx) => (
+                  <path key={bIdx} d={d} />
+                ))}
+              </g>
+            ))}
+          </g>
 
           {/* Front glossy face */}
           <g fill="url(#dinari3dFace)" stroke="url(#dinari3dBevel)" strokeWidth="1.5">
