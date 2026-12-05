@@ -361,45 +361,50 @@ export default function HomePage() {
         ================================================================== */}
         <section className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
-            <div className="lg:col-span-7 text-center lg:text-start">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#E2E8F0] shadow-2xs text-xs font-medium text-[#001A3B] mb-6">
+            <div className="lg:col-span-7 text-start">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-[#E2E8F0] shadow-2xs text-[11px] sm:text-xs font-medium text-[#001A3B] mb-4 sm:mb-6">
                 <Sparkles className="w-3.5 h-3.5 text-[#0D7377]" />
                 <span>{t.hero.badge}</span>
               </div>
 
-              <h1 className="font-heading text-[2.25rem] sm:text-5xl xl:text-[3.35rem] font-semibold text-[#001A3B] leading-[1.1] tracking-tight text-balance mb-6">
-                {t.hero.titlePrefix}
-                <span className="relative inline-block text-[#0D7377] mt-1 sm:mt-0">
-                  <span>{t.hero.titleHighlight}</span>
-                  <HeroGoldUnderlineSvg />
-                </span>
-              </h1>
+              <div className="flex items-center justify-between gap-3 sm:gap-5 mb-4 sm:mb-6">
+                <h1 className="font-heading text-[1.75rem] sm:text-5xl xl:text-[3.35rem] font-semibold text-[#001A3B] leading-[1.1] tracking-tight text-balance">
+                  {t.hero.titlePrefix}
+                  <span className="relative inline-block text-[#0D7377] mt-1 sm:mt-0">
+                    <span>{t.hero.titleHighlight}</span>
+                    <HeroGoldUnderlineSvg />
+                  </span>
+                </h1>
+                <div className="flex-shrink-0 lg:hidden">
+                  <HeroDinari3DMark compact />
+                </div>
+              </div>
 
-              <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              <p className="text-sm sm:text-lg text-[#475569] leading-relaxed max-w-2xl mb-6 sm:mb-8">
                 {t.hero.subtitle}
               </p>
 
               {/* Dual Outly Pill CTAs (Buyers & Sellers) */}
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-4">
+              <div className="flex flex-col sm:flex-row items-center justify-start gap-3 mb-3 sm:mb-4">
                 <a
                   href="#workflow"
-                  className="w-full sm:w-auto min-h-[50px] px-7 py-3 rounded-full bg-[#001428] text-white font-semibold text-sm sm:text-base hover:bg-[#001A3B] transition-all shadow-[0_14px_30px_rgba(0,20,40,0.16)] inline-flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto min-h-[46px] sm:min-h-[50px] px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#001428] text-white font-semibold text-sm sm:text-base hover:bg-[#001A3B] transition-all shadow-[0_14px_30px_rgba(0,20,40,0.16)] inline-flex items-center justify-center gap-2"
                 >
                   <span>{t.hero.ctaPrimary}</span>
                   <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                 </a>
                 <a
                   href="#pricing"
-                  className="w-full sm:w-auto min-h-[50px] px-7 py-3 rounded-full bg-white/90 border border-[#E2E8F0] text-[#001A3B] font-semibold text-sm sm:text-base hover:border-[#0D7377] transition-colors inline-flex items-center justify-center"
+                  className="w-full sm:w-auto min-h-[46px] sm:min-h-[50px] px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white/90 border border-[#E2E8F0] text-[#001A3B] font-semibold text-sm sm:text-base hover:border-[#0D7377] transition-colors inline-flex items-center justify-center"
                 >
                   {t.hero.ctaSecondary}
                 </a>
               </div>
 
-              <p className="text-xs text-[#64748B]">{t.hero.microNote}</p>
+              <p className="hidden sm:block text-xs text-[#64748B]">{t.hero.microNote}</p>
             </div>
 
-            <div className="lg:col-span-5 flex items-center justify-center">
+            <div className="hidden lg:flex lg:col-span-5 items-center justify-center">
               <HeroDinari3DMark />
             </div>
           </div>
@@ -494,7 +499,7 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                <p className="text-xs text-[#475569] leading-relaxed">
+                <p className="hidden sm:block text-xs text-[#475569] leading-relaxed">
                   <span className="font-semibold text-[#0D7377]">
                     {t.methodSection.inDinariLabel}{' '}
                   </span>
@@ -677,7 +682,7 @@ export default function HomePage() {
                     </div>
                     <p className="text-xs text-[#475569] mt-0.5">{card.statLabel}</p>
                   </div>
-                  <p className="text-xs text-[#64748B] mb-4">{card.attribution}</p>
+                  <p className="hidden sm:block text-xs text-[#64748B] mb-4">{card.attribution}</p>
                 </div>
                 <a
                   href={card.href}

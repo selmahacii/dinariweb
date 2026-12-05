@@ -25,7 +25,7 @@ import { COPY } from '@/lib/dinari-i18n'
 /**
  * 3D extruded Dinari twin-diamond brand mark for the Hero right column.
  */
-export function HeroDinari3DMark() {
+export function HeroDinari3DMark({ compact = false }: { compact?: boolean }) {
   // Exact 2x2 slanted Dinari geometry: corner-to-corner kiss along y=140
   const blocks = [
     // Top-left (rounded top-left)
@@ -44,7 +44,9 @@ export function HeroDinari3DMark() {
   return (
     <div
       aria-hidden="true"
-      className="relative w-full max-w-[360px] sm:max-w-[400px] mx-auto flex items-center justify-center py-4 select-none"
+      className={`relative mx-auto flex items-center justify-center select-none ${
+        compact ? 'w-24 sm:w-28 py-1' : 'w-full max-w-[360px] sm:max-w-[400px] py-4'
+      }`}
       style={{ perspective: '1000px' }}
     >
       {/* Ambient gold & teal soft glow */}
