@@ -26,16 +26,16 @@ import { COPY } from '@/lib/dinari-i18n'
  * 3D extruded Dinari twin-diamond brand mark for the Hero right column.
  */
 export function HeroDinari3DMark() {
-  // Four slanted parallelograms matching the 2x2 Dinari logo geometry
+  // Exact 2x2 slanted Dinari geometry: corner-to-corner kiss along y=140
   const blocks = [
-    // Top-left (rounded top-left corner)
-    'M 86 58 Q 92 44 108 44 L 182 44 L 146 132 L 50 132 Z',
-    // Top-right (rounded top-left corner)
-    'M 218 58 Q 224 44 240 44 L 314 44 L 278 132 L 182 132 Z',
-    // Bottom-left (rounded bottom-right corner)
-    'M 122 132 L 218 132 L 182 206 Q 176 220 160 220 L 86 220 Z',
-    // Bottom-right (rounded bottom-right corner)
-    'M 254 132 L 350 132 L 314 206 Q 308 220 292 220 L 218 220 Z',
+    // Top-left (rounded top-left)
+    'M 82 58 Q 88 40 106 40 L 176 40 L 128 140 L 40 140 Z',
+    // Top-right (rounded top-left)
+    'M 258 58 Q 264 40 282 40 L 352 40 L 304 140 L 216 140 Z',
+    // Bottom-left (rounded bottom-right)
+    'M 128 140 L 216 140 L 174 222 Q 168 240 150 240 L 80 240 Z',
+    // Bottom-right (rounded bottom-right)
+    'M 304 140 L 392 140 L 350 222 Q 344 240 326 240 L 256 240 Z',
   ]
 
   // 26 sub-pixel steps eliminate sawtooth ridges for a smooth solid 3D extrusion
@@ -58,7 +58,7 @@ export function HeroDinari3DMark() {
         }}
       >
         <svg
-          viewBox="0 0 400 280"
+          viewBox="0 0 432 290"
           className="w-full h-auto drop-shadow-[0_22px_34px_rgba(0,20,40,0.18)]"
         >
           <defs>
