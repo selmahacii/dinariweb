@@ -1002,8 +1002,6 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-
-          <QuickTrackSection locale={locale} />
         </section>
 
         {/* =================================================================
