@@ -285,7 +285,7 @@ export default function HomePage() {
         </section>
 
         {/* 02 · THREE PILLARS */}
-        <section id="pillars" className="site-container pt-4 sm:pt-0">
+        <section id="pillars" className="site-container pt-6 sm:pt-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
             {pillars.map((p) => (
               <Link
