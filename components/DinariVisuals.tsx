@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 import {
   ShieldCheck,
   CheckCircle2,
@@ -26,6 +26,11 @@ import { COPY } from '@/lib/dinari-i18n'
  * 3D extruded Dinari twin-diamond brand mark for the Hero right column.
  */
 export function HeroDinari3DMark({ compact = false }: { compact?: boolean }) {
+  const uid = useId().replace(/:/g, '')
+  const faceId = `dinari3dFace-${uid}`
+  const bevelId = `dinari3dBevel-${uid}`
+  const sideId = `dinari3dSide-${uid}`
+  const shadowId = `dinariShadowBlur-${uid}`
   // Exact 2x2 slanted Dinari geometry: corner-to-corner kiss along y=140
   const blocks = [
     // Top-left (rounded top-left)
@@ -64,21 +69,21 @@ export function HeroDinari3DMark({ compact = false }: { compact?: boolean }) {
           className="w-full h-auto drop-shadow-[0_22px_34px_rgba(0,20,40,0.18)]"
         >
           <defs>
-            <linearGradient id="dinari3dFace" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id={faceId} x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#FFF099" />
               <stop offset="35%" stopColor="#FFD83D" />
               <stop offset="75%" stopColor="#FCCB1A" />
               <stop offset="100%" stopColor="#EEA800" />
             </linearGradient>
-            <linearGradient id="dinari3dBevel" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id={bevelId} x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#FFFBE0" stopOpacity="0.95" />
               <stop offset="100%" stopColor="#D99400" stopOpacity="0.35" />
             </linearGradient>
-            <linearGradient id="dinari3dSide" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id={sideId} x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#D69500" />
               <stop offset="100%" stopColor="#946200" />
             </linearGradient>
-            <filter id="dinariShadowBlur" x="-20%" y="-40%" width="140%" height="180%">
+            <filter id={shadowId} x="-20%" y="-40%" width="140%" height="180%">
               <feGaussianBlur stdDeviation="7" />
             </filter>
           </defs>
@@ -90,11 +95,11 @@ export function HeroDinari3DMark({ compact = false }: { compact?: boolean }) {
             rx="124"
             ry="13"
             fill="rgba(0, 26, 59, 0.16)"
-            filter="url(#dinariShadowBlur)"
+            filter={`url(#${shadowId})`}
           />
 
           {/* Smooth solid 3D extrusion body */}
-          <g fill="url(#dinari3dSide)">
+          <g fill={`url(#${sideId})`}>
             {depthSteps.map((offset) => (
               <g key={offset} transform={`translate(${offset * 0.72}, ${offset})`}>
                 {blocks.map((d, bIdx) => (
@@ -105,7 +110,7 @@ export function HeroDinari3DMark({ compact = false }: { compact?: boolean }) {
           </g>
 
           {/* Front glossy face */}
-          <g fill="url(#dinari3dFace)" stroke="url(#dinari3dBevel)" strokeWidth="1.5">
+          <g fill={`url(#${faceId})`} stroke={`url(#${bevelId})`} strokeWidth="1.5">
             {blocks.map((d, bIdx) => (
               <path key={bIdx} d={d} />
             ))}
