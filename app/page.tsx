@@ -257,7 +257,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7">
+              <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-10 sm:mb-12">
                 {t.hero.subtitle}
               </p>
 
