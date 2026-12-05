@@ -1,4 +1,4 @@
-import { Analytics } from '@vercel/analytics/next'
+﻿import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Cairo, Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
@@ -25,7 +25,7 @@ const cairo = Cairo({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.dinari.dz'),
+  metadataBase: new URL('https://www.dinarimob.dz'),
   title: 'Dinari — Algeria’s Protected Digital Wallet, Escrow & 58-Wilaya Commerce Platform',
   description:
     'Dinari unites DZD digital wallets, instant P2P & QR transfers, Dhamen escrow-protected shopping, and 2-minute merchant storefronts across all 58 Algerian wilayas — with zero commission on delivery fees.',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_DZ',
     siteName: 'Dinari',
-    url: 'https://www.dinari.dz',
+    url: 'https://www.dinarimob.dz',
     images: [
       {
         url: '/images/dinari-logo.png',

@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server'
+﻿import { NextRequest, NextResponse } from 'next/server'
 import { WILAYAS } from '@/lib/dinari-data'
 
 const WILAYA_MAP = new Map(WILAYAS.map((w) => [w.id, w.name]))
@@ -98,7 +98,7 @@ async function deliverLead(lead: ContactLead): Promise<{ deliveredVia: string[];
       <p><strong>Wilaya:</strong> ${String(lead.wilayaId).padStart(2, '0')} — ${escapeHtml(lead.wilayaName)}</p>
       <p><strong>Message:</strong> ${escapeHtml(lead.message || '—')}</p>
       <hr style="border:none;border-top:1px solid #E2E8F0;margin:16px 0;" />
-      <p style="font-size:12px;color:#64748B;">Sent from www.dinari.dz at ${escapeHtml(lead.submittedAt)}</p>
+      <p style="font-size:12px;color:#64748B;">Sent from www.dinarimob.dz at ${escapeHtml(lead.submittedAt)}</p>
     </div>
   `
 

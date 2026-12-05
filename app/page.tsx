@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
@@ -116,8 +116,8 @@ export default function HomePage() {
       {
         '@type': 'Organization',
         name: 'Dinari',
-        url: 'https://www.dinari.dz',
-        logo: 'https://www.dinari.dz/images/dinari-logo.png',
+        url: 'https://www.dinarimob.dz',
+        logo: 'https://www.dinarimob.dz/images/dinari-logo.png',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Dely Ibrahim, Algiers',
@@ -1303,7 +1303,7 @@ export default function HomePage() {
 
           <div className="py-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#64748B]">
             <p>© {new Date().getFullYear()} {t.footer.copyright}</p>
-            <p>www.dinari.dz</p>
+            <p>www.dinarimob.dz</p>
           </div>
         </div>
 

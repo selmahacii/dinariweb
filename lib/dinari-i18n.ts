@@ -1,4 +1,4 @@
-import type { Locale } from './dinari-data'
+﻿import type { Locale } from './dinari-data'
 
 export interface SiteCopy {
   nav: {
@@ -386,7 +386,7 @@ export const COPY: Record<Locale, SiteCopy> = {
         {
           num: '02',
           title: 'Ship & follow live across 58 wilayas',
-          desc: 'The merchant dispatches through connected couriers while both sides follow real-time progress at dinari.dz/track.',
+          desc: 'The merchant dispatches through connected couriers while both sides follow real-time progress at dinarimob.dz/track.',
           pill: 'In Transit',
         },
         {
@@ -462,7 +462,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       ],
       galleryTitle: '4 storefront templates ready out of the box',
       gallerySubtitle: 'Click a style to inspect live checkout formatting:',
-      storefrontSlug: 'dinari.dz/s/your-brand',
+      storefrontSlug: 'dinarimob.dz/s/your-brand',
       orderCta: 'Confirm Protected Order',
       wilayaLabel: '58-wilaya Home or Stopdesk — Auto rate',
     },
@@ -799,7 +799,7 @@ export const COPY: Record<Locale, SiteCopy> = {
         {
           num: '02',
           title: 'Expédition suivie sur 58 wilayas',
-          desc: 'Le vendeur expédie via son transporteur et chacun suit le trajet sur dinari.dz/track.',
+          desc: 'Le vendeur expédie via son transporteur et chacun suit le trajet sur dinarimob.dz/track.',
           pill: 'En acheminement',
         },
         {
@@ -875,7 +875,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       ],
       galleryTitle: '4 styles de vitrines inclus',
       gallerySubtitle: 'Cliquez pour prévisualiser le rendu boutique :',
-      storefrontSlug: 'dinari.dz/s/votre-boutique',
+      storefrontSlug: 'dinarimob.dz/s/votre-boutique',
       orderCta: 'Commander en sécurité',
       wilayaLabel: 'Livraison 58 wilayas — Tarif calculé',
     },
@@ -1211,7 +1211,7 @@ export const COPY: Record<Locale, SiteCopy> = {
         {
           num: '02',
           title: 'شحن ومتابعة عبر 58 ولاية',
-          desc: 'يرسل التاجر الطرد ويتابع الطرفان المسار لحظة بلحظة عبر dinari.dz/track.',
+          desc: 'يرسل التاجر الطرد ويتابع الطرفان المسار لحظة بلحظة عبر dinarimob.dz/track.',
           pill: 'في الطريق',
         },
         {
@@ -1287,7 +1287,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       ],
       galleryTitle: '4 قوالب متاجر جاهزة',
       gallerySubtitle: 'انقر لمعاينة واجهة الطلب:',
-      storefrontSlug: 'dinari.dz/s/votre-boutique',
+      storefrontSlug: 'dinarimob.dz/s/votre-boutique',
       orderCta: 'تأكيد الطلب المحمي',
       wilayaLabel: 'توصيل لـ 58 ولاية — تسعير تلقائي',
     },
