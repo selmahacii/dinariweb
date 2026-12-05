@@ -471,35 +471,35 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
             {t.methodSection.cards.map((card) => (
               <div
                 key={card.num}
-                className="rounded-3xl bg-white/85 border border-[#E2E8F0] p-6 sm:p-7 flex flex-col justify-between hover:border-[#0D7377]/50 transition-colors"
+                className="border-t-2 border-[#E2E8F0] pt-5 flex flex-col justify-between hover:border-[#0D7377] transition-colors"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-5">
-                    <span className="font-mono text-xs font-semibold text-[#64748B]">
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="font-mono text-xs font-bold text-[#0D7377]">
                       {card.num}
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-[#0D7377]/10 text-[#0D7377] text-[11px] font-semibold">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
                       {card.badge}
                     </span>
                   </div>
                   <h3 className="font-heading text-lg font-semibold text-[#001A3B] mb-2">
                     {card.title}
                   </h3>
-                  <p className="text-sm text-[#475569] leading-relaxed mb-5">
+                  <p className="text-sm text-[#475569] leading-relaxed mb-4">
                     {card.desc}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#E2E8F0] text-xs text-[#475569] leading-relaxed">
+                <p className="text-xs text-[#475569] leading-relaxed">
                   <span className="font-semibold text-[#0D7377]">
                     {t.methodSection.inDinariLabel}{' '}
                   </span>
                   <span>{card.highlight}</span>
-                </div>
+                </p>
               </div>
             ))}
           </div>
@@ -662,22 +662,22 @@ export default function HomePage() {
             {t.audiences.cards.map((card) => (
               <div
                 key={card.eyebrow}
-                className="rounded-3xl bg-white/85 border border-[#E2E8F0] p-6 sm:p-7 flex flex-col justify-between"
+                className="border-s-2 border-[#0D7377]/35 ps-5 py-1 flex flex-col justify-between"
               >
                 <div>
-                  <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#0D7377] mb-3">
+                  <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#0D7377] mb-2.5">
                     {card.eyebrow}
                   </span>
-                  <p className="font-heading text-lg font-semibold text-[#001A3B] leading-snug mb-5">
+                  <p className="font-heading text-lg font-semibold text-[#001A3B] leading-snug mb-4">
                     {card.hook}
                   </p>
-                  <div className="rounded-2xl bg-[#F4F9FF] border border-[#BBDEFB]/60 p-4 mb-4">
+                  <div className="mb-3">
                     <div className="font-heading text-2xl font-semibold text-[#001A3B]">
                       {card.statValue}
                     </div>
                     <p className="text-xs text-[#475569] mt-0.5">{card.statLabel}</p>
                   </div>
-                  <p className="text-xs text-[#64748B] mb-5">{card.attribution}</p>
+                  <p className="text-xs text-[#64748B] mb-4">{card.attribution}</p>
                 </div>
                 <a
                   href={card.href}
