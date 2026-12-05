@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import Link from 'next/link'
 import { ArrowRight, ShieldCheck, AlertCircle, CheckCircle2 } from 'lucide-react'
 import type { Locale } from '@/lib/dinari-data'
+import { useSiteLocale } from '@/components/LocaleProvider'
 import { SiteNavbar, SiteFooter } from '@/components/SiteChrome'
 
 const DHAMEN_COPY: Record<
@@ -52,18 +53,12 @@ const DHAMEN_COPY: Record<
 }
 
 export default function DhamenPage() {
-  const [locale, setLocale] = useState<Locale>('en')
+  const { locale, isRtl } = useSiteLocale()
   const t = DHAMEN_COPY[locale]
-  const isRtl = locale === 'ar'
-
-  useEffect(() => {
-    document.documentElement.lang = locale
-    document.documentElement.dir = isRtl ? 'rtl' : 'ltr'
-  }, [locale, isRtl])
 
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen dinari-outly-mesh flex flex-col">
-      <SiteNavbar locale={locale} onLocaleChange={setLocale} />
+      <SiteNavbar />
       <main className="flex-1 pt-28 sm:pt-36 pb-16 site-container max-w-4xl space-y-10">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-[#0D7377]">{t.eyebrow}</span>
@@ -95,7 +90,7 @@ export default function DhamenPage() {
           <ArrowRight className="w-4 h-4 rtl:rotate-180" />
         </Link>
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter />
     </div>
   )
 }

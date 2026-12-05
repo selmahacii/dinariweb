@@ -1,6 +1,7 @@
 ﻿import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Cairo, Inter, Plus_Jakarta_Sans } from 'next/font/google'
+import { LocaleProvider } from '@/components/LocaleProvider'
 import './globals.css'
 
 const inter = Inter({
@@ -92,7 +93,7 @@ export default function RootLayout({
       className={`${inter.variable} ${plusJakartaSans.variable} ${cairo.variable} scroll-smooth`}
     >
       <body className="antialiased bg-white text-[#0F172A]">
-        {children}
+        <LocaleProvider>{children}</LocaleProvider>
         {process.env.NODE_ENV === 'production' && Boolean(process.env.VERCEL) && (
           <Analytics />
         )}

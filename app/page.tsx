@@ -1,55 +1,58 @@
 ﻿'use client'
 
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import Link from 'next/link'
 import {
   ArrowRight,
-  Check,
-  ChevronDown,
   Clock,
   CheckCircle2,
   ShieldCheck,
   Wallet,
   Store,
-  Lock,
   ShoppingBag,
   Truck,
 } from 'lucide-react'
 import { PRICING_TIERS, type Locale } from '@/lib/dinari-data'
 import { COPY } from '@/lib/dinari-i18n'
-import {
-  HeroDinari3DMark,
-  HeroGoldUnderlineSvg,
-  StorefrontGalleryPreview,
-} from '@/components/DinariVisuals'
-import { ContactFormSection } from '@/components/ContactAndTrack'
+import { HeroDinari3DMark } from '@/components/DinariVisuals'
+import { useSiteLocale } from '@/components/LocaleProvider'
 import { SiteNavbar, SiteFooter } from '@/components/SiteChrome'
 
-const PILLARS: Record<
-  Locale,
-  Array<{ id: string; title: string; desc: string; href: string; cta: string; icon: 'wallet' | 'market' | 'dhamen' }>
-> = {
+interface PillarCard {
+  id: string
+  layer: string
+  title: string
+  desc: string
+  href: string
+  cta: string
+  icon: 'wallet' | 'market' | 'dhamen'
+}
+
+const PILLARS: Record<Locale, PillarCard[]> = {
   en: [
     {
       id: 'wallet',
+      layer: 'Account layer',
       title: 'Wallet',
-      desc: 'Manage personal and business money.',
+      desc: 'Separate personal and business DZD balances, plus P2P and QR transfers.',
       href: '/wallet',
       cta: 'Explore Wallet',
       icon: 'wallet',
     },
     {
       id: 'market',
+      layer: 'Commerce layer',
       title: 'Market',
-      desc: 'Create and manage your online store.',
+      desc: 'Launch an online storefront with checkout and 58-wilaya delivery in minutes.',
       href: '/sellers',
       cta: 'For Sellers',
       icon: 'market',
     },
     {
       id: 'dhamen',
+      layer: 'Protection layer',
       title: 'Dhamen',
-      desc: 'Conditional payment protection.',
+      desc: 'Conditional payment protection: settle only once parcel receipt is confirmed.',
       href: '/dhamen',
       cta: 'How Dhamen works',
       icon: 'dhamen',
@@ -58,24 +61,27 @@ const PILLARS: Record<
   fr: [
     {
       id: 'wallet',
+      layer: 'Compte DZD',
       title: 'Wallet',
-      desc: 'Gérez votre argent personnel et professionnel.',
+      desc: 'Séparez soldes personnel et professionnel, avec transferts P2P et QR.',
       href: '/wallet',
       cta: 'Découvrir Wallet',
       icon: 'wallet',
     },
     {
       id: 'market',
+      layer: 'Boutique & Colis',
       title: 'Market',
-      desc: 'Créez et gérez votre boutique en ligne.',
+      desc: 'Créez une vitrine en ligne avec checkout et livraison sur 58 wilayas.',
       href: '/sellers',
       cta: 'Espace Vendeurs',
       icon: 'market',
     },
     {
       id: 'dhamen',
+      layer: 'Séquestre conditionnel',
       title: 'Dhamen',
-      desc: 'Protection conditionnelle des paiements.',
+      desc: 'Protection conditionnelle : règlement déclenché après confirmation du colis.',
       href: '/dhamen',
       cta: 'Fonctionnement Dhamen',
       icon: 'dhamen',
@@ -84,24 +90,27 @@ const PILLARS: Record<
   ar: [
     {
       id: 'wallet',
+      layer: 'طبقة الحساب',
       title: 'المحفظة',
-      desc: 'أدر أموالك الشخصية والتجارية بوضوح.',
+      desc: 'فصل بين الرصيد الشخصي والتجاري بالدينار مع تحويلات P2P و QR.',
       href: '/wallet',
       cta: 'اكتشف المحفظة',
       icon: 'wallet',
     },
     {
       id: 'market',
+      layer: 'طبقة التجارة',
       title: 'المتجر',
-      desc: 'أنشئ وأدر متجرك الإلكتروني بسهولة.',
+      desc: 'أطلق متجرك الإلكتروني مع صفحة دفع وتوصيل عبر 58 ولاية.',
       href: '/sellers',
       cta: 'للتجار',
       icon: 'market',
     },
     {
       id: 'dhamen',
+      layer: 'طبقة الحماية',
       title: 'ضامن',
-      desc: 'حماية مشروطة لعمليات الدفع.',
+      desc: 'حماية مشروطة للدفع: تُفعَّل التسوية بعد تأكيد استلام الطرد.',
       href: '/dhamen',
       cta: 'كيف يعمل ضامن',
       icon: 'dhamen',
@@ -109,11 +118,15 @@ const PILLARS: Record<
   ],
 }
 
-const HOME_FLOW: Record<
+const HOME_COPY: Record<
   Locale,
   {
-    eyebrow: string
-    title: string
+    exploreCta: string
+    pillarsEyebrow: string
+    pillarsTitle: string
+    pillarsSub: string
+    howEyebrow: string
+    howTitle: string
     steps: Array<{ num: string; title: string; desc: string }>
     sellersEyebrow: string
     sellersTitle: string
@@ -134,8 +147,12 @@ const HOME_FLOW: Record<
   }
 > = {
   en: {
-    eyebrow: '03 · HOW IT WORKS',
-    title: 'From checkout to delivery, simplified.',
+    exploreCta: 'Explore Dinari',
+    pillarsEyebrow: '02 · THE DINARI ECOSYSTEM',
+    pillarsTitle: 'One platform. Three connected layers.',
+    pillarsSub: 'Every transaction combines a DZD account, an online checkout, and conditional delivery protection.',
+    howEyebrow: '03 · HOW IT WORKS',
+    howTitle: 'From checkout to delivery, simplified.',
     steps: [
       { num: '01', title: 'Order and pay.', desc: 'Protected checkout in seconds.' },
       { num: '02', title: 'Track your parcel.', desc: 'Live progress across 58 wilayas.' },
@@ -158,13 +175,17 @@ const HOME_FLOW: Record<
     securityStatusNote: 'Live: Wallets, storefronts, Dhamen & tracking · Pending bank activation: CIB, Edahabia & BaridiMob.',
     securityCta: 'Security & status',
     finalTitle: 'Ready to experience a better way to trade?',
-    finalSub: 'Start shopping or create your storefront.',
+    finalSub: 'Start shopping protected or launch your online storefront.',
     finalPrimary: 'Start shopping',
     finalSecondary: 'Create storefront',
   },
   fr: {
-    eyebrow: '03 · COMMENT ÇA MARCHE',
-    title: 'De la commande à la livraison, simplement.',
+    exploreCta: 'Découvrir Dinari',
+    pillarsEyebrow: '02 · L’ÉCOSYSTÈME DINARI',
+    pillarsTitle: 'Une plateforme. Trois briques connectées.',
+    pillarsSub: 'Chaque transaction relie un compte DZD, un parcours de commande et une protection conditionnelle jusqu’à livraison.',
+    howEyebrow: '03 · COMMENT ÇA MARCHE',
+    howTitle: 'De la commande à la livraison, simplement.',
     steps: [
       { num: '01', title: 'Commandez et payez.', desc: 'Paiement protégé en quelques secondes.' },
       { num: '02', title: 'Suivez votre colis.', desc: 'Suivi en direct sur 58 wilayas.' },
@@ -187,13 +208,17 @@ const HOME_FLOW: Record<
     securityStatusNote: 'Actif : Wallets, vitrines, Dhamen & suivi · En attente bancaire : CIB, Edahabia & BaridiMob.',
     securityCta: 'Sécurité & statut',
     finalTitle: 'Prêt pour une meilleure façon de commercer ?',
-    finalSub: 'Commencez vos achats ou créez votre boutique.',
+    finalSub: 'Achetez avec protection ou lancez votre boutique en ligne.',
     finalPrimary: 'Commencer mes achats',
     finalSecondary: 'Créer ma boutique',
   },
   ar: {
-    eyebrow: '03 · كيف تعمل المنصة',
-    title: 'من الطلب إلى التسليم، بكل بساطة.',
+    exploreCta: 'اكتشف ديناري',
+    pillarsEyebrow: '02 · منظومة ديناري',
+    pillarsTitle: 'منصة واحدة. ثلاث ركائز مترابطة.',
+    pillarsSub: 'كل معاملة تجمع بين حساب بالدينار، صفحة طلب، وحماية مشروطة حتى تأكيد التسليم.',
+    howEyebrow: '03 · كيف تعمل المنصة',
+    howTitle: 'من الطلب إلى التسليم، بكل بساطة.',
     steps: [
       { num: '01', title: 'اطلب وادفع.', desc: 'دفع محمي في ثوانٍ.' },
       { num: '02', title: 'تتبع طردك.', desc: 'متابعة مباشرة عبر 58 ولاية.' },
@@ -216,29 +241,21 @@ const HOME_FLOW: Record<
     securityStatusNote: 'متاح: المحافظ، المتاجر، ضامن والتتبع · قيد التفعيل البنكي: CIB، الذهبية وبريدي موب.',
     securityCta: 'الأمان والحالة',
     finalTitle: 'جاهز لتجربة تجارة أكثر أماناً؟',
-    finalSub: 'ابدأ التسوق أو أنشئ متجرك الإلكتروني الآن.',
+    finalSub: 'ابدأ التسوق بحماية أو أطلق متجرك الإلكتروني الآن.',
     finalPrimary: 'ابدأ التسوق',
     finalSecondary: 'أنشئ متجرك',
   },
 }
 
 export default function HomePage() {
-  const [locale, setLocale] = useState<Locale>('en')
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0)
-
+  const { locale, isRtl } = useSiteLocale()
   const t = COPY[locale]
-  const flow = HOME_FLOW[locale]
+  const flow = HOME_COPY[locale]
   const pillars = PILLARS[locale]
-  const isRtl = locale === 'ar'
-
-  useEffect(() => {
-    document.documentElement.lang = locale
-    document.documentElement.dir = isRtl ? 'rtl' : 'ltr'
-  }, [locale, isRtl])
 
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen dinari-outly-mesh flex flex-col">
-      <SiteNavbar locale={locale} onLocaleChange={setLocale} />
+      <SiteNavbar />
 
       <main className="flex-1 pt-28 sm:pt-36 pb-20 flex flex-col gap-20 sm:gap-28 lg:gap-32">
         {/* 01 · HERO */}
@@ -257,16 +274,16 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-10 sm:mb-12">
+              <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl mb-10 sm:mb-12">
                 {t.hero.subtitle}
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <div className="flex flex-col sm:flex-row items-center justify-start gap-3.5">
                 <a
                   href="#pillars"
                   className="w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-full bg-[#001428] text-white font-semibold text-sm sm:text-base hover:bg-[#001A3B] transition-all shadow-[0_14px_30px_rgba(0,20,40,0.16)] inline-flex items-center justify-center gap-2"
                 >
-                  <span>{locale === 'fr' ? 'Découvrir Dinari' : locale === 'ar' ? 'اكتشف ديناري' : 'Explore Dinari'}</span>
+                  <span>{flow.exploreCta}</span>
                   <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                 </a>
                 <Link
@@ -284,8 +301,18 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 02 · THREE PILLARS */}
-        <section id="pillars" className="site-container pt-6 sm:pt-10">
+        {/* 02 · THE DINARI ECOSYSTEM (THREE PILLARS) */}
+        <section id="pillars" className="site-container pt-4 sm:pt-8">
+          <div className="max-w-2xl mb-8">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#0D7377]">
+              {flow.pillarsEyebrow}
+            </span>
+            <h2 className="font-heading text-2xl sm:text-4xl font-semibold text-[#001A3B] mt-2 mb-2">
+              {flow.pillarsTitle}
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569]">{flow.pillarsSub}</p>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
             {pillars.map((p) => (
               <Link
@@ -294,17 +321,20 @@ export default function HomePage() {
                 className="group rounded-2xl sm:rounded-[2rem] bg-[#F7F8FA] hover:bg-white border border-[#E2E8F0]/80 p-5 sm:p-8 hover:border-[#001428]/20 hover:-translate-y-1 transition-all shadow-[0_8px_24px_rgba(0,20,40,0.03)] hover:shadow-[0_20px_40px_rgba(0,20,40,0.08)] flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center gap-3.5 sm:block mb-2 sm:mb-0">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-[#0D7377]/10 text-[#0D7377] flex items-center justify-center sm:mb-5 flex-shrink-0">
+                  <div className="flex items-center justify-between gap-2 mb-3 sm:mb-5">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-[#0D7377]/10 text-[#0D7377] flex items-center justify-center flex-shrink-0">
                       {p.icon === 'wallet' && <Wallet className="w-5 h-5" />}
                       {p.icon === 'market' && <Store className="w-5 h-5" />}
                       {p.icon === 'dhamen' && <ShieldCheck className="w-5 h-5" />}
                     </div>
-                    <h2 className="font-heading text-lg sm:text-xl font-semibold text-[#001A3B] sm:mb-2">
-                      {p.title}
-                    </h2>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                      {p.layer}
+                    </span>
                   </div>
-                  <p className="text-sm text-[#475569] mb-3 sm:mb-5">{p.desc}</p>
+                  <h3 className="font-heading text-lg sm:text-xl font-semibold text-[#001A3B] mb-1.5">
+                    {p.title}
+                  </h3>
+                  <p className="text-sm text-[#475569] mb-4">{p.desc}</p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D7377] group-hover:underline">
                   <span>{p.cta}</span>
@@ -319,10 +349,10 @@ export default function HomePage() {
         <section id="how-it-works" className="site-container">
           <div className="max-w-2xl mb-8">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#0D7377]">
-              {flow.eyebrow}
+              {flow.howEyebrow}
             </span>
             <h2 className="font-heading text-2xl sm:text-4xl font-semibold text-[#001A3B] mt-2">
-              {flow.title}
+              {flow.howTitle}
             </h2>
           </div>
 
@@ -482,10 +512,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
       </main>
 
-      <SiteFooter locale={locale} />
+      <SiteFooter />
     </div>
   )
 }

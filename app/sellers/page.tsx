@@ -1,11 +1,12 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import type { Locale, PlanId } from '@/lib/dinari-data'
 import { StorefrontGalleryPreview } from '@/components/DinariVisuals'
 import { CommissionSimulator } from '@/components/CommissionSimulator'
+import { useSiteLocale } from '@/components/LocaleProvider'
 import { SiteNavbar, SiteFooter } from '@/components/SiteChrome'
 
 const SELLERS_COPY: Record<
@@ -57,19 +58,13 @@ const SELLERS_COPY: Record<
 }
 
 export default function SellersPage() {
-  const [locale, setLocale] = useState<Locale>('en')
+  const { locale, isRtl } = useSiteLocale()
   const [selectedPlan, setSelectedPlan] = useState<PlanId>('eddhamen')
   const t = SELLERS_COPY[locale]
-  const isRtl = locale === 'ar'
-
-  useEffect(() => {
-    document.documentElement.lang = locale
-    document.documentElement.dir = isRtl ? 'rtl' : 'ltr'
-  }, [locale, isRtl])
 
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen dinari-outly-mesh flex flex-col">
-      <SiteNavbar locale={locale} onLocaleChange={setLocale} />
+      <SiteNavbar />
       <main className="flex-1 pt-28 sm:pt-36 pb-16 site-container space-y-16">
         <div className="max-w-3xl">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#0D7377]">{t.eyebrow}</span>
@@ -106,7 +101,7 @@ export default function SellersPage() {
           onSelectPlan={setSelectedPlan}
         />
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter />
     </div>
   )
 }

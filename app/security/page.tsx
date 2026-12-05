@@ -1,25 +1,19 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { CheckCircle2, Clock } from 'lucide-react'
-import type { Locale } from '@/lib/dinari-data'
 import { COPY } from '@/lib/dinari-i18n'
 import { SecurityShieldSvg } from '@/components/DinariVisuals'
+import { useSiteLocale } from '@/components/LocaleProvider'
 import { SiteNavbar, SiteFooter } from '@/components/SiteChrome'
 
 export default function SecurityPage() {
-  const [locale, setLocale] = useState<Locale>('en')
+  const { locale, isRtl } = useSiteLocale()
   const t = COPY[locale].securitySection
-  const isRtl = locale === 'ar'
-
-  useEffect(() => {
-    document.documentElement.lang = locale
-    document.documentElement.dir = isRtl ? 'rtl' : 'ltr'
-  }, [locale, isRtl])
 
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen dinari-outly-mesh flex flex-col">
-      <SiteNavbar locale={locale} onLocaleChange={setLocale} />
+      <SiteNavbar />
       <main className="flex-1 pt-28 sm:pt-36 pb-16 site-container space-y-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
@@ -62,7 +56,7 @@ export default function SecurityPage() {
           </div>
         </div>
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter />
     </div>
   )
 }

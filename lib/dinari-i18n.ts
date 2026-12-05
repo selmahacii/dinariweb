@@ -634,7 +634,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       publisherValue: 'Dinari Algeria — Dely Ibrahim, Algiers, Algeria.',
       registrationLabel: 'Corporate & Legal Filings',
       registrationValue:
-        'Published under Algerian law — official registration records (RC / NIF) communicated upon formal inquiry via contact@dinari.dz.',
+        'Published under Algerian law — official registration records (RC / NIF) communicated upon formal inquiry via contact@dinarimob.dz.',
       contactLabel: 'Official Contact',
       activityLabel: 'Scope & Status',
       activityValue:
@@ -1047,7 +1047,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       publisherValue: 'Dinari Algérie — Dely Ibrahim, Alger, Algérie.',
       registrationLabel: 'Identifiants légaux',
       registrationValue:
-        'Édité conformément au droit algérien — informations d’immatriculation (RC / NIF) communiquées sur demande formelle via contact@dinari.dz.',
+        'Édité conformément au droit algérien — informations d’immatriculation (RC / NIF) communiquées sur demande formelle via contact@dinarimob.dz.',
       contactLabel: 'Contact officiel',
       activityLabel: 'Activité & Statut',
       activityValue:
@@ -1459,7 +1459,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       publisherValue: 'ديناري الجزائر — دالي إبراهيم، الجزائر العاصمة، الجزائر.',
       registrationLabel: 'البيانات القانونية',
       registrationValue:
-        'منصة تعمل وفق القانون الجزائري — تُقدم بيانات السجل التجاري والرقم الجبائي (RC / NIF) عند الطلب الرسمي عبر contact@dinari.dz.',
+        'منصة تعمل وفق القانون الجزائري — تُقدم بيانات السجل التجاري والرقم الجبائي (RC / NIF) عند الطلب الرسمي عبر contact@dinarimob.dz.',
       contactLabel: 'التواصل الرسمي',
       activityLabel: 'النشاط والصفة',
       activityValue:

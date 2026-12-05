@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { Check } from 'lucide-react'
 import { PRICING_TIERS, type Locale, type PlanId } from '@/lib/dinari-data'
 import { CommissionSimulator } from '@/components/CommissionSimulator'
+import { useSiteLocale } from '@/components/LocaleProvider'
 import { SiteNavbar, SiteFooter } from '@/components/SiteChrome'
 
 const PRICING_COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string }> = {
@@ -25,19 +26,13 @@ const PRICING_COPY: Record<Locale, { eyebrow: string; title: string; subtitle: s
 }
 
 export default function PricingPage() {
-  const [locale, setLocale] = useState<Locale>('en')
+  const { locale, isRtl } = useSiteLocale()
   const [selectedPlan, setSelectedPlan] = useState<PlanId>('eddhamen')
   const t = PRICING_COPY[locale]
-  const isRtl = locale === 'ar'
-
-  useEffect(() => {
-    document.documentElement.lang = locale
-    document.documentElement.dir = isRtl ? 'rtl' : 'ltr'
-  }, [locale, isRtl])
 
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen dinari-outly-mesh flex flex-col">
-      <SiteNavbar locale={locale} onLocaleChange={setLocale} />
+      <SiteNavbar />
       <main className="flex-1 pt-28 sm:pt-36 pb-16 site-container space-y-12">
         <div className="max-w-2xl">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#0D7377]">{t.eyebrow}</span>
@@ -79,7 +74,7 @@ export default function PricingPage() {
           onSelectPlan={setSelectedPlan}
         />
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter />
     </div>
   )
 }

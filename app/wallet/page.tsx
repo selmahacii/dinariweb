@@ -1,10 +1,11 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import Link from 'next/link'
 import { ArrowRight, QrCode, Send, Wallet } from 'lucide-react'
 import type { Locale } from '@/lib/dinari-data'
 import { HeroFloatingPhone } from '@/components/DinariVisuals'
+import { useSiteLocale } from '@/components/LocaleProvider'
 import { SiteNavbar, SiteFooter } from '@/components/SiteChrome'
 
 const WALLET_COPY: Record<
@@ -53,18 +54,12 @@ const WALLET_COPY: Record<
 }
 
 export default function WalletPage() {
-  const [locale, setLocale] = useState<Locale>('en')
+  const { locale, isRtl } = useSiteLocale()
   const t = WALLET_COPY[locale]
-  const isRtl = locale === 'ar'
-
-  useEffect(() => {
-    document.documentElement.lang = locale
-    document.documentElement.dir = isRtl ? 'rtl' : 'ltr'
-  }, [locale, isRtl])
 
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen dinari-outly-mesh flex flex-col">
-      <SiteNavbar locale={locale} onLocaleChange={setLocale} />
+      <SiteNavbar />
       <main className="flex-1 pt-28 sm:pt-36 pb-16 site-container space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
@@ -87,7 +82,7 @@ export default function WalletPage() {
               ))}
             </div>
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#001428] text-white text-sm font-semibold"
             >
               <span>{t.cta}</span>
@@ -99,7 +94,7 @@ export default function WalletPage() {
           </div>
         </div>
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter />
     </div>
   )
 }

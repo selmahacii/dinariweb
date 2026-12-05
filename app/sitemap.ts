@@ -2,7 +2,7 @@
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.dinarimob.dz'
-  const routes = ['', '/wallet', '/dhamen', '/sellers', '/pricing', '/security', '/track']
+  const routes = ['', '/wallet', '/dhamen', '/sellers', '/pricing', '/security', '/track', '/contact']
 
   return routes.map((route) => ({
     url: `${baseUrl}${route}`,

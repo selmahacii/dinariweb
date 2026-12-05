@@ -78,8 +78,8 @@ async function deliverLead(lead: ContactLead): Promise<{ deliveredVia: string[];
   const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim()
   const resendKey = process.env.RESEND_API_KEY?.trim()
   const brevoKey = process.env.BREVO_API_KEY?.trim()
-  const toEmail = (process.env.CONTACT_TO_EMAIL || 'contact@dinari.dz').trim()
-  const fromRaw = (process.env.CONTACT_FROM_EMAIL || 'no-reply@dinari.dz').trim()
+  const toEmail = (process.env.CONTACT_TO_EMAIL || 'contact@dinarimob.dz').trim()
+  const fromRaw = (process.env.CONTACT_FROM_EMAIL || 'no-reply@dinarimob.dz').trim()
 
   const summaryText = [
     `New Dinari Website Inquiry`,
@@ -250,7 +250,7 @@ export async function POST(req: NextRequest) {
     const { failed } = await deliverLead(lead)
     if (failed) {
       return NextResponse.json(
-        { error: 'Unable to route your inquiry right now. Please email contact@dinari.dz.' },
+        { error: 'Unable to route your inquiry right now. Please email contact@dinarimob.dz.' },
         { status: 502 }
       )
     }

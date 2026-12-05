@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Package, Search, ShieldCheck, AlertCircle, Truck } from 'lucide-react'
 import type { Locale } from '@/lib/dinari-data'
+import { useSiteLocale } from '@/components/LocaleProvider'
 import { SiteNavbar, SiteFooter } from '@/components/SiteChrome'
 
 const API_BASE = (process.env.NEXT_PUBLIC_DINARI_API_URL || '').replace(/\/$/, '')
@@ -122,10 +123,7 @@ const TRACK_COPY: Record<
 
 function TrackPageInner() {
   const searchParams = useSearchParams()
-  const initialLang = searchParams.get('lang')
-  const [locale, setLocale] = useState<Locale>(
-    initialLang === 'fr' || initialLang === 'ar' ? initialLang : 'en'
-  )
+  const { locale, setLocale, isRtl } = useSiteLocale()
   const [reference, setReference] = useState(searchParams.get('reference') || '')
   const [phone, setPhone] = useState(searchParams.get('phone') || '')
   const [loading, setLoading] = useState(false)
@@ -133,12 +131,14 @@ function TrackPageInner() {
   const [result, setResult] = useState<TrackResult | null>(null)
 
   const t = TRACK_COPY[locale]
-  const isRtl = locale === 'ar'
 
   useEffect(() => {
-    document.documentElement.lang = locale
-    document.documentElement.dir = isRtl ? 'rtl' : 'ltr'
-  }, [locale, isRtl])
+    const initialLang = searchParams.get('lang')
+    if (initialLang === 'fr' || initialLang === 'ar' || initialLang === 'en') {
+      setLocale(initialLang)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams])
 
   const runLookup = async (refVal: string, phoneVal: string) => {
     const r = refVal.trim()
@@ -182,7 +182,7 @@ function TrackPageInner() {
 
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen dinari-outly-mesh text-[#0F172A] flex flex-col">
-      <SiteNavbar locale={locale} onLocaleChange={setLocale} />
+      <SiteNavbar />
 
       <main className="flex-1 pt-28 sm:pt-36 pb-16">
         <div className="site-container max-w-md">
@@ -287,7 +287,7 @@ function TrackPageInner() {
           </div>
         </div>
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter />
     </div>
   )
 }

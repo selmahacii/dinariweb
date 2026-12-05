@@ -3,8 +3,10 @@
 import React, { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import type { Locale } from '@/lib/dinari-data'
+import { useSiteLocale } from '@/components/LocaleProvider'
 
 const NAV_LABELS: Record<
   Locale,
@@ -18,6 +20,15 @@ const NAV_LABELS: Record<
     closeMenu: string
     tagline: string
     copyright: string
+    footerLinks: {
+      wallet: string
+      dhamen: string
+      sellers: string
+      pricing: string
+      security: string
+      track: string
+      contact: string
+    }
   }
 > = {
   en: {
@@ -28,8 +39,17 @@ const NAV_LABELS: Record<
     cta: 'Get Started',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    tagline: 'Protected DZD commerce, storefronts & parcel tracking across 58 wilayas.',
+    tagline: 'Protected DZD wallets, online storefronts & 58-wilaya parcel tracking.',
     copyright: '© 2026 Dinari · www.dinarimob.dz',
+    footerLinks: {
+      wallet: 'Wallet',
+      dhamen: 'Dhamen',
+      sellers: 'For Sellers',
+      pricing: 'Pricing',
+      security: 'Security',
+      track: 'Track Parcel',
+      contact: 'Contact',
+    },
   },
   fr: {
     product: 'Produit',
@@ -39,8 +59,17 @@ const NAV_LABELS: Record<
     cta: 'Commencer',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
-    tagline: 'Commerce protégé en DZD, vitrines en ligne et suivi sur 58 wilayas.',
+    tagline: 'Portefeuilles DZD protégés, vitrines en ligne et suivi sur 58 wilayas.',
     copyright: '© 2026 Dinari · www.dinarimob.dz',
+    footerLinks: {
+      wallet: 'Wallet',
+      dhamen: 'Dhamen',
+      sellers: 'Vendeurs',
+      pricing: 'Tarifs',
+      security: 'Sécurité',
+      track: 'Suivi colis',
+      contact: 'Contact',
+    },
   },
   ar: {
     product: 'المنتج',
@@ -50,27 +79,39 @@ const NAV_LABELS: Record<
     cta: 'ابدأ الآن',
     openMenu: 'فتح القائمة',
     closeMenu: 'إغلاق القائمة',
-    tagline: 'تجارة محمية بالدينار، متاجر إلكترونية وتتبع الطرود عبر 58 ولاية.',
-    copyright: '© 2026 Dinari · www.dinarimob.dz',
+    tagline: 'محافظ دينار محمية، متاجر إلكترونية وتتبع الطرود عبر 58 ولاية.',
+    copyright: '© 2026 ديناري · www.dinarimob.dz',
+    footerLinks: {
+      wallet: 'المحفظة',
+      dhamen: 'ضامن',
+      sellers: 'للتجار',
+      pricing: 'الأسعار',
+      security: 'الأمان',
+      track: 'تتبع الطرد',
+      contact: 'تواصل معنا',
+    },
   },
 }
 
-export function SiteNavbar({
-  locale,
-  onLocaleChange,
-}: {
-  locale: Locale
-  onLocaleChange: (l: Locale) => void
-}) {
+interface ChromeProps {
+  locale?: Locale
+  onLocaleChange?: (l: Locale) => void
+}
+
+export function SiteNavbar({ locale: propLocale, onLocaleChange }: ChromeProps = {}) {
+  const ctx = useSiteLocale()
+  const locale = propLocale ?? ctx.locale
+  const setLocale = onLocaleChange ?? ctx.setLocale
+  const isRtl = locale === 'ar'
+  const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const t = NAV_LABELS[locale]
-  const isRtl = locale === 'ar'
 
   const links = [
-    { href: '/#pillars', label: t.product },
-    { href: '/sellers', label: t.sellers },
-    { href: '/pricing', label: t.pricing },
-    { href: '/track', label: t.track },
+    { href: '/#pillars', label: t.product, match: '/wallet' },
+    { href: '/sellers', label: t.sellers, match: '/sellers' },
+    { href: '/pricing', label: t.pricing, match: '/pricing' },
+    { href: '/track', label: t.track, match: '/track' },
   ]
 
   return (
@@ -92,15 +133,24 @@ export function SiteNavbar({
           </Link>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#475569]">
-            {links.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="hover:text-[#001A3B] transition-colors"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {links.map((item) => {
+              const isActive =
+                pathname === item.match ||
+                (item.href === '/#pillars' && (pathname === '/wallet' || pathname === '/dhamen'))
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`transition-colors ${
+                    isActive
+                      ? 'text-[#001A3B] font-semibold'
+                      : 'hover:text-[#001A3B]'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -109,7 +159,7 @@ export function SiteNavbar({
                 <button
                   key={code}
                   type="button"
-                  onClick={() => onLocaleChange(code)}
+                  onClick={() => setLocale(code)}
                   className={`px-2.5 py-1 rounded-full transition-colors ${
                     locale === code
                       ? 'bg-[#FCCB1A] text-[#001428]'
@@ -122,7 +172,7 @@ export function SiteNavbar({
             </div>
 
             <Link
-              href="/#contact"
+              href="/contact"
               className="hidden sm:inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#0D7377] text-white text-xs sm:text-sm font-semibold hover:bg-[#09595c] transition-colors"
             >
               {t.cta}
@@ -178,7 +228,7 @@ export function SiteNavbar({
                 <button
                   key={code}
                   type="button"
-                  onClick={() => onLocaleChange(code)}
+                  onClick={() => setLocale(code)}
                   className={`py-2 rounded-full text-xs font-semibold ${
                     locale === code ? 'bg-[#FCCB1A] text-[#001428]' : 'text-[#475569] bg-[#F8FAFC]'
                   }`}
@@ -188,7 +238,7 @@ export function SiteNavbar({
               ))}
             </div>
             <Link
-              href="/#contact"
+              href="/contact"
               onClick={() => setOpen(false)}
               className="block w-full py-3 rounded-full bg-[#0D7377] text-white text-sm font-semibold text-center"
             >
@@ -201,8 +251,21 @@ export function SiteNavbar({
   )
 }
 
-export function SiteFooter({ locale }: { locale: Locale }) {
+export function SiteFooter({ locale: propLocale }: { locale?: Locale } = {}) {
+  const ctx = useSiteLocale()
+  const locale = propLocale ?? ctx.locale
   const t = NAV_LABELS[locale]
+
+  const footerItems = [
+    { href: '/wallet', label: t.footerLinks.wallet },
+    { href: '/dhamen', label: t.footerLinks.dhamen },
+    { href: '/sellers', label: t.footerLinks.sellers },
+    { href: '/pricing', label: t.footerLinks.pricing },
+    { href: '/security', label: t.footerLinks.security },
+    { href: '/track', label: t.footerLinks.track },
+    { href: '/contact', label: t.footerLinks.contact },
+  ]
+
   return (
     <footer className="border-t border-[#E2E8F0] bg-[#F7F8FA] py-12 mt-16">
       <div className="site-container flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
@@ -222,12 +285,11 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </div>
         </div>
         <nav className="grid grid-cols-3 sm:flex sm:flex-wrap gap-x-6 gap-y-2.5 text-xs font-semibold text-[#475569]">
-          <Link href="/wallet" className="hover:text-[#001A3B] transition-colors">Wallet</Link>
-          <Link href="/dhamen" className="hover:text-[#001A3B] transition-colors">Dhamen</Link>
-          <Link href="/sellers" className="hover:text-[#001A3B] transition-colors">Sellers</Link>
-          <Link href="/pricing" className="hover:text-[#001A3B] transition-colors">Pricing</Link>
-          <Link href="/security" className="hover:text-[#001A3B] transition-colors">Security</Link>
-          <Link href="/track" className="hover:text-[#001A3B] transition-colors">Track</Link>
+          {footerItems.map((item) => (
+            <Link key={item.href} href={item.href} className="hover:text-[#001A3B] transition-colors">
+              {item.label}
+            </Link>
+          ))}
         </nav>
       </div>
       <div className="site-container mt-8 pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#64748B]">
