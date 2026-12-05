@@ -318,14 +318,13 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {flow.steps.map((s) => (
-              <div key={s.num} className="border-t-2 border-[#E2E8F0] pt-5">
+              <div key={s.num} className="border-t-2 border-[#E2E8F0] pt-4">
                 <span className="font-mono text-xs font-bold text-[#0D7377]">{s.num}</span>
-                <h3 className="font-heading text-lg font-semibold text-[#001A3B] mt-2 mb-1.5">
+                <h3 className="font-heading text-lg font-semibold text-[#001A3B] mt-2">
                   {s.title}
                 </h3>
-                <p className="text-sm text-[#475569] leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -333,26 +332,23 @@ export default function HomePage() {
 
         {/* 04 · FOR SELLERS */}
         <section id="sellers-preview" className="site-container">
-          <div className="rounded-[2rem] dinari-pastel-panel border border-[#0D7377]/20 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5">
+          <div className="rounded-[2rem] dinari-pastel-panel border border-[#0D7377]/20 p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="max-w-xl">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#0D7377]">
                 {flow.sellersEyebrow}
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#001A3B] mt-2 mb-3">
+              <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#001A3B] mt-2 mb-2">
                 {flow.sellersTitle}
               </h2>
-              <p className="text-sm sm:text-base text-[#475569] mb-6">{flow.sellersSub}</p>
-              <Link
-                href="/sellers"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#001428] text-white text-sm font-semibold hover:bg-[#001A3B] transition-colors"
-              >
-                <span>{flow.sellersCta}</span>
-                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-              </Link>
+              <p className="text-sm sm:text-base text-[#475569]">{flow.sellersSub}</p>
             </div>
-            <div className="lg:col-span-7">
-              <StorefrontGalleryPreview locale={locale} compact />
-            </div>
+            <Link
+              href="/sellers"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#001428] text-white text-sm font-semibold hover:bg-[#001A3B] transition-colors flex-shrink-0"
+            >
+              <span>{flow.sellersCta}</span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            </Link>
           </div>
         </section>
 
