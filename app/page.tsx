@@ -238,7 +238,7 @@ export default function HomePage() {
     <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen dinari-outly-mesh flex flex-col">
       <SiteNavbar locale={locale} onLocaleChange={setLocale} />
 
-      <main className="flex-1 pt-28 sm:pt-36 pb-16 space-y-24 sm:space-y-32">
+      <main className="flex-1 pt-28 sm:pt-36 pb-20 flex flex-col gap-20 sm:gap-28 lg:gap-32">
         {/* 01 · HERO */}
         <section className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
