@@ -264,7 +264,7 @@ export const COPY: Record<Locale, SiteCopy> = {
         { value: '58', label: 'Algerian wilayas covered (Home & Stopdesk)' },
         { value: '0 DZD', label: 'Account signup & delivery fee commission', highlight: true },
         { value: '2 min', label: 'To launch a branded storefront link' },
-        { value: '100%', label: 'Dhamen escrow until parcel delivery confirmed' },
+        { value: 'Dhamen', label: 'Conditional payment protection until delivery confirmation' },
       ],
       capabilityPills: [
         'Dual Personal & Pro Wallets',
@@ -326,7 +326,7 @@ export const COPY: Record<Locale, SiteCopy> = {
           num: '01',
           badge: 'Escrow Lock',
           title: 'Dhamen Conditional Custody',
-          desc: 'Buyer funds stay securely held by Dinari rather than leaving blindly upfront, releasing only upon confirmed parcel receipt.',
+          desc: 'Payment protection is orchestrated conditionally at order time, triggering settlement only upon confirmed parcel receipt.',
           highlight: 'Freeze payout in 1 tap before confirmation if anything is off.',
         },
         {
@@ -536,7 +536,7 @@ export const COPY: Record<Locale, SiteCopy> = {
         },
         {
           status: 'pending',
-          title: 'CIB, Edahabia & BaridiMob Bank Card Rail',
+          title: 'CIB, Edahabia & BaridiMob (Partner Activation Pending)',
           badge: 'Integration ready — Partner activation underway',
         },
         {
@@ -677,7 +677,7 @@ export const COPY: Record<Locale, SiteCopy> = {
         { value: '58', label: 'Wilayas desservies (Domicile & Stopdesk)' },
         { value: '0 DA', label: 'Inscription & commission sur livraison', highlight: true },
         { value: '2 min', label: 'Pour lancer votre vitrine en ligne' },
-        { value: '100%', label: 'Fonds protégés jusqu’à réception validée' },
+        { value: 'Dhamen', label: 'Protection conditionnelle jusqu’à réception validée' },
       ],
       capabilityPills: [
         'Double Wallet Perso & Pro',
@@ -949,7 +949,7 @@ export const COPY: Record<Locale, SiteCopy> = {
         },
         {
           status: 'pending',
-          title: 'Cartes CIB, Edahabia & BaridiMob',
+          title: 'Cartes CIB, Edahabia & BaridiMob (Activation partenaire en cours)',
           badge: 'Intégration prête — Activation partenaires en cours',
         },
         {
@@ -1089,7 +1089,7 @@ export const COPY: Record<Locale, SiteCopy> = {
         { value: '58', label: 'ولاية مغطاة بالتوصيل للمنزل والمكتب' },
         { value: '0 دج', label: 'تكلفة التسجيل وعمولة التوصيل', highlight: true },
         { value: '2 د', label: 'لإطلاق واجهة متجرك الاحترافية' },
-        { value: '100%', label: 'أموال محمية بضامن حتى تأكيد الاستلام' },
+        { value: 'ضامن', label: 'حماية مشروطة للدفع حتى تأكيد استلام الطرد' },
       ],
       capabilityPills: [
         'محفظة مزدوجة شخصي وتجاري',

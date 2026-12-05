@@ -1,0 +1,230 @@
+'use client'
+
+import React, { useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { Menu, X } from 'lucide-react'
+import type { Locale } from '@/lib/dinari-data'
+
+const NAV_LABELS: Record<
+  Locale,
+  {
+    product: string
+    sellers: string
+    pricing: string
+    track: string
+    cta: string
+    openMenu: string
+    closeMenu: string
+    tagline: string
+    copyright: string
+  }
+> = {
+  en: {
+    product: 'Product',
+    sellers: 'For Sellers',
+    pricing: 'Pricing',
+    track: 'Track',
+    cta: 'Get Started',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    tagline: 'Protected DZD commerce, storefronts & parcel tracking across 58 wilayas.',
+    copyright: '© 2026 Dinari · www.dinarimob.dz',
+  },
+  fr: {
+    product: 'Produit',
+    sellers: 'Vendeurs',
+    pricing: 'Tarifs',
+    track: 'Suivi',
+    cta: 'Commencer',
+    openMenu: 'Ouvrir le menu',
+    closeMenu: 'Fermer le menu',
+    tagline: 'Commerce protégé en DZD, vitrines en ligne et suivi sur 58 wilayas.',
+    copyright: '© 2026 Dinari · www.dinarimob.dz',
+  },
+  ar: {
+    product: 'المنتج',
+    sellers: 'للتجار',
+    pricing: 'الأسعار',
+    track: 'التتبع',
+    cta: 'ابدأ الآن',
+    openMenu: 'فتح القائمة',
+    closeMenu: 'إغلاق القائمة',
+    tagline: 'تجارة محمية بالدينار، متاجر إلكترونية وتتبع الطرود عبر 58 ولاية.',
+    copyright: '© 2026 Dinari · www.dinarimob.dz',
+  },
+}
+
+export function SiteNavbar({
+  locale,
+  onLocaleChange,
+}: {
+  locale: Locale
+  onLocaleChange: (l: Locale) => void
+}) {
+  const [open, setOpen] = useState(false)
+  const t = NAV_LABELS[locale]
+  const isRtl = locale === 'ar'
+
+  const links = [
+    { href: '/#pillars', label: t.product },
+    { href: '/sellers', label: t.sellers },
+    { href: '/pricing', label: t.pricing },
+    { href: '/track', label: t.track },
+  ]
+
+  return (
+    <>
+      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-4">
+        <div className="max-w-5xl mx-auto h-14 px-4 sm:px-5 rounded-full bg-white/92 backdrop-blur-md border border-[#E2E8F0] shadow-[0_8px_30px_rgba(0,20,40,0.06)] flex items-center justify-between gap-3">
+          <Link href="/" className="flex items-center gap-2 flex-shrink-0">
+            <Image
+              src="/images/dinari-logo.png"
+              alt="Dinari"
+              width={28}
+              height={28}
+              className="w-7 h-7 rounded-lg object-contain"
+              priority
+            />
+            <span className="font-heading font-bold text-base sm:text-lg tracking-tight text-[#001A3B]">
+              DINARI
+            </span>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#475569]">
+            {links.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="hover:text-[#001A3B] transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <div className="hidden sm:flex items-center rounded-full bg-[#F1F5F9] p-0.5 text-[11px] font-semibold">
+              {(['en', 'fr', 'ar'] as const).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => onLocaleChange(code)}
+                  className={`px-2.5 py-1 rounded-full transition-colors ${
+                    locale === code
+                      ? 'bg-[#FCCB1A] text-[#001428]'
+                      : 'text-[#475569] hover:text-[#001A3B]'
+                  }`}
+                >
+                  {code === 'ar' ? 'عربي' : code.toUpperCase()}
+                </button>
+              ))}
+            </div>
+
+            <Link
+              href="/#contact"
+              className="hidden sm:inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#0D7377] text-white text-xs sm:text-sm font-semibold hover:bg-[#09595c] transition-colors"
+            >
+              {t.cta}
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label={t.openMenu}
+              className="md:hidden p-2 rounded-full text-[#001A3B] hover:bg-[#F1F5F9]"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {open && (
+        <div
+          dir={isRtl ? 'rtl' : 'ltr'}
+          className="fixed inset-0 z-50 bg-[#001428]/40 backdrop-blur-xs md:hidden"
+          onClick={() => setOpen(false)}
+        >
+          <aside
+            className="absolute top-3 inset-x-4 rounded-3xl bg-white p-5 shadow-2xl border border-[#E2E8F0] space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <span className="font-heading font-bold text-base text-[#001A3B]">DINARI</span>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label={t.closeMenu}
+                className="p-1.5 rounded-full hover:bg-[#F1F5F9] text-[#475569]"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <nav className="flex flex-col gap-2 text-sm font-medium text-[#001A3B]">
+              {links.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="px-3 py-2 rounded-xl hover:bg-[#F8FAFC]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="grid grid-cols-3 gap-1.5 pt-2 border-t border-[#E2E8F0]">
+              {(['en', 'fr', 'ar'] as const).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => onLocaleChange(code)}
+                  className={`py-2 rounded-full text-xs font-semibold ${
+                    locale === code ? 'bg-[#FCCB1A] text-[#001428]' : 'text-[#475569] bg-[#F8FAFC]'
+                  }`}
+                >
+                  {code === 'ar' ? 'عربي' : code.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <Link
+              href="/#contact"
+              onClick={() => setOpen(false)}
+              className="block w-full py-3 rounded-full bg-[#0D7377] text-white text-sm font-semibold text-center"
+            >
+              {t.cta}
+            </Link>
+          </aside>
+        </div>
+      )}
+    </>
+  )
+}
+
+export function SiteFooter({ locale }: { locale: Locale }) {
+  const t = NAV_LABELS[locale]
+  return (
+    <footer className="border-t border-[#E2E8F0] bg-white/80 py-10 mt-12">
+      <div className="site-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <Link href="/" className="font-heading font-bold text-lg text-[#001A3B]">
+            DINARI
+          </Link>
+          <p className="text-xs text-[#64748B] mt-1 max-w-sm">{t.tagline}</p>
+        </div>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[#475569]">
+          <Link href="/wallet" className="hover:text-[#001A3B]">Wallet</Link>
+          <Link href="/dhamen" className="hover:text-[#001A3B]">Dhamen</Link>
+          <Link href="/sellers" className="hover:text-[#001A3B]">Sellers</Link>
+          <Link href="/pricing" className="hover:text-[#001A3B]">Pricing</Link>
+          <Link href="/security" className="hover:text-[#001A3B]">Security</Link>
+          <Link href="/track" className="hover:text-[#001A3B]">Track</Link>
+        </div>
+      </div>
+      <div className="site-container mt-6 pt-5 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#64748B]">
+        <span>{t.copyright}</span>
+        <span>contact@dinari.dz</span>
+      </div>
+    </footer>
+  )
+}
