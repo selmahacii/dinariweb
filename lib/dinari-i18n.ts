@@ -253,12 +253,12 @@ export const COPY: Record<Locale, SiteCopy> = {
     },
     hero: {
       badge: 'For Algerian online buyers, creators & 58-wilaya brands',
-      titlePrefix: 'Pay online and sell across Algeria, ',
-      titleHighlight: 'with full protection.',
+      titlePrefix: 'Buy and sell across Algeria. ',
+      titleHighlight: 'With confidence.',
       subtitle:
-        'Dinari unites dual personal and business DZD wallets, instant phone or QR transfers, Dhamen escrow protection until parcel confirmation, and 2-minute storefronts across 58 wilayas.',
-      ctaPrimary: 'Get Dinari now',
-      ctaSecondary: 'See how protection works',
+        'Dinari connects DZD wallets, online storefronts, and conditional payment protection in one commerce platform.',
+      ctaPrimary: 'Start shopping',
+      ctaSecondary: 'Start selling',
       microNote: '0 DZD account signup · Dual Personal & Pro wallets · 0% shipping fee commission',
       metrics: [
         { value: '58', label: 'Algerian wilayas covered (Home & Stopdesk)' },
@@ -666,12 +666,12 @@ export const COPY: Record<Locale, SiteCopy> = {
     },
     hero: {
       badge: 'Pour acheteurs, créateurs et marques e-commerce • 58 wilayas',
-      titlePrefix: 'Payez en ligne et vendez partout, ',
-      titleHighlight: 'en toute protection.',
+      titlePrefix: 'Achetez et vendez partout en Algérie. ',
+      titleHighlight: 'En toute confiance.',
       subtitle:
-        'Dinari réunit Double Wallet DZD Personnel & Pro, transferts instantanés par téléphone ou QR, paiement protégé Dhamen jusqu’à confirmation du colis et boutiques connectées aux 58 wilayas.',
-      ctaPrimary: 'Accéder à Dinari',
-      ctaSecondary: 'Voir comment ça marche',
+        'Dinari réunit portefeuilles DZD, vitrines en ligne et protection conditionnelle des paiements sur une seule plateforme.',
+      ctaPrimary: 'Commencer mes achats',
+      ctaSecondary: 'Lancer ma boutique',
       microNote: 'Inscription 0 DA · Double Wallet Perso & Pro · 0 % commission sur la livraison',
       metrics: [
         { value: '58', label: 'Wilayas desservies (Domicile & Stopdesk)' },
@@ -1078,12 +1078,12 @@ export const COPY: Record<Locale, SiteCopy> = {
     },
     hero: {
       badge: 'للمتسوقين وأصحاب المشاريع والعلامات عبر 58 ولاية',
-      titlePrefix: 'ادفع أونلاين وبِع في كل الجزائر ',
-      titleHighlight: 'بحماية كاملة.',
+      titlePrefix: 'تسوّق وبِع عبر كامل الجزائر. ',
+      titleHighlight: 'بكل ثقة.',
       subtitle:
-        'تجمع منصة ديناري بين المحفظة المزدوجة (شخصي وتجاري) بالدينار، التحويلات الفورية برقم الهاتف أو QR، الدفع المحمي ضامن حتى تأكيد الطرد ومتاجر جاهزة في دقيقتين لـ 58 ولاية.',
-      ctaPrimary: 'ابدأ مع ديناري',
-      ctaSecondary: 'كيف تعمل الحماية',
+        'تجمع ديناري محافظ الدينار، المتاجر الإلكترونية، والحماية المشروطة للمدفوعات في منصة تجارية واحدة.',
+      ctaPrimary: 'ابدأ التسوق',
+      ctaSecondary: 'ابدأ البيع',
       microNote: 'تسجيل مجاني 0 دج · محفظة شخصي وتجاري · 0% عمولة على التوصيل',
       metrics: [
         { value: '58', label: 'ولاية مغطاة بالتوصيل للمنزل والمكتب' },

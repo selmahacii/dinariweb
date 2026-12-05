@@ -377,17 +377,17 @@ export default function HomePage() {
               {t.hero.subtitle}
             </p>
 
-            {/* Dual Outly Pill CTAs */}
+            {/* Dual Outly Pill CTAs (Buyers & Sellers) */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-4">
               <a
-                href="#download"
+                href="#workflow"
                 className="w-full sm:w-auto min-h-[50px] px-7 py-3 rounded-full bg-[#001428] text-white font-semibold text-sm sm:text-base hover:bg-[#001A3B] transition-all shadow-[0_14px_30px_rgba(0,20,40,0.16)] inline-flex items-center justify-center gap-2"
               >
                 <span>{t.hero.ctaPrimary}</span>
                 <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </a>
               <a
-                href="#workflow"
+                href="#pricing"
                 className="w-full sm:w-auto min-h-[50px] px-7 py-3 rounded-full bg-white/90 border border-[#E2E8F0] text-[#001A3B] font-semibold text-sm sm:text-base hover:border-[#0D7377] transition-colors inline-flex items-center justify-center"
               >
                 {t.hero.ctaSecondary}
@@ -410,18 +410,6 @@ export default function HomePage() {
                 </div>
                 <p className="text-xs text-[#475569] mt-1 leading-snug">{m.label}</p>
               </div>
-            ))}
-          </div>
-
-          {/* Minimal Factual Capability Pills Row */}
-          <div className="max-w-4xl mx-auto mt-6 flex flex-wrap items-center justify-center gap-2">
-            {t.hero.capabilityPills.map((pill) => (
-              <span
-                key={pill}
-                className="px-3.5 py-1 rounded-full bg-white/75 border border-[#E2E8F0] text-xs font-medium text-[#475569]"
-              >
-                {pill}
-              </span>
             ))}
           </div>
         </section>
