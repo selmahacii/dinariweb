@@ -243,11 +243,10 @@ export default function HomePage() {
         <section className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
             <div className="lg:col-span-7 text-center lg:text-start">
-              <h1 className="font-heading text-[2.15rem] sm:text-5xl xl:text-[3.35rem] font-semibold text-[#001A3B] leading-[1.1] tracking-tight text-balance mb-5">
+              <h1 className="font-heading text-[2.15rem] sm:text-5xl xl:text-[3.35rem] font-semibold text-[#001A3B] leading-[1.15] tracking-tight text-balance mb-5">
                 {t.hero.titlePrefix}
-                <span className="relative inline-block text-[#0D7377] mt-1 sm:mt-0">
-                  <span>{t.hero.titleHighlight}</span>
-                  <HeroGoldUnderlineSvg />
+                <span className="inline-block px-3 py-0.5 rounded-xl bg-[#FCCB1A]/25 border border-[#FCCB1A]/60 text-[#001A3B] mt-1 sm:mt-0">
+                  {t.hero.titleHighlight}
                 </span>
               </h1>
 
@@ -385,17 +384,9 @@ export default function HomePage() {
                   <div className="mt-3 mb-1 font-heading text-2xl font-bold text-[#001A3B]">
                     {tier.monthlyDzd === 0 ? '0 DZD' : `${tier.monthlyDzd.toLocaleString()} DZD/mo`}
                   </div>
-                  <p className="text-xs font-semibold text-[#0D7377] mb-4">
+                  <p className="text-xs font-semibold text-[#0D7377]">
                     {tier.ratePercent}% {locale === 'fr' ? 'commission' : locale === 'ar' ? 'عمولة' : 'commission'}
                   </p>
-                  <ul className="space-y-2 text-xs text-[#475569]">
-                    {tier.extraFeatures[locale].slice(0, 3).map((feat) => (
-                      <li key={feat} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#10B981] flex-shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               </div>
             ))}
@@ -463,45 +454,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* FAQ */}
-        <section id="faq" className="site-container max-w-3xl">
-          <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#001A3B] text-center mb-6">
-            {t.faqSection.title}
-          </h2>
-          <div className="space-y-3">
-            {t.faqSection.items.slice(0, 4).map((item, idx) => {
-              const isOpen = openFaqIdx === idx
-              return (
-                <div
-                  key={item.q}
-                  className="rounded-2xl bg-white/90 border border-[#E2E8F0] overflow-hidden"
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full px-5 py-4 text-start flex items-center justify-between gap-4 font-heading text-sm sm:text-base font-semibold text-[#001A3B]"
-                  >
-                    <span>{item.q}</span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-[#64748B] flex-shrink-0 transition-transform ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-4 text-sm text-[#475569] leading-relaxed">
-                      {item.a}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        </section>
-
-        {/* CONTACT */}
-        <ContactFormSection locale={locale} />
       </main>
 
       <SiteFooter locale={locale} />
