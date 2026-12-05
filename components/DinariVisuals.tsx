@@ -22,6 +22,84 @@ import {
 import { STOREFRONT_THEMES, type Locale } from '@/lib/dinari-data'
 import { COPY } from '@/lib/dinari-i18n'
 
+/**
+ * 3D extruded Dinari twin-diamond brand mark for the Hero right column.
+ */
+export function HeroDinari3DMark() {
+  // Four slanted parallelograms matching the 2x2 Dinari logo geometry
+  const blocks = [
+    // Top-left (rounded top-left corner)
+    'M 86 58 Q 92 44 108 44 L 182 44 L 146 132 L 50 132 Z',
+    // Top-right (rounded top-left corner)
+    'M 218 58 Q 224 44 240 44 L 314 44 L 278 132 L 182 132 Z',
+    // Bottom-left (rounded bottom-right corner)
+    'M 122 132 L 218 132 L 182 206 Q 176 220 160 220 L 86 220 Z',
+    // Bottom-right (rounded bottom-right corner)
+    'M 254 132 L 350 132 L 314 206 Q 308 220 292 220 L 218 220 Z',
+  ]
+
+  const depthLayers = [18, 15, 12, 9, 6, 3]
+
+  return (
+    <div
+      aria-hidden="true"
+      className="relative w-full max-w-[360px] sm:max-w-[400px] mx-auto flex items-center justify-center py-4 select-none"
+      style={{ perspective: '1000px' }}
+    >
+      {/* Ambient gold & teal soft glow */}
+      <div className="absolute inset-4 rounded-full bg-radial from-[#FCCB1A]/25 via-[#0D7377]/10 to-transparent blur-2xl pointer-events-none" />
+
+      <div
+        className="relative w-full transition-transform duration-500 ease-out hover:scale-[1.03]"
+        style={{
+          transform: 'rotateX(12deg) rotateY(-16deg) rotateZ(-2deg)',
+          transformStyle: 'preserve-3d',
+        }}
+      >
+        <svg
+          viewBox="0 0 400 280"
+          className="w-full h-auto drop-shadow-[0_26px_38px_rgba(0,20,40,0.22)]"
+        >
+          <defs>
+            <linearGradient id="dinari3dFace" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FFE97D" />
+              <stop offset="45%" stopColor="#FFD324" />
+              <stop offset="100%" stopColor="#F4B400" />
+            </linearGradient>
+            <linearGradient id="dinari3dBevel" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#FFF6B8" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#E6A400" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+
+          {/* Ground contact shadow */}
+          <ellipse cx="206" cy="252" rx="126" ry="14" fill="rgba(0, 26, 59, 0.14)" />
+
+          {/* Extruded 3D depth layers */}
+          {depthLayers.map((offset, idx) => (
+            <g
+              key={offset}
+              transform={`translate(${offset * 0.72}, ${offset})`}
+              fill={idx === 0 ? '#9E6E00' : idx < 3 ? '#B88200' : '#D49A00'}
+            >
+              {blocks.map((d, bIdx) => (
+                <path key={bIdx} d={d} />
+              ))}
+            </g>
+          ))}
+
+          {/* Front glossy face */}
+          <g fill="url(#dinari3dFace)" stroke="url(#dinari3dBevel)" strokeWidth="1.5">
+            {blocks.map((d, bIdx) => (
+              <path key={bIdx} d={d} />
+            ))}
+          </g>
+        </svg>
+      </div>
+    </div>
+  )
+}
+
 export function HeroFloatingPhone({ locale }: { locale: Locale }) {
   const [walletMode, setWalletMode] = useState<'personal' | 'pro'>('personal')
   const t = COPY[locale].hero

@@ -28,6 +28,7 @@ import { PRICING_TIERS, type Locale, type PlanId } from '@/lib/dinari-data'
 import { COPY } from '@/lib/dinari-i18n'
 import {
   HeroFloatingPhone,
+  HeroDinari3DMark,
   StepMiniVisual,
   StorefrontGalleryPreview,
   SecurityShieldSvg,
@@ -359,42 +360,48 @@ export default function HomePage() {
             SECTION 1 — OUTLY CENTERED EDITORIAL HERO + 4-COLUMN STRIP
         ================================================================== */}
         <section className="site-container">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#E2E8F0] shadow-2xs text-xs font-medium text-[#001A3B] mb-6">
-              <Sparkles className="w-3.5 h-3.5 text-[#0D7377]" />
-              <span>{t.hero.badge}</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
+            <div className="lg:col-span-7 text-center lg:text-start">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#E2E8F0] shadow-2xs text-xs font-medium text-[#001A3B] mb-6">
+                <Sparkles className="w-3.5 h-3.5 text-[#0D7377]" />
+                <span>{t.hero.badge}</span>
+              </div>
+
+              <h1 className="font-heading text-[2.25rem] sm:text-5xl xl:text-[3.35rem] font-semibold text-[#001A3B] leading-[1.1] tracking-tight text-balance mb-6">
+                {t.hero.titlePrefix}
+                <span className="relative inline-block text-[#0D7377] mt-1 sm:mt-0">
+                  <span>{t.hero.titleHighlight}</span>
+                  <HeroGoldUnderlineSvg />
+                </span>
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                {t.hero.subtitle}
+              </p>
+
+              {/* Dual Outly Pill CTAs (Buyers & Sellers) */}
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-4">
+                <a
+                  href="#workflow"
+                  className="w-full sm:w-auto min-h-[50px] px-7 py-3 rounded-full bg-[#001428] text-white font-semibold text-sm sm:text-base hover:bg-[#001A3B] transition-all shadow-[0_14px_30px_rgba(0,20,40,0.16)] inline-flex items-center justify-center gap-2"
+                >
+                  <span>{t.hero.ctaPrimary}</span>
+                  <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                </a>
+                <a
+                  href="#pricing"
+                  className="w-full sm:w-auto min-h-[50px] px-7 py-3 rounded-full bg-white/90 border border-[#E2E8F0] text-[#001A3B] font-semibold text-sm sm:text-base hover:border-[#0D7377] transition-colors inline-flex items-center justify-center"
+                >
+                  {t.hero.ctaSecondary}
+                </a>
+              </div>
+
+              <p className="text-xs text-[#64748B]">{t.hero.microNote}</p>
             </div>
 
-            <h1 className="font-heading text-[2.25rem] sm:text-5xl xl:text-[3.35rem] font-semibold text-[#001A3B] leading-[1.1] tracking-tight text-balance mb-6">
-              {t.hero.titlePrefix}
-              <span className="relative inline-block text-[#0D7377] mt-1 sm:mt-0">
-                <span>{t.hero.titleHighlight}</span>
-                <HeroGoldUnderlineSvg />
-              </span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl mx-auto mb-8">
-              {t.hero.subtitle}
-            </p>
-
-            {/* Dual Outly Pill CTAs (Buyers & Sellers) */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-4">
-              <a
-                href="#workflow"
-                className="w-full sm:w-auto min-h-[50px] px-7 py-3 rounded-full bg-[#001428] text-white font-semibold text-sm sm:text-base hover:bg-[#001A3B] transition-all shadow-[0_14px_30px_rgba(0,20,40,0.16)] inline-flex items-center justify-center gap-2"
-              >
-                <span>{t.hero.ctaPrimary}</span>
-                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-              </a>
-              <a
-                href="#pricing"
-                className="w-full sm:w-auto min-h-[50px] px-7 py-3 rounded-full bg-white/90 border border-[#E2E8F0] text-[#001A3B] font-semibold text-sm sm:text-base hover:border-[#0D7377] transition-colors inline-flex items-center justify-center"
-              >
-                {t.hero.ctaSecondary}
-              </a>
+            <div className="lg:col-span-5 flex items-center justify-center">
+              <HeroDinari3DMark />
             </div>
-
-            <p className="text-xs text-[#64748B]">{t.hero.microNote}</p>
           </div>
 
           {/* Section 1B — Clean 4-Column Divided Factual Strip */}
