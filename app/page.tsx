@@ -355,19 +355,14 @@ export default function HomePage() {
       {/* ===================================================================
           MAIN FLOW (Outly Generous Airy Spacing: space-y-16 sm:space-y-24)
       ==================================================================== */}
-      <main className="flex-1 pt-28 sm:pt-36 pb-16 space-y-16 sm:space-y-24">
+      <main className="flex-1 pt-24 sm:pt-32 pb-12 space-y-12 sm:space-y-16">
         {/* =================================================================
             SECTION 1 — OUTLY CENTERED EDITORIAL HERO + 4-COLUMN STRIP
         ================================================================== */}
         <section className="site-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
             <div className="lg:col-span-7 text-center lg:text-start">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#E2E8F0] shadow-2xs text-xs font-medium text-[#001A3B] mb-6">
-                <Sparkles className="w-3.5 h-3.5 text-[#0D7377]" />
-                <span>{t.hero.badge}</span>
-              </div>
-
-              <h1 className="font-heading text-[2.25rem] sm:text-5xl xl:text-[3.35rem] font-semibold text-[#001A3B] leading-[1.1] tracking-tight text-balance mb-6">
+              <h1 className="font-heading text-[2.15rem] sm:text-5xl xl:text-[3.35rem] font-semibold text-[#001A3B] leading-[1.1] tracking-tight text-balance mb-5 sm:mb-6">
                 {t.hero.titlePrefix}
                 <span className="relative inline-block text-[#0D7377] mt-1 sm:mt-0">
                   <span>{t.hero.titleHighlight}</span>
@@ -418,40 +413,6 @@ export default function HomePage() {
                 <p className="text-xs text-[#475569] mt-1 leading-snug">{m.label}</p>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* =================================================================
-            SECTION 2 — DARK CONTRAST ANCHOR CARD (Outly Section 3 Pattern)
-        ================================================================== */}
-        <section className="site-container">
-          <div className="rounded-[2rem] bg-dinari-showcase text-white p-7 sm:p-11 lg:p-12 border border-white/10 shadow-[0_24px_60px_rgba(0,20,40,0.18)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div className="lg:col-span-5">
-                <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#FCCB1A] mb-3">
-                  {t.darkComparison.eyebrow}
-                </span>
-                <h2 className="font-heading text-2xl sm:text-4xl font-semibold leading-[1.18] mb-4">
-                  <span className="text-white/55 block">{t.darkComparison.titleMuted}</span>
-                  <span className="text-white">{t.darkComparison.titleBright}</span>
-                </h2>
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-                  {t.darkComparison.desc}
-                </p>
-                <Link
-                  href="/track"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#FCCB1A] hover:underline"
-                >
-                  <span>{t.darkComparison.cta}</span>
-                  <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-                </Link>
-              </div>
-
-              <div className="lg:col-span-7">
-                <OutlyDarkComparisonPanel locale={locale} />
-                <p className="text-[11px] text-slate-400 mt-3">{t.darkComparison.footnote}</p>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -642,52 +603,6 @@ export default function HomePage() {
             <span className="px-3.5 py-1.5 rounded-full bg-[#10B981]/12 border border-[#10B981]/30 text-xs font-semibold text-[#065F46]">
               {t.stepsSection.safetyPill}
             </span>
-          </div>
-        </section>
-
-        {/* =================================================================
-            SECTION 5 — THREE-COLUMN AUDIENCE USE CASES
-        ================================================================== */}
-        <section className="site-container">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="font-heading text-3xl sm:text-[2.5rem] font-semibold text-[#001A3B] leading-[1.18] mb-2.5">
-              {t.audiences.title}
-            </h2>
-            <p className="text-sm sm:text-base text-[#475569]">
-              {t.audiences.subtitle}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {t.audiences.cards.map((card) => (
-              <div
-                key={card.eyebrow}
-                className="border-s-2 border-[#0D7377]/35 ps-5 py-1 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#0D7377] mb-2.5">
-                    {card.eyebrow}
-                  </span>
-                  <p className="font-heading text-lg font-semibold text-[#001A3B] leading-snug mb-4">
-                    {card.hook}
-                  </p>
-                  <div className="mb-3">
-                    <div className="font-heading text-2xl font-semibold text-[#001A3B]">
-                      {card.statValue}
-                    </div>
-                    <p className="text-xs text-[#475569] mt-0.5">{card.statLabel}</p>
-                  </div>
-                  <p className="text-xs text-[#64748B] mb-4">{card.attribution}</p>
-                </div>
-                <a
-                  href={card.href}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D7377] hover:underline"
-                >
-                  <span>{card.cta}</span>
-                  <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-                </a>
-              </div>
-            ))}
           </div>
         </section>
 
@@ -1001,84 +916,6 @@ export default function HomePage() {
                 {t.securitySection.platformNoticeText}
               </p>
             </div>
-          </div>
-        </section>
-
-        {/* =================================================================
-            SECTION 9 — ACCESS CARDS (WEB PWA & SIGNED ANDROID APK v1.0.0)
-        ================================================================== */}
-        <section id="download" className="site-container">
-          <div className="rounded-[2rem] bg-dinari-showcase text-white p-7 sm:p-11 border border-white/10 shadow-[0_24px_60px_rgba(0,20,40,0.18)]">
-            <div className="text-center max-w-2xl mx-auto mb-9">
-              <span className="inline-block px-3.5 py-1 rounded-full bg-[#FCCB1A] text-[#001428] text-xs font-bold uppercase tracking-wider mb-3">
-                {t.downloadSection.eyebrow}
-              </span>
-              <h2 className="font-heading text-3xl sm:text-4xl font-semibold text-white mb-2.5">
-                {t.downloadSection.title}
-              </h2>
-              <p className="text-sm sm:text-base text-slate-300">
-                {t.downloadSection.subtitle}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              <div className="p-6 sm:p-7 rounded-3xl bg-white/10 border border-white/15 backdrop-blur-sm flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="w-11 h-11 rounded-2xl bg-[#0D7377] text-white flex items-center justify-center">
-                      <Globe className="w-5 h-5" />
-                    </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-slate-100 text-[11px] font-semibold">
-                      {t.downloadSection.browserBadge}
-                    </span>
-                  </div>
-                  <h3 className="font-heading text-xl font-semibold text-white mb-2">
-                    {t.downloadSection.browserTitle}
-                  </h3>
-                  <p className="text-sm text-slate-300 leading-relaxed mb-6">
-                    {t.downloadSection.browserDesc}
-                  </p>
-                </div>
-                <a
-                  href={WEB_APP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3.5 px-5 rounded-full bg-white text-[#001428] font-semibold text-sm hover:bg-slate-100 transition-colors flex items-center justify-center gap-2"
-                >
-                  <span>{t.downloadSection.browserCta}</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              </div>
-
-              <div className="p-6 sm:p-7 rounded-3xl bg-white text-[#0F172A] border border-[#E2E8F0] shadow-xl flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="w-11 h-11 rounded-2xl bg-[#001A3B] text-white flex items-center justify-center">
-                      <ArrowRight className="w-5 h-5" />
-                    </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FCCB1A] text-[#001428] text-[11px] font-bold">
-                      {t.nav.track}
-                    </span>
-                  </div>
-                  <h3 className="font-heading text-xl font-semibold text-[#001A3B] mb-2">
-                    {t.trackSection.title}
-                  </h3>
-                  <p className="text-sm text-[#475569] leading-relaxed mb-6">
-                    {t.trackSection.subtitle}
-                  </p>
-                </div>
-
-                <Link
-                  href="/track"
-                  className="w-full py-3.5 px-5 rounded-full bg-[#FCCB1A] text-[#001428] font-bold text-sm hover:brightness-95 transition-all flex items-center justify-center gap-2 shadow-sm"
-                >
-                  <span>{t.trackSection.submitLabel}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            <p className="text-center text-xs text-slate-300">{t.downloadSection.storesNote}</p>
           </div>
         </section>
 
