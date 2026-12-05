@@ -238,7 +238,7 @@ export default function HomePage() {
     <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen dinari-outly-mesh flex flex-col">
       <SiteNavbar locale={locale} onLocaleChange={setLocale} />
 
-      <main className="flex-1 pt-24 sm:pt-32 pb-12 space-y-14 sm:space-y-20">
+      <main className="flex-1 pt-28 sm:pt-36 pb-16 space-y-24 sm:space-y-32">
         {/* 01 · HERO */}
         <section className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
@@ -280,12 +280,12 @@ export default function HomePage() {
 
         {/* 02 · THREE PILLARS */}
         <section id="pillars" className="site-container">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {pillars.map((p) => (
               <Link
                 key={p.id}
                 href={p.href}
-                className="group rounded-3xl bg-white/90 border border-[#E2E8F0] p-7 hover:border-[#0D7377] transition-all shadow-[0_8px_24px_rgba(0,20,40,0.04)] flex flex-col justify-between"
+                className="group rounded-[2rem] bg-[#F7F8FA] hover:bg-white border border-[#E2E8F0]/80 p-8 hover:border-[#001428]/20 hover:-translate-y-1 transition-all shadow-[0_8px_24px_rgba(0,20,40,0.03)] hover:shadow-[0_20px_40px_rgba(0,20,40,0.08)] flex flex-col justify-between"
               >
                 <div>
                   <div className="w-11 h-11 rounded-2xl bg-[#0D7377]/10 text-[#0D7377] flex items-center justify-center mb-5">
@@ -376,11 +376,11 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             {PRICING_TIERS.map((tier) => (
               <div
                 key={tier.id}
-                className="rounded-3xl bg-white/95 border border-[#E2E8F0] p-6 flex flex-col justify-between"
+                className="rounded-[1.75rem] bg-[#F7F8FA] hover:bg-white border border-[#E2E8F0]/80 p-7 flex flex-col justify-between hover:shadow-[0_16px_36px_rgba(0,20,40,0.06)] transition-all"
               >
                 <div>
                   <h3 className="font-heading text-lg font-semibold text-[#001A3B]">
