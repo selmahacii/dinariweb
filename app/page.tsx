@@ -12,6 +12,8 @@ import {
   Wallet,
   Store,
   Lock,
+  ShoppingBag,
+  Truck,
 } from 'lucide-react'
 import { PRICING_TIERS, type Locale } from '@/lib/dinari-data'
 import { COPY } from '@/lib/dinari-i18n'
@@ -325,12 +327,24 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {flow.steps.map((s) => (
-              <div key={s.num} className="border-t-2 border-[#E2E8F0] pt-4">
-                <span className="font-mono text-xs font-bold text-[#0D7377]">{s.num}</span>
-                <h3 className="font-heading text-lg font-semibold text-[#001A3B] mt-2">
+            {flow.steps.map((s, idx) => (
+              <div key={s.num} className="border-t-2 border-[#E2E8F0] pt-5">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#0D7377]/10 text-[#0D7377] flex items-center justify-center">
+                    {idx === 0 ? (
+                      <ShoppingBag className="w-5 h-5" />
+                    ) : idx === 1 ? (
+                      <Truck className="w-5 h-5" />
+                    ) : (
+                      <CheckCircle2 className="w-5 h-5" />
+                    )}
+                  </div>
+                  <span className="font-mono text-xs font-bold text-[#0D7377]">{s.num}</span>
+                </div>
+                <h3 className="font-heading text-lg font-semibold text-[#001A3B] mb-1">
                   {s.title}
                 </h3>
+                <p className="text-sm text-[#475569]">{s.desc}</p>
               </div>
             ))}
           </div>
