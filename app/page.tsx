@@ -439,24 +439,32 @@ export default function HomePage() {
 
         {/* 07 · FINAL CTA */}
         <section className="site-container">
-          <div className="rounded-[2rem] bg-dinari-showcase text-white p-8 sm:p-12 text-center">
-            <h2 className="font-heading text-2xl sm:text-4xl font-semibold mb-3">
-              {flow.finalTitle}
-            </h2>
-            <p className="text-sm sm:text-base text-slate-300 mb-7">{flow.finalSub}</p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-              <Link
-                href="/dhamen"
-                className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#FCCB1A] text-[#001428] font-bold text-sm hover:brightness-95 transition-all"
-              >
-                {flow.finalPrimary}
-              </Link>
-              <Link
-                href="/sellers"
-                className="w-full sm:w-auto px-7 py-3 rounded-full bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/15 transition-colors"
-              >
-                {flow.finalSecondary}
-              </Link>
+          <div className="relative overflow-hidden rounded-[2rem] bg-dinari-showcase text-white p-8 sm:p-14 text-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-heading font-extrabold text-[6.5rem] sm:text-[11rem] lg:text-[14rem] tracking-tighter text-white/[0.04] leading-none"
+            >
+              DINARI
+            </div>
+            <div className="relative z-10">
+              <h2 className="font-heading text-2xl sm:text-4xl font-semibold mb-3">
+                {flow.finalTitle}
+              </h2>
+              <p className="text-sm sm:text-base text-slate-300 mb-7">{flow.finalSub}</p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <Link
+                  href="/dhamen"
+                  className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#FCCB1A] text-[#001428] font-bold text-sm hover:brightness-95 transition-all"
+                >
+                  {flow.finalPrimary}
+                </Link>
+                <Link
+                  href="/sellers"
+                  className="w-full sm:w-auto px-7 py-3 rounded-full bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/15 transition-colors"
+                >
+                  {flow.finalSecondary}
+                </Link>
+              </div>
             </div>
           </div>
         </section>

@@ -204,26 +204,37 @@ export function SiteNavbar({
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = NAV_LABELS[locale]
   return (
-    <footer className="border-t border-[#E2E8F0] bg-white/80 py-10 mt-12">
-      <div className="site-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <div>
-          <Link href="/" className="font-heading font-bold text-lg text-[#001A3B]">
-            DINARI
-          </Link>
-          <p className="text-xs text-[#64748B] mt-1 max-w-sm">{t.tagline}</p>
+    <footer className="border-t border-[#E2E8F0] bg-[#F7F8FA] py-10 mt-16">
+      <div className="site-container flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="flex items-start gap-3">
+          <Image
+            src="/images/dinari-logo.png"
+            alt="Dinari"
+            width={28}
+            height={28}
+            className="w-7 h-7 rounded-lg object-contain mt-0.5"
+          />
+          <div>
+            <Link href="/" className="font-heading font-bold text-base text-[#001A3B]">
+              DINARI
+            </Link>
+            <p className="text-xs text-[#64748B] mt-0.5 max-w-sm">{t.tagline}</p>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[#475569]">
-          <Link href="/wallet" className="hover:text-[#001A3B]">Wallet</Link>
-          <Link href="/dhamen" className="hover:text-[#001A3B]">Dhamen</Link>
-          <Link href="/sellers" className="hover:text-[#001A3B]">Sellers</Link>
-          <Link href="/pricing" className="hover:text-[#001A3B]">Pricing</Link>
-          <Link href="/security" className="hover:text-[#001A3B]">Security</Link>
-          <Link href="/track" className="hover:text-[#001A3B]">Track</Link>
-        </div>
+        <nav className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-[#475569]">
+          <Link href="/wallet" className="hover:text-[#001A3B] transition-colors">Wallet</Link>
+          <Link href="/dhamen" className="hover:text-[#001A3B] transition-colors">Dhamen</Link>
+          <Link href="/sellers" className="hover:text-[#001A3B] transition-colors">Sellers</Link>
+          <Link href="/pricing" className="hover:text-[#001A3B] transition-colors">Pricing</Link>
+          <Link href="/security" className="hover:text-[#001A3B] transition-colors">Security</Link>
+          <Link href="/track" className="hover:text-[#001A3B] transition-colors">Track</Link>
+        </nav>
       </div>
-      <div className="site-container mt-6 pt-5 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#64748B]">
+      <div className="site-container mt-8 pt-5 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#64748B]">
         <span>{t.copyright}</span>
-        <span>contact@dinari.dz</span>
+        <a href="mailto:contact@dinari.dz" className="hover:text-[#001A3B] transition-colors">
+          contact@dinari.dz
+        </a>
       </div>
     </footer>
   )
