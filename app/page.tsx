@@ -242,13 +242,18 @@ export default function HomePage() {
         {/* 01 · HERO */}
         <section className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
-            <div className="lg:col-span-7 text-center lg:text-start">
-              <h1 className="font-heading text-[2.15rem] sm:text-5xl xl:text-[3.35rem] font-semibold text-[#001A3B] leading-[1.15] tracking-tight text-balance mb-5">
-                {t.hero.titlePrefix}
-                <span className="inline-block px-3 py-0.5 rounded-xl bg-[#FCCB1A]/25 border border-[#FCCB1A]/60 text-[#001A3B] mt-1 sm:mt-0">
-                  {t.hero.titleHighlight}
-                </span>
-              </h1>
+            <div className="lg:col-span-7 text-start">
+              <div className="flex items-center justify-between gap-3 sm:gap-5 mb-5">
+                <h1 className="font-heading text-[1.75rem] sm:text-5xl xl:text-[3.35rem] font-semibold text-[#001A3B] leading-[1.15] tracking-tight text-balance">
+                  {t.hero.titlePrefix}
+                  <span className="inline-block px-3 py-0.5 rounded-xl bg-[#0D7377]/10 border border-[#0D7377]/35 text-[#0D7377] font-bold mt-1 sm:mt-0">
+                    {t.hero.titleHighlight}
+                  </span>
+                </h1>
+                <div className="flex-shrink-0 lg:hidden">
+                  <HeroDinari3DMark compact />
+                </div>
+              </div>
 
               <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7">
                 {t.hero.subtitle}
@@ -271,7 +276,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex items-center justify-center">
+            <div className="hidden lg:flex lg:col-span-5 items-center justify-center">
               <HeroDinari3DMark />
             </div>
           </div>
