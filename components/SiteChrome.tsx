@@ -75,8 +75,8 @@ export function SiteNavbar({
 
   return (
     <>
-      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-4">
-        <div className="max-w-5xl mx-auto h-14 px-4 sm:px-5 rounded-full bg-white/92 backdrop-blur-md border border-[#E2E8F0] shadow-[0_8px_30px_rgba(0,20,40,0.06)] flex items-center justify-between gap-3">
+      <header className="fixed top-0 inset-x-0 z-50 bg-white/92 backdrop-blur-md border-b border-[#E2E8F0]">
+        <div className="site-container h-16 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 flex-shrink-0">
             <Image
               src="/images/dinari-logo.png"
