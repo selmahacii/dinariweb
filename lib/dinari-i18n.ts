@@ -1,1479 +1,587 @@
-﻿import type { Locale } from './dinari-data'
+import type { Locale } from './dinari-data'
 
-export interface SiteCopy {
+const fr = {
   nav: {
-    ariaLabel: string
-    method: string
-    workflow: string
-    pricing: string
-    faq: string
-    track: string
-    cta: string
-    openMenu: string
-    closeMenu: string
-  }
-  hero: {
-    badge: string
-    titlePrefix: string
-    titleHighlight: string
-    subtitle: string
-    ctaPrimary: string
-    ctaSecondary: string
-    microNote: string
-    metrics: Array<{ value: string; label: string; highlight?: boolean }>
-    capabilityPills: string[]
-    walletPersonalTab: string
-    walletProTab: string
-    phoneBalanceLabel: string
-    phoneBalanceVal: string
-    phoneProBalanceLabel: string
-    phoneProBalanceVal: string
-    phoneQuickP2P: string
-    phoneQuickQR: string
-    phoneQuickEscrow: string
-    phoneNotifTitle: string
-    phoneNotifDesc: string
-    phoneProNotifTitle: string
-    phoneProNotifDesc: string
-    phoneShieldPill: string
-    phoneFooterNetwork: string
-    phoneScreenTitle: string
-    phoneActionHeading: string
-    phoneCardsHeading: string
-    phoneActivityHeading: string
-    phoneViewAll: string
-    phoneCardPromoTag: string
-    phoneCardPromoTitle: string
-    phoneCardPromoSub: string
-    phoneActivityDate: string
-    phoneActivityAmountPersonal: string
-    phoneActivityAmountPro: string
-  }
-  darkComparison: {
-    eyebrow: string
-    titleMuted: string
-    titleBright: string
-    desc: string
-    cta: string
-    bar1Title: string
-    bar1LeftLabel: string
-    bar1RightLabel: string
-    bar2Title: string
-    bar2LeftLabel: string
-    bar2RightLabel: string
-    statNum: string
-    statLabel: string
-    footnote: string
-  }
-  methodSection: {
-    eyebrow: string
-    title: string
-    subtitle: string
-    inDinariLabel: string
-    cards: Array<{
-      num: string
-      badge: string
-      title: string
-      desc: string
-      highlight: string
-    }>
-  }
-  stepsSection: {
-    eyebrow: string
-    title: string
-    subtitle: string
-    tabWalkthrough: string
-    tabMobile: string
-    tabStudio: string
-    exampleCaption: string
-    channelPills: string[]
-    safetyPill: string
-    steps: Array<{
-      num: string
-      title: string
-      desc: string
-      pill: string
-    }>
-  }
-  audiences: {
-    title: string
-    subtitle: string
-    cards: Array<{
-      eyebrow: string
-      hook: string
-      statValue: string
-      statLabel: string
-      attribution: string
-      cta: string
-      href: string
-    }>
-  }
-  beforeAfter: {
-    eyebrow: string
-    title: string
-    subtitle: string
-    dmColTitle: string
-    dinariColTitle: string
-    rows: Array<{ before: string; after: string }>
-    galleryTitle: string
-    gallerySubtitle: string
-    storefrontSlug: string
-    orderCta: string
-    wilayaLabel: string
-  }
-  pricingSection: {
-    eyebrow: string
-    title: string
-    subtitle: string
-    simTitle: string
-    presetsLabel: string
-    productPriceLabel: string
-    shippingFeeLabel: string
-    choosePlanLabel: string
-    clientPaysLabel: string
-    deliveryPartLabel: string
-    dinariFeeLabel: string
-    inYourPocketLabel: string
-    neverTaxedNote: string
-    perMonth: string
-    onSalesNote: string
-    seeIncluded: string
-    hideIncluded: string
-    chooseOffer: string
-    guarantees: string[]
-    guaranteeBoxTitle: string
-    guaranteeBoxDesc: string
-    ctaNote: string
-  }
-  trackSection: {
-    title: string
-    subtitle: string
-    refPlaceholder: string
-    phonePlaceholder: string
-    submitLabel: string
-  }
-  securitySection: {
-    eyebrow: string
-    title: string
-    subtitle: string
-    col1Title: string
-    col1Points: Array<{ title: string; desc: string }>
-    col2Title: string
-    col2Items: Array<{
-      status: 'ready' | 'pending' | 'soon'
-      title: string
-      badge: string
-    }>
-    platformNoticeTitle: string
-    platformNoticeText: string
-  }
-  downloadSection: {
-    eyebrow: string
-    title: string
-    subtitle: string
-    browserTitle: string
-    browserBadge: string
-    browserDesc: string
-    browserCta: string
-    androidTitle: string
-    androidBadge: string
-    androidDesc: string
-    androidCta: string
-    androidHelp: string
-    qrCaption: string
-    qrAriaLabel: string
-    storesNote: string
-  }
-  contactSection: {
-    title: string
-    subtitle: string
-    nameLabel: string
-    phoneLabel: string
-    wilayaLabel: string
-    wilayaPlaceholder: string
-    messageLabel: string
-    consentLabel: string
-    submitBtn: string
-    sendingBtn: string
-    successMsg: string
-    validationMissing: string
-    validationConsent: string
-    networkError: string
-    honeypotLabel: string
-  }
-  faqSection: {
-    eyebrow: string
-    title: string
-    items: Array<{ q: string; a: string }>
-  }
+    how: 'Comment ça marche',
+    sellers: 'Vendre',
+    wallet: 'Wallet',
+    pricing: 'Tarifs',
+    security: 'Sécurité',
+    track: 'Suivre un colis',
+    contact: 'Contact',
+    cta: 'Ouvrir un compte',
+    openMenu: 'Ouvrir le menu',
+    closeMenu: 'Fermer le menu',
+  },
   footer: {
-    tagline: string
-    address: string
-    colPlatformTitle: string
-    colSolutionsTitle: string
-    colAccessTitle: string
-    colCompanyTitle: string
-    legalNotice: string
-    privacy: string
-    cookies: string
-    copyright: string
-  }
-  legalModal: {
-    publisherLabel: string
-    publisherValue: string
-    registrationLabel: string
-    registrationValue: string
-    contactLabel: string
-    activityLabel: string
-    activityValue: string
-    privacyDataLabel: string
-    privacyDataValue: string
-    privacyCookiesLabel: string
-    privacyCookiesValue: string
-  }
-  cookiesBanner: {
-    text: string
-    refuse: string
-    accept: string
-  }
+    tagline: 'Achetez. Vendez. En confiance.',
+    disclaimer:
+      'Dinari est une plateforme technologique algérienne. Ce n’est ni une banque ni un établissement de crédit : aucun prêt, aucun intérêt.',
+    address: 'Dely Ibrahim, Alger',
+  },
+  home: {
+    title: 'Le vendeur est payé quand vous avez votre colis.',
+    subtitle:
+      'Dinari garde l’argent de la commande entre l’acheteur et le vendeur. Il est versé après la réception. Plus besoin de faire confiance à l’aveugle.',
+    ctaBuy: 'Voir comment ça protège',
+    ctaSell: 'Je vends en ligne',
+    note: 'Disponible en dinars, avec livraison vers les 58 wilayas.',
+  },
+  flow: {
+    label: 'Suivez une commande de 2 000 DA',
+    buyer: 'Acheteur',
+    vault: 'Gardé par Dinari',
+    seller: 'Vendeur',
+    amount: '2 000 DA',
+    stages: [
+      {
+        tab: 'Commande',
+        title: 'L’acheteur paie, le vendeur ne touche encore rien.',
+        desc: 'Les 2 000 DA sont bloqués chez Dinari. Le vendeur voit que la commande est financée et peut expédier sereinement.',
+      },
+      {
+        tab: 'Livraison',
+        title: 'Le colis voyage, l’argent ne bouge pas.',
+        desc: 'Acheteur et vendeur suivent le même colis avec sa référence.',
+      },
+      {
+        tab: 'Tout est bon',
+        title: 'Réception confirmée : le vendeur est payé.',
+        desc: 'Les 2 000 DA rejoignent son wallet professionnel, moins la commission de sa formule. Sans contestation, le versement se fait aussi à la fin du délai prévu.',
+      },
+      {
+        tab: 'Problème',
+        title: 'Vous contestez avant de confirmer : le versement est gelé.',
+        desc: 'L’argent reste chez Dinari pendant l’examen du dossier. Il ne part pas chez le vendeur entre-temps.',
+      },
+    ],
+  },
+  problem: {
+    title: 'Acheter en ligne en Algérie, c’est souvent à qui fera confiance le premier.',
+    intro: 'Sur Instagram, Facebook ou TikTok, l’un des deux doit prendre le risque. Dinari l’enlève aux deux.',
+    buyerTitle: 'Côté acheteur',
+    sellerTitle: 'Côté vendeur',
+    withLabel: 'Avec Dinari',
+    buyer: [
+      { pain: '« Si je paie d’avance, est-ce que je recevrai quelque chose ? »', fix: 'Votre argent reste gardé jusqu’à la réception du colis.' },
+      { pain: '« Et si l’article ne correspond pas à la photo ? »', fix: 'Vous vérifiez, puis vous confirmez ou vous contestez.' },
+      { pain: '« Où est ma commande ? Le vendeur ne répond plus. »', fix: 'Vous la suivez avec sa référence et votre numéro de téléphone.' },
+    ],
+    seller: [
+      { pain: '« Le client refuse le colis et je paie l’aller-retour. »', fix: 'La commande protégée est financée avant l’expédition : le client s’est engagé.' },
+      { pain: '« Je passe mes soirées à demander nom, commune et téléphone en DM. »', fix: 'Le client remplit lui-même un formulaire de commande.' },
+      { pain: '« Je répète le prix de livraison à chaque message. »', fix: 'Le tarif à domicile ou en point relais s’affiche selon la wilaya.' },
+    ],
+  },
+  value: {
+    title: 'Un seul compte pour payer, vendre et suivre.',
+    items: [
+      { title: 'Dhamen, la protection', desc: 'Le paiement est gardé jusqu’à la réception. C’est le cœur de Dinari.', href: '/dhamen', link: 'Comprendre la protection' },
+      { title: 'Le wallet en dinars', desc: 'Envoyez et recevez par numéro de téléphone ou QR code. Argent personnel et ventes séparés.', href: '/wallet', link: 'Découvrir le wallet' },
+      { title: 'La boutique', desc: 'Un lien à mettre en bio : vos produits, la commande et la livraison au même endroit.', href: '/sellers', link: 'Voir pour les vendeurs' },
+    ],
+    shotAlt: 'Écran d’accueil de l’application Dinari : solde, colis en route avec séquestre actif et services',
+    shotCaption: 'L’application, avec des données d’exemple. Certains services affichés, comme les factures, arrivent bientôt.',
+  },
+  sellerTeaser: {
+    title: 'Vous vendez en DM ? Passez à un lien.',
+    desc: 'Commencez sans abonnement. La commission porte uniquement sur le prix du produit, jamais sur la livraison.',
+    cta: 'Voir ce que ça change',
+    priceCta: 'Calculer mon gain',
+  },
+  status: {
+    title: 'Ce que vous pouvez utiliser aujourd’hui',
+    live: 'Disponible',
+    pending: 'En cours d’activation',
+    soon: 'Bientôt',
+    liveItems: ['Wallet en dinars, envois et QR', 'Protection Dhamen', 'Boutiques et livraison 58 wilayas', 'Suivi de colis'],
+    pendingItems: ['Cartes CIB et Edahabia', 'BaridiMob'],
+    soonItems: ['Paiement de factures', 'Recharge mobile', 'Google Play et App Store'],
+  },
+  faq: {
+    title: 'Les questions qu’on nous pose',
+    items: [
+      { q: 'Quand le vendeur reçoit-il l’argent ?', a: 'Quand vous confirmez la réception, ou à la fin du délai prévu si aucune contestation n’est ouverte. Avant cela, le montant reste gardé.' },
+      { q: 'Que faire si le colis pose problème ?', a: 'Ne confirmez pas. Ouvrez une contestation documentée : le versement est gelé pendant l’examen.' },
+      { q: 'Est-ce gratuit ?', a: 'Ouvrir un compte coûte 0 DA. La formule vendeur Bidaya n’a pas d’abonnement : 3,5 % du prix des produits vendus, 0 % sur la livraison.' },
+      { q: 'Puis-je garder mon compte transporteur ?', a: 'Oui. Vous pouvez relier votre contrat Yalidine ou NoEst, ou utiliser les partenaires de livraison déjà configurés.' },
+      { q: 'Puis-je payer par CIB ou Edahabia ?', a: 'Pas encore. L’intégration est prête et attend l’activation des partenaires bancaires.' },
+      { q: 'Dinari est-il une banque ?', a: 'Non. Dinari est une plateforme technologique de commerce et de wallet. Aucun crédit, aucun intérêt.' },
+    ],
+  },
+  final: {
+    title: 'Achetez. Vendez. En confiance.',
+    desc: 'Laissez-nous vos coordonnées, notre équipe à Alger vous accompagne pour démarrer.',
+    primary: 'Ouvrir un compte',
+    secondary: 'Suivre un colis',
+  },
+  dhamen: {
+    title: 'Dhamen : votre argent attend le colis.',
+    subtitle: 'Une protection conditionnelle : le paiement n’est versé au vendeur que lorsque les conditions de la commande sont remplies.',
+    stepsTitle: 'Ce que vous faites, étape par étape',
+    steps: [
+      { title: 'Vous commandez', desc: 'Choisissez l’article et la livraison, à domicile ou en point relais. Le montant est bloqué et rattaché à la référence du colis.' },
+      { title: 'Vous suivez', desc: 'Entrez la référence et votre numéro de téléphone pour voir où en est la livraison.' },
+      { title: 'Vous vérifiez', desc: 'À la réception, contrôlez que l’article est conforme.' },
+      { title: 'Vous décidez', desc: 'Confirmez pour payer le vendeur, ou contestez dans le délai prévu pour geler le versement. Sans réaction de votre part, le versement se fait à la fin du délai.' },
+    ],
+    warnTitle: 'Le réflexe à garder',
+    warn: 'Ne confirmez jamais une réception avant d’avoir le colis en main et de l’avoir vérifié.',
+  },
+  sellers: {
+    title: 'Moins de messages à gérer, des commandes plus sûres.',
+    subtitle: 'Dinari vous donne une boutique, un formulaire de commande, la livraison et le paiement protégé, derrière un seul lien.',
+    cta: 'Ouvrir ma boutique',
+    beforeTitle: 'En DM aujourd’hui',
+    afterTitle: 'Avec votre boutique Dinari',
+    rows: [
+      { before: 'Vous demandez nom, téléphone et commune message par message.', after: 'Le client remplit un formulaire clair, pour les 58 wilayas.' },
+      { before: 'Vous répétez les frais de livraison toute la journée.', after: 'Le tarif s’affiche automatiquement.' },
+      { before: 'Les commandes sont dispersées entre carnets et discussions.', after: 'Chaque commande a sa référence, son suivi et son reçu.' },
+      { before: 'Vous expédiez sans savoir si le client paiera.', after: 'La commande protégée est financée avant l’envoi.' },
+      { before: 'Vos publicités renvoient vers une messagerie.', after: 'Elles renvoient vers votre page produit.' },
+    ],
+    galleryTitle: 'Choisissez l’allure de votre boutique',
+    gallerySubtitle: 'Quatre styles inclus. Touchez-en un pour voir le rendu.',
+    storefrontSlug: 'dinarimob.dz/s/votre-boutique',
+    orderCta: 'Commander en sécurité',
+    deliveryLabel: 'Livraison 58 wilayas, tarif calculé',
+  },
+  wallet: {
+    title: 'Vos dinars, au bout du doigt.',
+    subtitle: 'Un compte pour votre argent personnel et vos ventes, sans mélanger les deux.',
+    items: [
+      { title: 'Envoyer et recevoir', desc: 'Par numéro de téléphone ou QR code. Le destinataire et le montant s’affichent avant de confirmer.' },
+      { title: 'Deux soldes séparés', desc: 'Personnel pour vos dépenses, professionnel pour les encaissements de votre boutique.' },
+      { title: 'Vos commandes en vue', desc: 'Le colis en route et l’argent encore gardé apparaissent sur l’écran d’accueil.' },
+      { title: 'Ouverture à 0 DA', desc: 'Au-delà de 50 000 DA, une vérification d’identité est demandée.' },
+    ],
+    cta: 'Ouvrir un compte',
+  },
+  pricing: {
+    title: 'Vous ne payez que sur ce que vous vendez.',
+    subtitle: 'La commission porte sur le prix du produit. Les frais de livraison vont au transporteur, sans aucun prélèvement Dinari.',
+    perMonth: 'DA par mois',
+    free: 'Sans abonnement',
+    commission: 'de commission',
+    simTitle: 'Quelle formule vous coûte le moins ?',
+    price: 'Prix moyen d’un produit',
+    shipping: 'Frais de livraison par commande',
+    sales: 'Ventes par mois',
+    perOrder: 'Sur une commande',
+    buyerPays: 'Le client paie',
+    carrier: 'Le transporteur reçoit',
+    fee: 'Commission Dinari',
+    you: 'Vous recevez',
+    monthly: 'Coût Dinari par mois, abonnement compris',
+    best: 'La moins chère pour vous',
+    currency: 'DA',
+  },
+  security: {
+    title: 'Comment votre argent et vos données sont traités',
+    subtitle: 'Des règles en clair, et la liste de ce qui n’est pas encore activé.',
+    points: [
+      { title: 'Vos fonds à part', desc: 'Les soldes et les montants gardés sont comptabilisés séparément des dépenses de l’entreprise.' },
+      { title: 'Pas de numéro de carte complet', desc: 'Ni les 16 chiffres ni le code CVV2 ne sont stockés.' },
+      { title: 'Vérification d’identité', desc: 'Au-delà de 50 000 DA, un contrôle limite les faux comptes.' },
+      { title: 'Une trace de chaque opération', desc: 'Une contestation gèle le versement et l’historique des transactions est conservé.' },
+    ],
+  },
+  contact: {
+    title: 'Commencez avec notre équipe.',
+    subtitle: 'Acheteur ou vendeur, laissez vos coordonnées et nous vous recontactons.',
+    nameLabel: 'Nom ou nom de la boutique',
+    phoneLabel: 'Téléphone algérien',
+    wilayaLabel: 'Wilaya',
+    wilayaPlaceholder: 'Choisissez votre wilaya',
+    messageLabel: 'Votre message (facultatif)',
+    consentLabel: 'J’accepte que Dinari utilise ces informations pour me recontacter.',
+    submitBtn: 'Envoyer la demande',
+    sendingBtn: 'Envoi en cours…',
+    successMsg: 'Demande envoyée. Notre équipe à Alger vous recontactera.',
+    validationMissing: 'Saisissez votre nom, votre téléphone et votre wilaya.',
+    validationConsent: 'Cochez la case d’accord pour être recontacté.',
+    networkError: 'La demande n’est pas partie. Vérifiez votre connexion et réessayez.',
+    honeypotLabel: 'Site web',
+  },
 }
 
-export const COPY: Record<Locale, SiteCopy> = {
-  en: {
-    nav: {
-      ariaLabel: 'Main navigation',
-      method: 'Method',
-      workflow: 'Workflow',
-      pricing: 'Pricing',
-      faq: 'FAQ',
-      track: 'Track Parcel',
-      cta: 'Get Started',
-      openMenu: 'Open navigation menu',
-      closeMenu: 'Close navigation menu',
-    },
-    hero: {
-      badge: 'For Algerian online buyers, creators & 58-wilaya brands',
-      titlePrefix: 'Buy and sell across Algeria. ',
-      titleHighlight: 'With confidence.',
-      subtitle:
-        'Dinari connects DZD wallets, online storefronts, and conditional payment protection in one commerce platform.',
-      ctaPrimary: 'Start shopping',
-      ctaSecondary: 'Start selling',
-      microNote: '0 DZD account signup · Dual Personal & Pro wallets · 0% shipping fee commission',
-      metrics: [
-        { value: '58', label: 'Algerian wilayas covered (Home & Stopdesk)' },
-        { value: '0 DZD', label: 'Account signup & delivery fee commission', highlight: true },
-        { value: '2 min', label: 'To launch a branded storefront link' },
-        { value: 'Dhamen', label: 'Conditional payment protection until delivery confirmation' },
-      ],
-      capabilityPills: [
-        'Dual Personal & Pro Wallets',
-        'Dhamen Conditional Escrow',
-        'Instant P2P & QR Transfers',
-        'Yalidine & NoEst Ready',
-        'CIB / Edahabia Partner Rollout',
-      ],
-      walletPersonalTab: 'Personal Wallet',
-      walletProTab: 'Merchant Pro',
-      phoneBalanceLabel: 'Personal Balance (DZD)',
-      phoneBalanceVal: '12,450 DZD',
-      phoneProBalanceLabel: 'Merchant Escrow Ready',
-      phoneProBalanceVal: '2,000 DZD',
-      phoneQuickP2P: 'P2P',
-      phoneQuickQR: 'QR Pay',
-      phoneQuickEscrow: 'Dhamen',
-      phoneNotifTitle: 'Order #CMD-8421',
-      phoneNotifDesc: '2,000 DZD safely locked until parcel inspection in Béchar',
-      phoneProNotifTitle: 'Delivered #CMD-8421',
-      phoneProNotifDesc: 'Buyer confirmed receipt → +2,000 DZD released (0% shipping fee)',
-      phoneShieldPill: 'Dhamen Protection Active • Zero Scam Risk',
-      phoneFooterNetwork: '58 Wilayas',
-      phoneScreenTitle: 'Dinari Wallet',
-      phoneActionHeading: 'Select a service',
-      phoneCardsHeading: 'Active escrow & store cards',
-      phoneActivityHeading: 'Latest activity',
-      phoneViewAll: 'View all',
-      phoneCardPromoTag: '2,000 DZD',
-      phoneCardPromoTitle: 'Dhamen Escrow',
-      phoneCardPromoSub: 'Protected Pay',
-      phoneActivityDate: 'Today • Béchar',
-      phoneActivityAmountPersonal: '2,000 DZD Held',
-      phoneActivityAmountPro: '+2,000 DZD',
-    },
-    darkComparison: {
-      eyebrow: 'DM CHAOS VS. PROTECTED COMMERCE',
-      titleMuted: 'Unstructured DMs lose trust.',
-      titleBright: 'Dinari gives you the system.',
-      desc: 'Instead of juggling manual addresses in private messages or asking shoppers to wire money blindly, Dinari automates 58-wilaya checkout and keeps funds protected until delivery passes inspection.',
-      cta: 'Track an active parcel',
-      bar1Title: 'Commission charged on courier shipping fees',
-      bar1LeftLabel: 'Dinari · 0% (Never taxed)',
-      bar1RightLabel: 'Courier share 100% protected',
-      bar2Title: 'Order capture & escrow clarity',
-      bar2LeftLabel: '2-min structured checkout form',
-      bar2RightLabel: 'Manual DM ping-pong eliminated',
-      statNum: '58',
-      statLabel: 'Wilayas with instant Home & Stopdesk tariff display',
-      footnote: 'Zero invented claims — Dinari applies platform commission strictly to merchandise price.',
-    },
-    methodSection: {
-      eyebrow: 'TRUST ARCHITECTURE',
-      title: 'Six safeguards engineered into every dinar',
-      subtitle: 'Clear consumer rules backed by ledger discipline — zero financial jargon, zero surprise fees.',
-      inDinariLabel: 'In Dinari:',
-      cards: [
-        {
-          num: '01',
-          badge: 'Escrow Lock',
-          title: 'Dhamen Conditional Custody',
-          desc: 'Payment protection is orchestrated conditionally at order time, triggering settlement only upon confirmed parcel receipt.',
-          highlight: 'Freeze payout in 1 tap before confirmation if anything is off.',
-        },
-        {
-          num: '02',
-          badge: 'Strict Isolation',
-          title: 'Dual Personal & Business Wallets',
-          desc: 'Run personal DZD balance and everyday peer transfers completely separated from commercial online store payouts.',
-          highlight: 'Customer funds are accounted separately from operating expenses.',
-        },
-        {
-          num: '03',
-          badge: '0% Delivery Cut',
-          title: 'Shipping Fees Never Taxed',
-          desc: 'Delivery fees belong to the courier driver and carrier network across all 58 wilayas, never Dinari.',
-          highlight: 'Commission calculates strictly on item price alone.',
-        },
-        {
-          num: '04',
-          badge: 'Instant QR & P2P',
-          title: 'Send & Pay Without Typing Errors',
-          desc: 'Send money to friends or verified stores in seconds via phone number or scannable QR code.',
-          highlight: 'Recipient identity and exact DZD amount display before confirming.',
-        },
-        {
-          num: '05',
-          badge: '4 Themes',
-          title: 'Storefronts Ready in 2 Minutes',
-          desc: 'Replace scattered Instagram and TikTok messages with clean product links, promo pages, and coupons.',
-          highlight: 'Connect Yalidine/NoEst or use built-in Home & Stopdesk routes.',
-        },
-        {
-          num: '06',
-          badge: 'Full Honesty',
-          title: 'CIB / Edahabia & Immutable Ledger',
-          desc: 'Card rails are technically engineered with zero storage of full 16-digit PAN numbers or CVV2 codes.',
-          highlight: 'Official bank rollout underway; utility bills follow next.',
-        },
-      ],
-    },
-    stepsSection: {
-      eyebrow: 'INTERACTIVE WORKFLOW',
-      title: 'Set up protection once. Run smoothly every day.',
-      subtitle: 'Walk through a real Béchar-to-Algiers order or toggle tabs inside the window to preview mobile wallets and store themes.',
-      tabWalkthrough: 'Escrow Flow',
-      tabMobile: 'Wallet App',
-      tabStudio: 'Store Themes',
-      exampleCaption: 'Interactive flow — select a step or use arrow keys',
-      channelPills: ['Direct Links', 'QR Payments', 'P2P Transfers', '58W Home & Stopdesk', 'Yalidine / NoEst'],
-      safetyPill: 'Disputed orders lock funds automatically before payout',
-      steps: [
-        {
-          num: '01',
-          title: 'Place order & lock funds in Dhamen',
-          desc: 'Choose your item (e.g. 2,000 DZD bag) and Home or Stopdesk delivery for Béchar. Payment locks safely inside Dinari.',
-          pill: 'Escrow Locked',
-        },
-        {
-          num: '02',
-          title: 'Ship & follow live across 58 wilayas',
-          desc: 'The merchant dispatches through connected couriers while both sides follow real-time progress at dinarimob.dz/track.',
-          pill: 'In Transit',
-        },
-        {
-          num: '03',
-          title: 'Inspect parcel before releasing funds',
-          desc: 'Verify item condition upon delivery. Spotted an issue before confirming? Pause the release immediately for fair review.',
-          pill: 'Buyer Check',
-        },
-        {
-          num: '04',
-          title: 'Instant net settlement to Merchant Wallet',
-          desc: 'Confirmation releases 100% of net item value straight into the merchant Pro Wallet (2,000 DZD on Ed Dhamen).',
-          pill: '+2,000 DZD Released',
-        },
-      ],
-    },
-    audiences: {
-      title: 'Built for every side of Algerian commerce',
-      subtitle: 'Whether you shop once a month or ship hundreds of parcels across 58 wilayas.',
-      cards: [
-        {
-          eyebrow: 'FOR ONLINE SHOPPERS',
-          hook: '“I want my parcel verified before the seller gets paid.”',
-          statValue: '100% Escrow',
-          statLabel: 'Dhamen protection until delivery confirmed',
-          attribution: 'Instant parcel tracking at /track with reference + phone',
-          cta: 'See protection steps',
-          href: '#workflow',
-        },
-        {
-          eyebrow: 'FOR SOCIAL & DM SELLERS',
-          hook: '“I waste hours retyping wilaya addresses and shipping fees.”',
-          statValue: '2 Minutes',
-          statLabel: 'Branded checkout link ready for IG, TikTok & WhatsApp',
-          attribution: 'Includes 4 themes, coupons & cart recovery tools',
-          cta: 'Preview store themes',
-          href: '#workflow',
-        },
-        {
-          eyebrow: 'FOR HIGH-VOLUME BRANDS',
-          hook: '“Commission cuts eat into profits as my order count scales.”',
-          statValue: '0% Sales Fee',
-          statLabel: 'Zero transaction commission on Ed Dhamen plan',
-          attribution: 'Plus 0% commission ever charged on delivery charges',
-          cta: 'Simulate your profit',
-          href: '#pricing',
-        },
-      ],
-    },
-    beforeAfter: {
-      eyebrow: 'OPERATIONAL UPGRADE',
-      title: 'Manual DMs vs. structured Dinari storefronts',
-      subtitle: 'See exactly what changes the moment you switch from DM selling.',
-      dmColTitle: 'Traditional DM Selling',
-      dinariColTitle: 'Your Dinari Storefront',
-      rows: [
-        {
-          before: 'Chasing buyer phone, commune & wilaya line by line',
-          after: 'Structured 58-wilaya checkout filled by the customer',
-        },
-        {
-          before: 'Repeating delivery prices across chats all day',
-          after: 'Home & Stopdesk tariffs displayed automatically',
-        },
-        {
-          before: 'Scattered spreadsheets and unverified cash risk',
-          after: 'Unified ledger with protected payouts & tracking IDs',
-        },
-        {
-          before: 'No dedicated landing URL for Meta / TikTok ads',
-          after: '4 store templates + campaign pages out of the box',
-        },
-      ],
-      galleryTitle: '4 storefront templates ready out of the box',
-      gallerySubtitle: 'Click a style to inspect live checkout formatting:',
-      storefrontSlug: 'dinarimob.dz/s/your-brand',
-      orderCta: 'Confirm Protected Order',
-      wilayaLabel: '58-wilaya Home or Stopdesk — Auto rate',
-    },
-    pricingSection: {
-      eyebrow: 'TRANSPARENT OFFER & SIMULATOR',
-      title: 'Start at 0 DZD fixed cost. Keep 100% as volume grows.',
-      subtitle: 'Calculate exact unit payouts below — shipping fees are always 0% taxed.',
-      simTitle: 'Real-Time Margin & Escrow Calculator',
-      presetsLabel: 'Quick scenarios:',
-      productPriceLabel: 'Merchandise price',
-      shippingFeeLabel: 'Courier fee (0% Dinari fee)',
-      choosePlanLabel: 'Choose merchant plan',
-      clientPaysLabel: 'Total paid by buyer',
-      deliveryPartLabel: 'Courier share (never taxed)',
-      dinariFeeLabel: 'Dinari fee',
-      inYourPocketLabel: 'Net into Merchant Wallet',
-      neverTaxedNote: 'Shipping Never Taxed',
-      perMonth: '/ month',
-      onSalesNote: 'on merchandise value only',
-      seeIncluded: 'View included tools',
-      hideIncluded: 'Hide tools',
-      chooseOffer: 'Select this plan',
-      guarantees: [
-        '0 DZD account creation & Bidaya starter tier',
-        '0% commission ever deducted from courier delivery fees',
-        'Separated Personal & Merchant Pro DZD wallets',
-        'Automated 58-wilaya Home & Stopdesk shipping rates',
-        'Tamper-evident double-entry payout receipts',
-        'Multi-carrier integration (Yalidine, NoEst & more)',
-      ],
-      guaranteeBoxTitle: 'The Zero Delivery-Tax Guarantee',
-      guaranteeBoxDesc: 'Whether you ship for 400 DZD or 1,200 DZD, every dinar of shipping goes directly to your carrier.',
-      ctaNote: 'Web PWA (app.dinari.dz) & signed Android APK (v1.0.0) live today',
-    },
-    trackSection: {
-      title: 'Already expecting a Dinari parcel?',
-      subtitle: 'Look up shipment progress online using your order reference and phone number.',
-      refPlaceholder: 'Order ID (e.g. CMD-123456)',
-      phonePlaceholder: 'Phone number (e.g. 0550...)',
-      submitLabel: 'Check shipment',
-    },
-    securitySection: {
-      eyebrow: 'SECURITY & TRANSPARENCY',
-      title: 'Safeguards & current rollout status',
-      subtitle: 'Strict compliance honesty — clear separation between live tools and upcoming bank rails.',
-      col1Title: 'How money & data stay protected',
-      col1Points: [
-        {
-          title: 'Client-Funds Segregation',
-          desc: 'Wallet balances and held escrow funds remain ledger-separated from company operating expenses.',
-        },
-        {
-          title: 'Zero Full PAN / CVV2 Storage',
-          desc: 'Card architecture never stores full 16-digit card numbers or CVV2 security codes.',
-        },
-        {
-          title: 'Progressive Verification (> 50,000 DZD)',
-          desc: 'Higher account volumes trigger progressive ID verification against fake profiles.',
-        },
-        {
-          title: 'Dispute Hold & Append-Only Ledger',
-          desc: 'Open disputes lock payouts immediately with immutable transaction history.',
-        },
-      ],
-      col2Title: 'Where features stand today',
-      col2Items: [
-        {
-          status: 'ready',
-          title: 'Dual DZD Wallet, P2P & QR, Dhamen Escrow & 58-Wilaya Storefronts',
-          badge: 'Live Today',
-        },
-        {
-          status: 'pending',
-          title: 'CIB, Edahabia & BaridiMob (Partner Activation Pending)',
-          badge: 'Integration ready — Partner activation underway',
-        },
-        {
-          status: 'soon',
-          title: 'Utility Bills & Telecom Recharge Modules',
-          badge: 'In preparation (Coming soon)',
-        },
-      ],
-      platformNoticeTitle: 'Platform Regulatory Disclosure',
-      platformNoticeText:
-        'Dinari is an Algerian financial technology and commerce platform offering DZD wallets, escrow workflows, and merchant storefronts. Dinari is not a bank, holds no banking license, and provides zero credit or interest.',
-    },
-    downloadSection: {
-      eyebrow: 'INSTANT ACCESS',
-      title: 'Start using Dinari in seconds',
-      subtitle: 'Open directly in any browser or install the signed Android APK.',
-      browserTitle: 'Web App (iPhone, Android & Desktop)',
-      browserBadge: 'No Install',
-      browserDesc: 'Launch app.dinari.dz immediately and pin it to your mobile home screen.',
-      browserCta: 'Launch Web App',
-      androidTitle: 'Dinari for Android (v1.0.0)',
-      androidBadge: 'Signed APK',
-      androidDesc: 'Download the signed Android release directly or scan the QR code from another device.',
-      androidCta: 'Download Android APK',
-      androidHelp: 'Enable “Install unknown apps” if prompted by Android.',
-      qrCaption: 'Scan on mobile',
-      qrAriaLabel: 'Dinari Android APK download QR code',
-      storesNote: 'Google Play Store & Apple App Store listings are in preparation.',
-    },
-    contactSection: {
-      title: 'Ready to onboard your store or have questions?',
-      subtitle: 'Leave your details and our Algiers team will get back to you promptly.',
-      nameLabel: 'Full name or Business name',
-      phoneLabel: 'Algerian phone number',
-      wilayaLabel: 'Wilaya (1–58)',
-      wilayaPlaceholder: 'Select your wilaya (01 to 58)',
-      messageLabel: 'How can we help? (optional)',
-      consentLabel: 'I consent for Dinari to process this inquiry and contact me directly.',
-      submitBtn: 'Submit request',
-      sendingBtn: 'Sending...',
-      successMsg: 'Thank you! Your request has been received by our Algiers team.',
-      validationMissing: 'Please enter your name, phone number, and wilaya.',
-      validationConsent: 'Please check the consent box so we can contact you.',
-      networkError: 'Network error. Please check your connection and try again.',
-      honeypotLabel: 'Company website',
-    },
-    faqSection: {
-      eyebrow: 'FAQ',
-      title: 'Frequently asked questions',
-      items: [
-        {
-          q: 'How does Dhamen protection prevent scams when shopping online?',
-          a: 'When you pay through Dhamen Protected Checkout, funds lock safely inside Dinari rather than going straight to the seller. Money releases only once you receive and inspect your parcel. If anything looks wrong, pause payout in one tap before confirming.',
-        },
-        {
-          q: 'Is opening a personal Dinari Wallet or starter store really free?',
-          a: 'Yes. Account creation is 0 DZD, and the Bidaya merchant plan carries zero monthly subscription fee (3.5% applies strictly on completed product sales, never on courier charges).',
-        },
-        {
-          q: 'Why does Dinari charge 0% commission on shipping fees?',
-          a: 'Delivery charges compensate your courier driver or carrier partner across the 58 wilayas, not our platform. Dinari computes commission strictly on merchandise value alone.',
-        },
-        {
-          q: 'Can I keep personal DZD transfers separate from my online store?',
-          a: 'Yes. One unified account manages a Dual Wallet setup separating personal P2P & QR activity from commercial storefront balances and payouts.',
-        },
-        {
-          q: 'Can sellers connect existing Yalidine or NoEst courier accounts?',
-          a: 'Yes. Connect your own carrier contract or route via pre-configured Home and Stopdesk delivery partners with live /track shipment lookup.',
-        },
-        {
-          q: 'Are CIB, Edahabia, and utility bill payments already live?',
-          a: 'CIB & Edahabia card integration is technically ready (never storing full 16-digit PAN or CVV2) and completing official activation with banking partners; utility bills are next in preparation. Dual Wallets, P2P/QR, Dhamen escrow, and 58-wilaya tracking are live today.',
-        },
-        {
-          q: 'Does Dinari operate as a bank or issue credit/interest?',
-          a: 'No. Dinari is an Algerian commerce and wallet software technology platform. It is not a bank, does not issue loans, and offers zero interest or credit.',
-        },
-      ],
-    },
-    footer: {
-      tagline: 'Protected digital wallets, Dhamen escrow checkout, and 58-wilaya storefronts built for Algeria.',
-      address: 'Dely Ibrahim, Algiers, Algeria',
-      colPlatformTitle: 'Platform',
-      colSolutionsTitle: 'Use Cases',
-      colAccessTitle: 'Access & Tools',
-      colCompanyTitle: 'Company & Legal',
-      legalNotice: 'Legal Notice',
-      privacy: 'Privacy Policy',
-      cookies: 'Manage Cookies',
-      copyright: 'Dinari Algeria. All rights reserved.',
-    },
-    legalModal: {
-      publisherLabel: 'Publisher',
-      publisherValue: 'Dinari Algeria — Dely Ibrahim, Algiers, Algeria.',
-      registrationLabel: 'Corporate & Legal Filings',
-      registrationValue:
-        'Published under Algerian law — official registration records (RC / NIF) communicated upon formal inquiry via contact@dinarimob.dz.',
-      contactLabel: 'Official Contact',
-      activityLabel: 'Scope & Status',
-      activityValue:
-        'Algerian digital wallet, escrow checkout workflows, and 58-wilaya storefront technology platform (not a licensed bank; offers no loans or interest).',
-      privacyDataLabel: 'Personal Data',
-      privacyDataValue:
-        'Information entered in contact or order-tracking forms is strictly used to answer inquiries or show shipment progress with explicit consent.',
-      privacyCookiesLabel: 'Cookies',
-      privacyCookiesValue:
-        'Only essential functional preferences are stored unless agreed otherwise. Zero third-party ad trackers are loaded.',
-    },
-    cookiesBanner: {
-      text: 'We use strictly essential storage needed for site preferences. No third-party advertising trackers are active.',
-      refuse: 'Refuse',
-      accept: 'Accept',
-    },
+export type SiteCopy = typeof fr
+
+const ar: SiteCopy = {
+  nav: {
+    how: 'كيف تعمل',
+    sellers: 'للبائعين',
+    wallet: 'المحفظة',
+    pricing: 'الأسعار',
+    security: 'الأمان',
+    track: 'تتبع طرد',
+    contact: 'اتصل بنا',
+    cta: 'افتح حساباً',
+    openMenu: 'فتح القائمة',
+    closeMenu: 'إغلاق القائمة',
   },
-  fr: {
-    nav: {
-      ariaLabel: 'Navigation principale',
-      method: 'Méthode',
-      workflow: 'Parcours',
-      pricing: 'Tarifs',
-      faq: 'FAQ',
-      track: 'Suivre un colis',
-      cta: 'Commencer',
-      openMenu: 'Ouvrir le menu',
-      closeMenu: 'Fermer le menu',
-    },
-    hero: {
-      badge: 'Pour acheteurs, créateurs et marques e-commerce • 58 wilayas',
-      titlePrefix: 'Achetez et vendez partout en Algérie. ',
-      titleHighlight: 'En toute confiance.',
-      subtitle:
-        'Dinari réunit portefeuilles DZD, vitrines en ligne et protection conditionnelle des paiements sur une seule plateforme.',
-      ctaPrimary: 'Commencer mes achats',
-      ctaSecondary: 'Lancer ma boutique',
-      microNote: 'Inscription 0 DA · Double Wallet Perso & Pro · 0 % commission sur la livraison',
-      metrics: [
-        { value: '58', label: 'Wilayas desservies (Domicile & Stopdesk)' },
-        { value: '0 DA', label: 'Inscription & commission sur livraison', highlight: true },
-        { value: '2 min', label: 'Pour lancer votre vitrine en ligne' },
-        { value: 'Dhamen', label: 'Protection conditionnelle jusqu’à réception validée' },
-      ],
-      capabilityPills: [
-        'Double Wallet Perso & Pro',
-        'Séquestre Conditionnel Dhamen',
-        'Transferts P2P & QR Instantanés',
-        'Yalidine & NoEst Compatibles',
-        'Activation CIB / Edahabia en cours',
-      ],
-      walletPersonalTab: 'Portefeuille Perso',
-      walletProTab: 'Espace Pro',
-      phoneBalanceLabel: 'Solde Personnel (DA)',
-      phoneBalanceVal: '12 450 DA',
-      phoneProBalanceLabel: 'Séquestre Marchand',
-      phoneProBalanceVal: '2 000 DA',
-      phoneQuickP2P: 'Envoi',
-      phoneQuickQR: 'QR Pay',
-      phoneQuickEscrow: 'Dhamen',
-      phoneNotifTitle: 'Commande #CMD-8421',
-      phoneNotifDesc: '2 000 DA bloqués en sécurité jusqu’à vérification à Béchar',
-      phoneProNotifTitle: 'Livrée #CMD-8421',
-      phoneProNotifDesc: 'Réception confirmée → +2 000 DA libérés (0 % sur livraison)',
-      phoneShieldPill: 'Protection Dhamen active • Zéro arnaque',
-      phoneFooterNetwork: '58 Wilayas',
-      phoneScreenTitle: 'Wallet Dinari',
-      phoneActionHeading: 'Choisir un service',
-      phoneCardsHeading: 'Cartes & commandes actives',
-      phoneActivityHeading: 'Activité récente',
-      phoneViewAll: 'Tout voir',
-      phoneCardPromoTag: '2 000 DA',
-      phoneCardPromoTitle: 'Dhamen',
-      phoneCardPromoSub: 'Achat Protégé',
-      phoneActivityDate: 'Aujourd’hui • Béchar',
-      phoneActivityAmountPersonal: '2 000 DA bloqués',
-      phoneActivityAmountPro: '+2 000 DA',
-    },
-    darkComparison: {
-      eyebrow: 'DM ANARCHIQUES VS. DINARI',
-      titleMuted: 'Les DM manuels font perdre des ventes.',
-      titleBright: 'Dinari structure chaque dinar.',
-      desc: 'Au lieu de copier des adresses en messages privés ou d’exiger des virements sans garantie, Dinari automatise vos commandes sur 58 wilayas et protège l’argent jusqu’à la livraison.',
-      cta: 'Suivre un colis en direct',
-      bar1Title: 'Commission prise sur les frais de livraison',
-      bar1LeftLabel: 'Dinari · 0 % (Jamais taxé)',
-      bar1RightLabel: '100 % réservé au transporteur',
-      bar2Title: 'Clarté des commandes & séquestre',
-      bar2LeftLabel: 'Formulaire structuré en 2 min',
-      bar2RightLabel: 'Finis les allers-retours en DM',
-      statNum: '58',
-      statLabel: 'Wilayas avec calcul automatique Domicile & Stopdesk',
-      footnote: 'Zéro chiffre inventé — la commission Dinari porte uniquement sur le prix produit.',
-    },
-    methodSection: {
-      eyebrow: 'ARCHITECTURE DE CONFIANCE',
-      title: 'Six garanties intégrées à chaque dinar',
-      subtitle: 'Des règles simples et vérifiables — zéro jargon technique, zéro coût caché.',
-      inDinariLabel: 'Dans Dinari :',
-      cards: [
-        {
-          num: '01',
-          badge: 'Séquestre',
-          title: 'Protection Conditionnelle Dhamen',
-          desc: 'L’argent reste bloqué sous garde Dinari et n’est libéré au vendeur qu’après confirmation du colis.',
-          highlight: 'Gelez le versement en 1 clic avant validation en cas de souci.',
-        },
-        {
-          num: '02',
-          badge: 'Séparation nette',
-          title: 'Double Wallet Perso & Pro',
-          desc: 'Séparez vos transferts quotidiens en DZD des encaissements commerciaux de votre boutique.',
-          highlight: 'Fonds clients comptabilisés à part des charges de l’entreprise.',
-        },
-        {
-          num: '03',
-          badge: '0 % livraison',
-          title: 'Frais transporteur jamais taxés',
-          desc: 'Les frais de livraison rémunèrent intégralement le livreur sur les 58 wilayas.',
-          highlight: 'Commission calculée exclusivement sur le prix de l’article.',
-        },
-        {
-          num: '04',
-          badge: 'QR & P2P',
-          title: 'Envois rapides sans erreur',
-          desc: 'Transférez par numéro de téléphone ou payez via QR code vérifié en quelques secondes.',
-          highlight: 'Identité du destinataire et montant contrôlés avant envoi.',
-        },
-        {
-          num: '05',
-          badge: '4 Thèmes',
-          title: 'Vitrine prête en 2 minutes',
-          desc: 'Transformez vos liens Instagram et TikTok en boutique structurée avec coupons et suivi.',
-          highlight: 'Branchez Yalidine/NoEst ou profitez du réseau configuré.',
-        },
-        {
-          num: '06',
-          badge: 'Transparence',
-          title: 'Rail CIB / Edahabia & Grand Livre',
-          desc: 'Intégration monétique conçue sans stockage du numéro complet à 16 chiffres ni CVV2.',
-          highlight: 'Activation bancaire en cours ; factures en préparation.',
-        },
-      ],
-    },
-    stepsSection: {
-      eyebrow: 'PARCOURS INTERACTIF',
-      title: 'Configurez une fois. Vendez et achetez sereinement.',
-      subtitle: 'Explorez un achat réel Béchar ← Alger étape par étape, ou prévisualisez le Wallet et les 4 thèmes de boutique.',
-      tabWalkthrough: 'Parcours Dhamen',
-      tabMobile: 'Wallet Mobile',
-      tabStudio: '4 Thèmes Vitrine',
-      exampleCaption: 'Parcours interactif — cliquez sur une étape ou utilisez les flèches',
-      channelPills: ['Liens directs', 'Paiement QR', 'Transferts P2P', 'Domicile & Stopdesk', 'Yalidine / NoEst'],
-      safetyPill: 'En cas de litige avant validation, les fonds restent bloqués',
-      steps: [
-        {
-          num: '01',
-          title: 'Commandez et sécurisez le montant',
-          desc: 'Choisissez l’article (ex. sac 2 000 DA) et la livraison vers Béchar. Le paiement reste protégé chez Dinari.',
-          pill: 'Argent protégé',
-        },
-        {
-          num: '02',
-          title: 'Expédition suivie sur 58 wilayas',
-          desc: 'Le vendeur expédie via son transporteur et chacun suit le trajet sur dinarimob.dz/track.',
-          pill: 'En acheminement',
-        },
-        {
-          num: '03',
-          title: 'Inspectez le colis à réception',
-          desc: 'Contrôlez la conformité puis validez. Une anomalie ? Geler le versement en 1 clic avant confirmation.',
-          pill: 'Contrôle acheteur',
-        },
-        {
-          num: '04',
-          title: 'Libération nette vers le Wallet Pro',
-          desc: 'Votre validation crédite immédiatement 2 000 DA nets dans l’espace Pro du vendeur (offre Ed Dhamen).',
-          pill: '+2 000 DA libérés',
-        },
-      ],
-    },
-    audiences: {
-      title: 'Pensé pour chaque acteur du commerce algérien',
-      subtitle: 'Que vous achetiez ponctuellement en ligne ou expédiez partout sur 58 wilayas.',
-      cards: [
-        {
-          eyebrow: 'POUR ACHETEURS',
-          hook: '« Je veux vérifier mon colis avant que le vendeur soit payé. »',
-          statValue: '100% Séquestre',
-          statLabel: 'Protection Dhamen jusqu’à confirmation',
-          attribution: 'Suivi instantané sur /track avec référence + téléphone',
-          cta: 'Voir les étapes',
-          href: '#workflow',
-        },
-        {
-          eyebrow: 'POUR VENDEURS RÉSEAUX SOCIAUX',
-          hook: '« Je perds des heures à répéter les tarifs de livraison en DM. »',
-          statValue: '2 Minutes',
-          statLabel: 'Lien boutique pro prêt pour IG, TikTok & WhatsApp',
-          attribution: '4 thèmes prêts, codes promo & relance paniers',
-          cta: 'Tester les thèmes',
-          href: '#workflow',
-        },
-        {
-          eyebrow: 'POUR MARQUES EN CROISSANCE',
-          hook: '« Les commissions pèsent sur ma marge quand mon volume augmente. »',
-          statValue: '0 % Commission',
-          statLabel: 'Sur vos ventes avec la formule Ed Dhamen',
-          attribution: 'Et 0 % à vie sur tous les frais de livraison',
-          cta: 'Simuler mon revenu',
-          href: '#pricing',
-        },
-      ],
-    },
-    beforeAfter: {
-      eyebrow: 'GAIN OPÉRATIONNEL',
-      title: 'Vente en DM vs. Vitrine Dinari',
-      subtitle: 'Visualisez ce qui change dès le premier jour.',
-      dmColTitle: 'Vente classique en DM',
-      dinariColTitle: 'Votre Vitrine Dinari',
-      rows: [
-        {
-          before: 'Copier-coller manuel nom, téléphone et commune',
-          after: 'Formulaire clair rempli par le client (58 wilayas)',
-        },
-        {
-          before: 'Répéter les frais de livraison toute la journée',
-          after: 'Tarif Domicile / Stopdesk affiché automatiquement',
-        },
-        {
-          before: 'Cahiers dispersés et risque cash sans garantie',
-          after: 'Historique infalsifiable & paiement protégé Dhamen',
-        },
-        {
-          before: 'Aucun lien adapté aux campagnes sponsorisées',
-          after: '4 thèmes boutique + pages produits prêtes',
-        },
-      ],
-      galleryTitle: '4 styles de vitrines inclus',
-      gallerySubtitle: 'Cliquez pour prévisualiser le rendu boutique :',
-      storefrontSlug: 'dinarimob.dz/s/votre-boutique',
-      orderCta: 'Commander en sécurité',
-      wilayaLabel: 'Livraison 58 wilayas — Tarif calculé',
-    },
-    pricingSection: {
-      eyebrow: 'OFFRE & SIMULATEUR',
-      title: 'Démarrez à 0 DA/mois. Gardez jusqu’à 100 % en grandissant.',
-      subtitle: 'Calculez votre revenu net — la livraison n’est jamais soumise à commission.',
-      simTitle: 'Simulateur de marge en direct',
-      presetsLabel: 'Exemples rapides :',
-      productPriceLabel: 'Prix du produit',
-      shippingFeeLabel: 'Frais de livraison (0 % taxe)',
-      choosePlanLabel: 'Choisir une formule',
-      clientPaysLabel: 'Total payé par le client',
-      deliveryPartLabel: 'Part livreur (jamais taxée)',
-      dinariFeeLabel: 'Commission Dinari',
-      inYourPocketLabel: 'Net dans votre Wallet Pro',
-      neverTaxedNote: 'Livraison 0 % taxée',
-      perMonth: '/ mois',
-      onSalesNote: 'sur le prix produit uniquement',
-      seeIncluded: 'Voir le détail',
-      hideIncluded: 'Masquer',
-      chooseOffer: 'Choisir cette offre',
-      guarantees: [
-        'Inscription 0 DA & formule gratuite Bidaya sans engagement',
-        '0 % de commission sur les frais de livraison',
-        'Double Wallet DZD séparant perso et boutique',
-        'Calcul automatique 58 wilayas Domicile & Stopdesk',
-        'Reçus et grand livre double-entrée infalsifiables',
-        'Compatibilité multi-transporteurs (Yalidine, NoEst…)',
-      ],
-      guaranteeBoxTitle: 'Garantie Zéro Commission Livraison',
-      guaranteeBoxDesc: 'Chaque dinar de livraison revient intégralement à votre transporteur.',
-      ctaNote: 'Web PWA (app.dinari.dz) & APK Android v1.0.0 signée disponibles dès aujourd’hui',
-    },
-    trackSection: {
-      title: 'Vous suivez une commande Dinari ?',
-      subtitle: 'Consultez la progression avec votre référence commande et votre numéro de téléphone.',
-      refPlaceholder: 'N° commande (ex. CMD-123456)',
-      phonePlaceholder: 'Téléphone (ex. 0550...)',
-      submitLabel: 'Vérifier le colis',
-    },
-    securitySection: {
-      eyebrow: 'SÉCURITÉ & TRANSPARENCE',
-      title: 'Garde-fous & état réel du déploiement',
-      subtitle: 'Distinction claire entre services actifs aujourd’hui et intégrations bancaires en cours.',
-      col1Title: 'Protection des fonds & données',
-      col1Points: [
-        {
-          title: 'Fonds clients séparés de l’entreprise',
-          desc: 'Soldes et achats protégés comptabilisés distinctement des charges Dinari.',
-        },
-        {
-          title: 'Zéro stockage de carte complète ni CVV2',
-          desc: 'Aucun stockage des 16 chiffres ni du code CVV2 sur nos serveurs.',
-        },
-        {
-          title: 'Vérification progressive (> 50 000 DA)',
-          desc: 'Contrôle d’identité au-delà des seuils pour bloquer les faux comptes.',
-        },
-        {
-          title: 'Gel litige & grand livre immuable',
-          desc: 'Tout litige gèle le transfert sur une piste d’audit infalsifiable.',
-        },
-      ],
-      col2Title: 'Disponibilité réelle aujourd’hui',
-      col2Items: [
-        {
-          status: 'ready',
-          title: 'Double Wallet DZD, P2P/QR, Séquestre Dhamen & Boutiques 58 wilayas',
-          badge: 'Disponible dès aujourd’hui',
-        },
-        {
-          status: 'pending',
-          title: 'Cartes CIB, Edahabia & BaridiMob (Activation partenaire en cours)',
-          badge: 'Intégration prête — Activation partenaires en cours',
-        },
-        {
-          status: 'soon',
-          title: 'Paiement de factures & services',
-          badge: 'En préparation (bientôt disponible)',
-        },
-      ],
-      platformNoticeTitle: 'Précision réglementaire',
-      platformNoticeText:
-        'Dinari est une plateforme technologique algérienne de portefeuille digital en DZD, séquestre et vitrines e-commerce. Dinari n’est ni une banque ni un établissement de crédit et n’offre ni prêt ni intérêts.',
-    },
-    downloadSection: {
-      eyebrow: 'ACCÈS DIRECT',
-      title: 'Utiliser Dinari maintenant',
-      subtitle: 'Depuis votre navigateur ou en téléchargeant l’APK Android signée.',
-      browserTitle: 'Application Web (iPhone, Android & PC)',
-      browserBadge: 'Sans installation',
-      browserDesc: 'Ouvrez app.dinari.dz instantanément et ajoutez-le sur votre écran d’accueil.',
-      browserCta: 'Ouvrir l’Application Web',
-      androidTitle: 'Application Android (v1.0.0)',
-      androidBadge: 'APK Signée',
-      androidDesc: 'Téléchargez le fichier Android officiel ou scannez ce QR code.',
-      androidCta: 'Télécharger l’APK Android',
-      androidHelp: 'Autorisez l’installation depuis cette source si Android vous le demande.',
-      qrCaption: 'Scanner sur mobile',
-      qrAriaLabel: 'QR code de téléchargement Dinari Android',
-      storesNote: 'Publication officielle sur Google Play et App Store en cours de préparation.',
-    },
-    contactSection: {
-      title: 'Besoin d’accompagnement pour votre boutique ?',
-      subtitle: 'Laissez vos coordonnées et notre équipe à Alger vous rappellera rapidement.',
-      nameLabel: 'Nom complet ou Boutique',
-      phoneLabel: 'Téléphone algérien',
-      wilayaLabel: 'Wilaya (1–58)',
-      wilayaPlaceholder: 'Choisissez votre wilaya (01 à 58)',
-      messageLabel: 'Votre message (facultatif)',
-      consentLabel: 'J’accepte que Dinari utilise ces informations pour me recontacter.',
-      submitBtn: 'Envoyer la demande',
-      sendingBtn: 'Envoi en cours...',
-      successMsg: 'Merci ! Votre demande a bien été transmise à notre équipe à Alger.',
-      validationMissing: 'Veuillez saisir votre nom, téléphone et wilaya.',
-      validationConsent: 'Veuillez cocher la case d’accord pour être recontacté.',
-      networkError: 'Erreur réseau, veuillez réessayer.',
-      honeypotLabel: 'Site web',
-    },
-    faqSection: {
-      eyebrow: 'FAQ',
-      title: 'Questions fréquentes',
-      items: [
-        {
-          q: 'Comment la protection Dhamen évite-t-elle les arnaques en ligne ?',
-          a: 'L’argent reste bloqué sous garde Dinari tant que vous n’avez pas vérifié et confirmé votre colis. En cas de non-conformité avant validation, vous gelez le paiement en 1 clic.',
-        },
-        {
-          q: 'L’inscription et la première boutique sont-elles gratuites ?',
-          a: 'Oui, l’ouverture de compte coûte 0 DA et l’offre Bidaya est à 0 DA/mois (3,5 % uniquement sur les ventes abouties, hors livraison).',
-        },
-        {
-          q: 'Pourquoi Dinari prend-il 0 % sur la livraison ?',
-          a: 'Les frais de transport rémunèrent le livreur. Dinari applique sa commission strictement sur le prix du produit.',
-        },
-        {
-          q: 'Puis-je séparer mon argent personnel de ma boutique ?',
-          a: 'Oui, grâce au Double Wallet Personnel & Pro inclus dans le même compte.',
-        },
-        {
-          q: 'Puis-je connecter mon compte Yalidine ou NoEst ?',
-          a: 'Oui, connectez vos propres contrats transporteurs ou utilisez le réseau Domicile & Stopdesk configuré.',
-        },
-        {
-          q: 'Les cartes CIB / Edahabia et factures sont-elles déjà actives ?',
-          a: 'L’intégration technique CIB/Edahabia (zéro stockage 16 chiffres / CVV2) est en cours d’activation avec nos partenaires bancaires ; les factures suivront. Wallet DZD, P2P/QR et séquestre Dhamen fonctionnent aujourd’hui.',
-        },
-        {
-          q: 'Dinari est-elle une banque ou offre-t-elle du crédit ?',
-          a: 'Non. Dinari est une plateforme technologique de portefeuille DZD et de e-commerce ; ni banque, ni prêt, ni intérêts.',
-        },
-      ],
-    },
-    footer: {
-      tagline: 'Portefeuilles digitaux DZD, séquestre Dhamen et vitrines connectées sur 58 wilayas.',
-      address: 'Dely Ibrahim, Alger, Algérie',
-      colPlatformTitle: 'Plateforme',
-      colSolutionsTitle: 'Usages',
-      colAccessTitle: 'Accès & Outils',
-      colCompanyTitle: 'Société & Légal',
-      legalNotice: 'Mentions légales',
-      privacy: 'Confidentialité',
-      cookies: 'Gérer mes cookies',
-      copyright: 'Dinari Algérie. Tous droits réservés.',
-    },
-    legalModal: {
-      publisherLabel: 'Éditeur',
-      publisherValue: 'Dinari Algérie — Dely Ibrahim, Alger, Algérie.',
-      registrationLabel: 'Identifiants légaux',
-      registrationValue:
-        'Édité conformément au droit algérien — informations d’immatriculation (RC / NIF) communiquées sur demande formelle via contact@dinarimob.dz.',
-      contactLabel: 'Contact officiel',
-      activityLabel: 'Activité & Statut',
-      activityValue:
-        'Plateforme technologique algérienne de portefeuille digital DZD, séquestre commercial et vitrines sur 58 wilayas (ni banque, ni crédit/intérêts).',
-      privacyDataLabel: 'Données personnelles',
-      privacyDataValue:
-        'Les données saisies servent uniquement au suivi de commande ou à vous recontacter avec votre accord explicite.',
-      privacyCookiesLabel: 'Cookies',
-      privacyCookiesValue: 'Aucun traceur publicitaire tiers n’est activé sans votre accord.',
-    },
-    cookiesBanner: {
-      text: 'Nous utilisons uniquement les cookies essentiels au bon fonctionnement du site. Aucun suivi publicitaire n’est activé.',
-      refuse: 'Refuser',
-      accept: 'Accepter',
-    },
+  footer: {
+    tagline: 'اشترِ. بِع. بكل ثقة.',
+    disclaimer: 'ديناري منصة تكنولوجية جزائرية. ليست بنكاً ولا مؤسسة قرض: لا قروض ولا فوائد.',
+    address: 'دالي إبراهيم، الجزائر العاصمة',
   },
-  ar: {
-    nav: {
-      ariaLabel: 'القائمة الرئيسية',
-      method: 'الآلية',
-      workflow: 'المسار',
-      pricing: 'الأسعار',
-      faq: 'الأسئلة الشائعة',
-      track: 'تتبّع طردك',
-      cta: 'ابدأ الآن',
-      openMenu: 'فتح القائمة',
-      closeMenu: 'إغلاق القائمة',
-    },
-    hero: {
-      badge: 'للمتسوقين وأصحاب المشاريع والعلامات عبر 58 ولاية',
-      titlePrefix: 'تسوّق وبِع عبر كامل الجزائر. ',
-      titleHighlight: 'بكل ثقة.',
-      subtitle:
-        'تجمع ديناري محافظ الدينار، المتاجر الإلكترونية، والحماية المشروطة للمدفوعات في منصة تجارية واحدة.',
-      ctaPrimary: 'ابدأ التسوق',
-      ctaSecondary: 'ابدأ البيع',
-      microNote: 'تسجيل مجاني 0 دج · محفظة شخصي وتجاري · 0% عمولة على التوصيل',
-      metrics: [
-        { value: '58', label: 'ولاية مغطاة بالتوصيل للمنزل والمكتب' },
-        { value: '0 دج', label: 'تكلفة التسجيل وعمولة التوصيل', highlight: true },
-        { value: '2 د', label: 'لإطلاق واجهة متجرك الاحترافية' },
-        { value: 'ضامن', label: 'حماية مشروطة للدفع حتى تأكيد استلام الطرد' },
-      ],
-      capabilityPills: [
-        'محفظة مزدوجة شخصي وتجاري',
-        'ضمان مشروط ضامن',
-        'تحويل فوري P2P و QR',
-        'ربط ياليدين ونويست جاهز',
-        'تفعيل CIB والذهبية قيد الإنجاز',
-      ],
-      walletPersonalTab: 'المحفظة الشخصية',
-      walletProTab: 'حساب التاجر',
-      phoneBalanceLabel: 'الرصيد الشخصي (دج)',
-      phoneBalanceVal: '12,450 دج',
-      phoneProBalanceLabel: 'ضمان طلب قيد التوصيل',
-      phoneProBalanceVal: '2,000 دج',
-      phoneQuickP2P: 'تحويل',
-      phoneQuickQR: 'دفع QR',
-      phoneQuickEscrow: 'ضامن',
-      phoneNotifTitle: 'طلب #CMD-8421',
-      phoneNotifDesc: '2,000 دج محجوزة بأمان حتى فحص الطرد في بشار',
-      phoneProNotifTitle: 'مُسلّم #CMD-8421',
-      phoneProNotifDesc: 'أكّد الزبون الاستلام ← تحرير +2,000 دج صافية',
-      phoneShieldPill: 'حماية ضامن مفعّلة • صفر احتيال',
-      phoneFooterNetwork: '58 ولاية',
-      phoneScreenTitle: 'محفظة ديناري',
-      phoneActionHeading: 'اختر خدمة',
-      phoneCardsHeading: 'البطاقات والطلبات المحمية',
-      phoneActivityHeading: 'آخر العمليات',
-      phoneViewAll: 'عرض الكل',
-      phoneCardPromoTag: '2,000 دج',
-      phoneCardPromoTitle: 'حماية ضامن',
-      phoneCardPromoSub: 'دفع محمي 100%',
-      phoneActivityDate: 'اليوم • بشار',
-      phoneActivityAmountPersonal: '2,000 دج محجوزة',
-      phoneActivityAmountPro: '+2,000 دج',
-    },
-    darkComparison: {
-      eyebrow: 'فوضى الرسائل مقابل التجارة المنظمة',
-      titleMuted: 'البيع العشوائي في الرسائل يضيّع الطلبات.',
-      titleBright: 'ديناري تنظّم كل دينار.',
-      desc: 'بدل نسخ العناوين يدوياً في الخاص أو مطالبة الزبون بتحويل مسبق دون ضمان، تؤتمت ديناري طلبات 58 ولاية وتحفظ المال حتى معاينة الطرد.',
-      cta: 'تتبّع طرداً حالياً',
-      bar1Title: 'العمولة المقتطعة من مصاريف التوصيل',
-      bar1LeftLabel: 'ديناري · 0% (معفى تماماً)',
-      bar1RightLabel: 'حصة الموزع محفوظة 100%',
-      bar2Title: 'وضوح الطلبات والضمان المشروط',
-      bar2LeftLabel: 'نموذج طلب منظم في دقيقتين',
-      bar2RightLabel: 'إنهاء تكرار الرسائل اليدوية',
-      statNum: '58',
-      statLabel: 'ولاية بتسعير تلقائي للتوصيل للمنزل والمكتب',
-      footnote: 'شفافية تامة — تحسب عمولة ديناري حصراً على سعر السلعة دون التوصيل.',
-    },
-    methodSection: {
-      eyebrow: 'بنية الثقة',
-      title: 'ست ضمانات مدمجة في كل عملية',
-      subtitle: 'قواعد واضحة ومباشرة لحماية أموالك — دون مصطلحات تقنية معقدة.',
-      inDinariLabel: 'في ديناري:',
-      cards: [
-        {
-          num: '01',
-          badge: 'حجز مشروط',
-          title: 'حماية ضامن للأموال',
-          desc: 'تبقى أموال المشتري محجوزة بأمان لدى ديناري ولا تحول للبائع إلا بعد تأكيد الاستلام.',
-          highlight: 'تجميد الدفع بنقرة واحدة قبل التأكيد عند وجود خلل.',
-        },
-        {
-          num: '02',
-          badge: 'فصل محاسبي',
-          title: 'محفظة مزدوجة: شخصي وتجاري',
-          desc: 'افصل رصيدك الشخصي وتحويلاتك اليومية عن مبيعات متجرك الإلكتروني في حساب واحد.',
-          highlight: 'فصل تام لأموال العملاء عن نفقات التشغيل.',
-        },
-        {
-          num: '03',
-          badge: '0% توصيل',
-          title: 'صفر عمولة على التوصيل',
-          desc: 'مصاريف الشحن من حق الموزع وشركات التوصيل عبر 58 ولاية وليست دخلاً للمنصة.',
-          highlight: 'العمولة تُحتسب حصراً على قيمة المنتج.',
-        },
-        {
-          num: '04',
-          badge: 'QR و P2P',
-          title: 'تحويلات فورية بدون أخطاء',
-          desc: 'أرسل لأقاربك أو ادفع للمتاجر برقم الهاتف أو مسح رمز QR في لحظات.',
-          highlight: 'تظهر هوية المستلم والمبلغ بوضوح قبل التأكيد.',
-        },
-        {
-          num: '05',
-          badge: '4 تصاميم',
-          title: 'متجرك جاهز في دقيقتين',
-          desc: 'استبدل رسائل إنستغرام وتيك توك بروابط شراء احترافية وكوبونات خصم.',
-          highlight: 'اربط ياليدين/نويست أو استعمل شبكة التوصيل المدمجة.',
-        },
-        {
-          num: '06',
-          badge: 'شفافية كاملة',
-          title: 'البطاقات البنكية والسجل الثابت',
-          desc: 'ربط تقني مصمم دون تخزين للأرقام الـ 16 أو رمز الأمان CVV2.',
-          highlight: 'التفعيل البنكي قيد الإنجاز، وتليها الفواتير.',
-        },
-      ],
-    },
-    stepsSection: {
-      eyebrow: 'المسار التفاعلي',
-      title: 'اضبط متجرك مرة. وبِع بأمان كل يوم.',
-      subtitle: 'تصفح مثال طلب واقعي بين بشار والجزائر العاصمة أو بدّل التبويبات لمعاينة المحفظة والقوالب.',
-      tabWalkthrough: 'مسار ضامن',
-      tabMobile: 'تطبيق المحفظة',
-      tabStudio: 'قوالب المتاجر',
-      exampleCaption: 'مسار تفاعلي — اختر أي خطوة أو استعمل الأسهم',
-      channelPills: ['روابط مباشرة', 'دفع QR', 'تحويل فوري P2P', 'توصيل للمنزل والمكتب', 'ياليدين / نويست'],
-      safetyPill: 'النزاعات المفتوحة تجمد صرف الأموال تلقائياً قبل التحويل',
-      steps: [
-        {
-          num: '01',
-          title: 'اطلب مع حفظ المبلغ في ضامن',
-          desc: 'اختر المنتج (مثلاً 2,000 دج) والتوصيل لبشار. يبقى المبلغ محفوظاً لدى ديناري.',
-          pill: 'مبلغ محمي',
-        },
-        {
-          num: '02',
-          title: 'شحن ومتابعة عبر 58 ولاية',
-          desc: 'يرسل التاجر الطرد ويتابع الطرفان المسار لحظة بلحظة عبر dinarimob.dz/track.',
-          pill: 'في الطريق',
-        },
-        {
-          num: '03',
-          title: 'افحص الطرد قبل تحرير المبلغ',
-          desc: 'تحقق من مطابقة الطلب عند التسليم. هل يوجد خلل؟ جمّد الصرف بنقرة قبل التأكيد.',
-          pill: 'معاينة المشتري',
-        },
-        {
-          num: '04',
-          title: 'تحويل فوري لحساب التاجر',
-          desc: 'يُحوّل صافي المبلغ فوراً لمحفظة التاجر (2,000 دج كاملة في باقة الضامن).',
-          pill: 'تحرير +2,000 دج',
-        },
-      ],
-    },
-    audiences: {
-      title: 'مصممة لكل أطراف التجارة في الجزائر',
-      subtitle: 'سواء كنت تتسوق أونلاين أو تشحن مئات الطرود يومياً عبر 58 ولاية.',
-      cards: [
-        {
-          eyebrow: 'للمتسوقين أونلاين',
-          hook: '«أريد التحقق من طلبي قبل أن يستلم البائع المال.»',
-          statValue: 'حماية 100%',
-          statLabel: 'حجز ضامن حتى تأكيد الاستلام الفعلي',
-          attribution: 'تتبع مباشر في /track برقم الطلب والهاتف',
-          cta: 'اكتشف الخطوات',
-          href: '#workflow',
-        },
-        {
-          eyebrow: 'لبائعي السوشيال ميديا',
-          hook: '«أضيّع ساعات في إعادة كتابة أسعار التوصيل بالرسائل.»',
-          statValue: 'دقيقتان فقط',
-          statLabel: 'رابط متجر جاهز لإنستغرام وتيك توك وواتساب',
-          attribution: 'يشمل 4 قوالب وأكواد خصم واسترجاع السلات',
-          cta: 'جرّب قوالب المتاجر',
-          href: '#workflow',
-        },
-        {
-          eyebrow: 'للعلامات التجارية',
-          hook: '«العمولات تنقص من هامش الربح مع تضاعف المبيعات.»',
-          statValue: '0% عمولة',
-          statLabel: 'صفر عمولة مبيعات في باقة الضامن غير المحدودة',
-          attribution: 'مع 0% دائماً على تكاليف التوصيل',
-          cta: 'احسب صافي ربحك',
-          href: '#pricing',
-        },
-      ],
-    },
-    beforeAfter: {
-      eyebrow: 'نقلة عملية',
-      title: 'البيع في الرسائل مقابل متجر ديناري',
-      subtitle: 'شاهد الفرق منذ الطلب الأول.',
-      dmColTitle: 'البيع التقليدي في الرسائل',
-      dinariColTitle: 'متجرك على ديناري',
-      rows: [
-        {
-          before: 'نسخ الهاتف والعنوان يدوياً لكل زبون',
-          after: 'استمارة 58 ولاية يملؤها الزبون بوضوح',
-        },
-        {
-          before: 'الرد طوال اليوم على سعر التوصيل',
-          after: 'حساب تلقائي لسعر المنزل أو المكتب Stopdesk',
-        },
-        {
-          before: 'دفاتر مشتتة ومخاطر الدفع غير المحمي',
-          after: 'سجل إيصالات ثابت وحماية ضامن مدمجة',
-        },
-        {
-          before: 'غياب رابط احترافي لحملات الإعلانات',
-          after: '4 قوالب متاجر + صفحات عروض جاهزة',
-        },
-      ],
-      galleryTitle: '4 قوالب متاجر جاهزة',
-      gallerySubtitle: 'انقر لمعاينة واجهة الطلب:',
-      storefrontSlug: 'dinarimob.dz/s/votre-boutique',
-      orderCta: 'تأكيد الطلب المحمي',
-      wilayaLabel: 'توصيل لـ 58 ولاية — تسعير تلقائي',
-    },
-    pricingSection: {
-      eyebrow: 'عروض واضحة ومحاكي أرباح',
-      title: 'ابدأ مجاناً بـ 0 دج. واحتفظ حتى 100% من مبيعاتك.',
-      subtitle: 'احسب أرباحك بدقة — مصاريف التوصيل معفاة تماماً من أي عمولة.',
-      simTitle: 'محاكي هامش الربح والضمان',
-      presetsLabel: 'أمثلة سريعة:',
-      productPriceLabel: 'سعر السلعة',
-      shippingFeeLabel: 'تكلفة التوصيل (0% عمولة)',
-      choosePlanLabel: 'اختر الباقة',
-      clientPaysLabel: 'المجموع المدفوع',
-      deliveryPartLabel: 'حصة الموزع (معفاة)',
-      dinariFeeLabel: 'عمولة ديناري',
-      inYourPocketLabel: 'صافي الربح في محفظة التاجر',
-      neverTaxedNote: 'التوصيل 0% عمولة',
-      perMonth: '/ شهرياً',
-      onSalesNote: 'على سعر المنتج فقط',
-      seeIncluded: 'عرض المميزات',
-      hideIncluded: 'إخفاء',
-      chooseOffer: 'ابدأ بهذه الباقة',
-      guarantees: [
-        'فتح حساب بـ 0 دج وباقة البداية بدون التزام شهري',
-        '0% عمولة تقتطع من تكاليف التوصيل إطلاقاً',
-        'محفظة مزدوجة تفصل بين الشخصي والتجاري',
-        'تسعير تلقائي عبر 58 ولاية للمنزل والمكتب',
-        'إيصالات وسجل قيود مالية ثابت',
-        'تكامل مرن مع ياليدين ونويست وغيرهما',
-      ],
-      guaranteeBoxTitle: 'ضمان 0% عمولة على الشحن',
-      guaranteeBoxDesc: 'كل دينار للتوصيل يذهب كاملاً لشركة النقل دون أي اقتطاع.',
-      ctaNote: 'تطبيق الويب (app.dinari.dz) وتطبيق أندرويد APK v1.0.0 متاحان اليوم',
-    },
-    trackSection: {
-      title: 'هل تنتظر طرداً عبر ديناري؟',
-      subtitle: 'تابع شحنتك برقم الطلب ورقم هاتفك مباشرة.',
-      refPlaceholder: 'رقم الطلب (مثال: CMD-123456)',
-      phonePlaceholder: 'رقم الهاتف (مثال: 0550...)',
-      submitLabel: 'تتبّع طلبي',
-    },
-    securitySection: {
-      eyebrow: 'الأمان والشفافية',
-      title: 'ضمانات الحماية والوضع الفعلي للخدمات',
-      subtitle: 'مصارحة كاملة بين الخدمات الفعالة اليوم والمسارات قيد التفعيل البنكي.',
-      col1Title: 'كيف نحمي أموالك وبياناتك',
-      col1Points: [
-        {
-          title: 'فصل أموال العملاء عن مصاريف الشركة',
-          desc: 'أرصدة المستخدمين والطلبات المحمية مستقلة محاسبياً عن نفقات المنصة.',
-        },
-        {
-          title: 'عدم تخزين الأرقام الـ 16 أو CVV2',
-          desc: 'لا يتم أبداً حفظ الرقم الكامل للبطاقة البنكية أو رمز الأمان.',
-        },
-        {
-          title: 'توثيق متدرج (+50,000 دج)',
-          desc: 'فحص الهوية فوق العتبات القانونية لمنع الحسابات الوهمية.',
-        },
-        {
-          title: 'تجميد فوري وسجل ثابت',
-          desc: 'النزاع يوقف السحب فوراً بسجل لا يمكن تعديله.',
-        },
-      ],
-      col2Title: 'حالة الوسائل والخدمات اليوم',
-      col2Items: [
-        {
-          status: 'ready',
-          title: 'المحفظة المزدوجة DZD، P2P/QR، ضامن ومتاجر 58 ولاية',
-          badge: 'متاح اليوم',
-        },
-        {
-          status: 'pending',
-          title: 'البطاقات البنكية CIB والذهبية وبريدي موب',
-          badge: 'الربط التقني جاهز — قيد التفعيل الرسمي',
-        },
-        {
-          status: 'soon',
-          title: 'دفع الفواتير وتعبئة الرصيد',
-          badge: 'قيد التحضير (قريباً)',
-        },
-      ],
-      platformNoticeTitle: 'توضيح تنظيمي مهم',
-      platformNoticeText:
-        'ديناري منصة تكنولوجية جزائرية للمحافظ الرقمية بالدينار، الضمان المشروط والمتاجر الإلكترونية. وليست بنكاً ولا تقدم أي قروض أو فوائد.',
-    },
-    downloadSection: {
-      eyebrow: 'وصول فوري',
-      title: 'ابدأ استخدام ديناري الآن',
-      subtitle: 'مباشرة من متصفحك أو عبر تطبيق الأندرويد الموقّع.',
-      browserTitle: 'تطبيق الويب (آيفون، أندرويد وحاسوب)',
-      browserBadge: 'بدون تثبيت',
-      browserDesc: 'افتح app.dinari.dz مباشرة وأضفه إلى شاشتك الرئيسية في ثوانٍ.',
-      browserCta: 'فتح تطبيق الويب',
-      androidTitle: 'تطبيق أندرويد (v1.0.0)',
-      androidBadge: 'APK موقّع',
-      androidDesc: 'حمّل ملف التطبيق الرسمي أو امسح رمز QR عبر الهاتف.',
-      androidCta: 'تحميل تطبيق Android',
-      androidHelp: 'اسمح بالتثبيت من هذا المصدر إذا طلب منك النظام ذلك.',
-      qrCaption: 'امسح بالهاتف',
-      qrAriaLabel: 'رمز QR لتحميل تطبيق ديناري للأندرويد',
-      storesNote: 'الإطلاق الرسمي على Google Play و App Store قيد التحضير.',
-    },
-    contactSection: {
-      title: 'هل تحتاج مرافقة لإطلاق متجرك؟',
-      subtitle: 'اترك بياناتك وسيتواصل معك فريقنا في الجزائر العاصمة في أقرب وقت.',
-      nameLabel: 'الاسم الكامل أو اسم المتجر',
-      phoneLabel: 'رقم الهاتف الجزائري',
-      wilayaLabel: 'الولاية (1–58)',
-      wilayaPlaceholder: 'اختر ولايتك (من 01 إلى 58)',
-      messageLabel: 'كيف يمكننا مساعدتك؟ (اختياري)',
-      consentLabel: 'أوافق على تواصل فريق ديناري معي بخصوص هذا الطلب.',
-      submitBtn: 'إرسال الطلب',
-      sendingBtn: 'جارٍ الإرسال...',
-      successMsg: 'شكراً لك! تم استلام طلبك بنجاح.',
-      validationMissing: 'يرجى إدخال الاسم ورقم الهاتف واختيار الولاية.',
-      validationConsent: 'يرجى تأكيد الموافقة على إعادة التواصل معك.',
-      networkError: 'خطأ في الاتصال، يرجى المحاولة مجدداً.',
-      honeypotLabel: 'الموقع الإلكتروني',
-    },
-    faqSection: {
-      eyebrow: 'الأسئلة الشائعة',
-      title: 'إجابات واضحة ومباشرة',
-      items: [
-        {
-          q: 'كيف تحميني خدمة ضامن عند الشراء عبر الإنترنت؟',
-          a: 'تبقى الأموال محجوزة بأمان لدى ديناري حتى تستلم الطرد وتفحصه. إذا كان غير مطابق قبل التأكيد، يمكنك تجميد الصرف بنقرة واحدة.',
-        },
-        {
-          q: 'هل فتح حساب شخصي أو أول متجر مجاني فعلاً؟',
-          a: 'نعم، فتح الحساب بـ 0 دج وباقة البداية بدون اشتراك شهري (3.5% فقط على المبيعات المكتملة خارج التوصيل).',
-        },
-        {
-          q: 'لماذا لا تقتطع ديناري عمولة على التوصيل؟',
-          a: 'تكاليف الشحن تعود لشركات التوصيل. تُحسب عمولة ديناري حصراً على قيمة المنتج.',
-        },
-        {
-          q: 'هل يمكنني الفصل بين رصيدي الشخصي وحساب متجري؟',
-          a: 'نعم، عبر المحفظة المزدوجة المدمجة في حسابك.',
-        },
-        {
-          q: 'هل أستطيع ربط ياليدين أو نويست؟',
-          a: 'نعم، يمكنك ربط عقدك الخاص أو استخدام شبكة التوصيل للمنزل والمكتب عبر 58 ولاية.',
-        },
-        {
-          q: 'هل البطاقات البنكية والفواتير مفعلة الآن؟',
-          a: 'الربط التقني لـ CIB والذهبية جاهز (دون تخزين الأرقام الـ 16 أو CVV2) وفي مرحلة التفعيل البنكي الرسمي، والفواتير قيد الإعداد.',
-        },
-        {
-          q: 'هل ديناري بنك أم تقدم قروضاً؟',
-          a: 'لا، ديناري منصة تكنولوجية جزائرية وليست بنكاً ولا تقدم أي قروض أو فوائد.',
-        },
-      ],
-    },
-    footer: {
-      tagline: 'محافظ رقمية بالدينار، حماية ضامن ومتاجر إلكترونية عبر 58 ولاية.',
-      address: 'دالي إبراهيم، الجزائر العاصمة، الجزائر',
-      colPlatformTitle: 'المنصة',
-      colSolutionsTitle: 'الاستخدامات',
-      colAccessTitle: 'الوصول والأدوات',
-      colCompanyTitle: 'الشركة والقانون',
-      legalNotice: 'إشعار قانوني',
-      privacy: 'سياسة الخصوصية',
-      cookies: 'إدارة ملفات الارتباط',
-      copyright: 'ديناري الجزائر. جميع الحقوق محفوظة.',
-    },
-    legalModal: {
-      publisherLabel: 'الناشر',
-      publisherValue: 'ديناري الجزائر — دالي إبراهيم، الجزائر العاصمة، الجزائر.',
-      registrationLabel: 'البيانات القانونية',
-      registrationValue:
-        'منصة تعمل وفق القانون الجزائري — تُقدم بيانات السجل التجاري والرقم الجبائي (RC / NIF) عند الطلب الرسمي عبر contact@dinarimob.dz.',
-      contactLabel: 'التواصل الرسمي',
-      activityLabel: 'النشاط والصفة',
-      activityValue:
-        'منصة تكنولوجية جزائرية للمحافظ الرقمية بالدينار ومعاملات الضمان المشروط والمتاجر عبر 58 ولاية (ليست بنكاً ولا تقدم قروضاً أو فوائد).',
-      privacyDataLabel: 'البيانات الشخصية',
-      privacyDataValue:
-        'تُستخدم البيانات المدخلة فقط للرد على استفساراتك أو تتبع طلباتك بموافقتك الصريحة.',
-      privacyCookiesLabel: 'ملفات الارتباط',
-      privacyCookiesValue: 'لا يتم تفعيل أي تتبع إعلاني لطرف ثالث دون موافقتك.',
-    },
-    cookiesBanner: {
-      text: 'نستخدم فقط ملفات تخزين ضرورية لتفضيلات الموقع. لا يتم تفعيل أي تتبع إعلاني.',
-      refuse: 'رفض',
-      accept: 'قبول',
-    },
+  home: {
+    title: 'يقبض البائع ماله عندما يصلك طردك.',
+    subtitle: 'تحتفظ ديناري بمبلغ الطلب بين المشتري والبائع، ولا تحوّله إلا بعد الاستلام. لا داعي للثقة العمياء بعد اليوم.',
+    ctaBuy: 'شاهد كيف تحميك',
+    ctaSell: 'أنا أبيع على الإنترنت',
+    note: 'بالدينار، مع التوصيل إلى 58 ولاية.',
+  },
+  flow: {
+    label: 'تابع طلباً بقيمة 2000 دج',
+    buyer: 'المشتري',
+    vault: 'محفوظ لدى ديناري',
+    seller: 'البائع',
+    amount: '2000 دج',
+    stages: [
+      { tab: 'الطلب', title: 'المشتري يدفع، والبائع لم يقبض بعد.', desc: 'المبلغ محجوز لدى ديناري. يرى البائع أن الطلب مموَّل فيرسله مطمئناً.' },
+      { tab: 'التوصيل', title: 'الطرد في الطريق، والمال لا يتحرك.', desc: 'المشتري والبائع يتابعان الطرد نفسه برقم الطلب.' },
+      { tab: 'كل شيء سليم', title: 'تأكد الاستلام: يقبض البائع.', desc: 'يصل المبلغ إلى محفظته التجارية بعد خصم عمولة باقته. وإذا لم يُفتح أي اعتراض، يتم التحويل أيضاً عند انتهاء المهلة.' },
+      { tab: 'مشكلة', title: 'تعترض قبل التأكيد: يُجمَّد التحويل.', desc: 'يبقى المال لدى ديناري أثناء دراسة الملف، ولا يذهب إلى البائع خلال ذلك.' },
+    ],
+  },
+  problem: {
+    title: 'الشراء عبر الإنترنت في الجزائر كثيراً ما يعني: من يثق أولاً؟',
+    intro: 'على إنستغرام أو فيسبوك أو تيك توك، على أحد الطرفين أن يخاطر. ديناري ترفع المخاطرة عن الاثنين.',
+    buyerTitle: 'من جهة المشتري',
+    sellerTitle: 'من جهة البائع',
+    withLabel: 'مع ديناري',
+    buyer: [
+      { pain: '«إن دفعت مسبقاً، هل سأستلم شيئاً؟»', fix: 'يبقى مالك محفوظاً حتى استلام الطرد.' },
+      { pain: '«وماذا لو لم تطابق السلعة الصورة؟»', fix: 'تعاين، ثم تؤكد أو تعترض.' },
+      { pain: '«أين طلبي؟ البائع لم يعد يرد.»', fix: 'تتابعه برقم الطلب ورقم هاتفك.' },
+    ],
+    seller: [
+      { pain: '«الزبون يرفض الطرد وأنا أدفع الذهاب والإياب.»', fix: 'الطلب المحمي مموَّل قبل الإرسال: الزبون ملتزم.' },
+      { pain: '«أقضي أمسياتي أطلب الاسم والبلدية والهاتف في الرسائل.»', fix: 'الزبون يملأ استمارة الطلب بنفسه.' },
+      { pain: '«أعيد ذكر سعر التوصيل في كل رسالة.»', fix: 'يظهر سعر التوصيل للمنزل أو للمكتب حسب الولاية.' },
+    ],
+  },
+  value: {
+    title: 'حساب واحد للدفع والبيع والتتبع.',
+    items: [
+      { title: 'ضامن، الحماية', desc: 'يُحفظ الدفع حتى الاستلام. هذا جوهر ديناري.', href: '/dhamen', link: 'افهم الحماية' },
+      { title: 'محفظة بالدينار', desc: 'أرسل واستقبل برقم الهاتف أو رمز QR. المال الشخصي منفصل عن المبيعات.', href: '/wallet', link: 'اكتشف المحفظة' },
+      { title: 'المتجر', desc: 'رابط تضعه في البايو: منتجاتك والطلب والتوصيل في مكان واحد.', href: '/sellers', link: 'للبائعين' },
+    ],
+    shotAlt: 'الشاشة الرئيسية لتطبيق ديناري: الرصيد، طرد في الطريق مع حجز نشط، والخدمات',
+    shotCaption: 'التطبيق ببيانات توضيحية. بعض الخدمات الظاهرة، كالفواتير، ستتوفر قريباً.',
+  },
+  sellerTeaser: {
+    title: 'تبيع عبر الرسائل؟ انتقل إلى رابط.',
+    desc: 'ابدأ دون اشتراك. العمولة على سعر المنتج فقط، ولا تشمل التوصيل أبداً.',
+    cta: 'شاهد ما الذي يتغير',
+    priceCta: 'احسب ربحي',
+  },
+  status: {
+    title: 'ما يمكنك استعماله اليوم',
+    live: 'متاح',
+    pending: 'قيد التفعيل',
+    soon: 'قريباً',
+    liveItems: ['محفظة بالدينار، تحويلات و QR', 'حماية ضامن', 'متاجر وتوصيل إلى 58 ولاية', 'تتبع الطرود'],
+    pendingItems: ['بطاقات CIB والذهبية', 'بريدي موب'],
+    soonItems: ['دفع الفواتير', 'تعبئة الهاتف', 'Google Play و App Store'],
+  },
+  faq: {
+    title: 'أسئلة تُطرح علينا',
+    items: [
+      { q: 'متى يقبض البائع المال؟', a: 'عندما تؤكد الاستلام، أو عند انتهاء المهلة إذا لم يُفتح اعتراض. قبل ذلك يبقى المبلغ محفوظاً.' },
+      { q: 'ماذا أفعل إذا كان في الطرد مشكلة؟', a: 'لا تؤكد. افتح اعتراضاً موثقاً، فيُجمَّد التحويل أثناء دراسته.' },
+      { q: 'هل الخدمة مجانية؟', a: 'فتح الحساب بـ 0 دج. باقة «بداية» للبائعين دون اشتراك: 3.5% من سعر المنتجات المباعة و0% على التوصيل.' },
+      { q: 'هل يمكنني الاحتفاظ بحسابي لدى شركة التوصيل؟', a: 'نعم. يمكنك ربط عقدك مع ياليدين أو نويست، أو استعمال شركاء التوصيل المهيئين.' },
+      { q: 'هل يمكن الدفع ببطاقة CIB أو الذهبية؟', a: 'ليس بعد. الربط جاهز وينتظر تفعيل الشركاء البنكيين.' },
+      { q: 'هل ديناري بنك؟', a: 'لا. ديناري منصة تكنولوجية للتجارة والمحفظة. لا قروض ولا فوائد.' },
+    ],
+  },
+  final: {
+    title: 'اشترِ. بِع. بكل ثقة.',
+    desc: 'اترك لنا معلوماتك، وفريقنا في الجزائر العاصمة يرافقك للانطلاق.',
+    primary: 'افتح حساباً',
+    secondary: 'تتبع طرد',
+  },
+  dhamen: {
+    title: 'ضامن: مالك ينتظر الطرد.',
+    subtitle: 'حماية مشروطة: لا يُحوَّل الدفع إلى البائع إلا عند استيفاء شروط الطلب.',
+    stepsTitle: 'ما تفعله خطوة بخطوة',
+    steps: [
+      { title: 'تطلب', desc: 'اختر السلعة والتوصيل للمنزل أو للمكتب. يُحجز المبلغ ويُربط برقم الطرد.' },
+      { title: 'تتابع', desc: 'أدخل رقم الطلب ورقم هاتفك لمعرفة حالة التوصيل.' },
+      { title: 'تعاين', desc: 'عند الاستلام، تأكد من مطابقة السلعة.' },
+      { title: 'تقرر', desc: 'أكّد ليقبض البائع، أو اعترض خلال المهلة لتجميد التحويل. إن لم تقم بشيء، يتم التحويل عند انتهاء المهلة.' },
+    ],
+    warnTitle: 'قاعدة لا تنساها',
+    warn: 'لا تؤكد الاستلام أبداً قبل أن يكون الطرد بين يديك وتكون قد عاينته.',
+  },
+  sellers: {
+    title: 'رسائل أقل، وطلبات أضمن.',
+    subtitle: 'تمنحك ديناري متجراً واستمارة طلب وتوصيلاً ودفعاً محمياً خلف رابط واحد.',
+    cta: 'افتح متجري',
+    beforeTitle: 'عبر الرسائل اليوم',
+    afterTitle: 'مع متجرك على ديناري',
+    rows: [
+      { before: 'تطلب الاسم والهاتف والبلدية رسالة برسالة.', after: 'الزبون يملأ استمارة واضحة لكل الولايات.' },
+      { before: 'تعيد ذكر تكلفة التوصيل طوال اليوم.', after: 'تظهر التكلفة تلقائياً.' },
+      { before: 'الطلبات مبعثرة بين الدفاتر والمحادثات.', after: 'لكل طلب رقم وتتبع ووصل.' },
+      { before: 'ترسل دون أن تعرف إن كان الزبون سيدفع.', after: 'الطلب المحمي مموَّل قبل الإرسال.' },
+      { before: 'إعلاناتك تقود إلى صندوق الرسائل.', after: 'تقود إلى صفحة منتجك.' },
+    ],
+    galleryTitle: 'اختر شكل متجرك',
+    gallerySubtitle: 'أربعة أنماط مدرجة. اضغط على أحدها لمعاينته.',
+    storefrontSlug: 'dinarimob.dz/s/votre-boutique',
+    orderCta: 'اطلب بأمان',
+    deliveryLabel: 'توصيل إلى 58 ولاية بسعر محسوب',
+  },
+  wallet: {
+    title: 'دنانيرك بين أصابعك.',
+    subtitle: 'حساب لمالك الشخصي ولمبيعاتك، دون خلط بينهما.',
+    items: [
+      { title: 'أرسل واستقبل', desc: 'برقم الهاتف أو رمز QR. يظهر المستلم والمبلغ قبل التأكيد.' },
+      { title: 'رصيدان منفصلان', desc: 'شخصي لمصاريفك، وتجاري لمداخيل متجرك.' },
+      { title: 'طلباتك أمامك', desc: 'الطرد القادم والمال المحفوظ يظهران في الشاشة الرئيسية.' },
+      { title: 'فتح الحساب بـ 0 دج', desc: 'فوق 50,000 دج يُطلب التحقق من الهوية.' },
+    ],
+    cta: 'افتح حساباً',
+  },
+  pricing: {
+    title: 'لا تدفع إلا على ما تبيع.',
+    subtitle: 'العمولة على سعر المنتج. تكلفة التوصيل تذهب إلى شركة التوصيل دون أي اقتطاع.',
+    perMonth: 'دج شهرياً',
+    free: 'دون اشتراك',
+    commission: 'عمولة',
+    simTitle: 'أي باقة أقل تكلفة لك؟',
+    price: 'متوسط سعر المنتج',
+    shipping: 'تكلفة التوصيل لكل طلب',
+    sales: 'المبيعات في الشهر',
+    perOrder: 'في الطلب الواحد',
+    buyerPays: 'يدفع الزبون',
+    carrier: 'تأخذ شركة التوصيل',
+    fee: 'عمولة ديناري',
+    you: 'تستلم أنت',
+    monthly: 'تكلفة ديناري شهرياً مع الاشتراك',
+    best: 'الأقل تكلفة لك',
+    currency: 'دج',
+  },
+  security: {
+    title: 'كيف نتعامل مع مالك وبياناتك',
+    subtitle: 'قواعد واضحة، وقائمة بما لم يُفعَّل بعد.',
+    points: [
+      { title: 'أموالك منفصلة', desc: 'تُحسب الأرصدة والمبالغ المحفوظة بمعزل عن مصاريف الشركة.' },
+      { title: 'لا رقم بطاقة كاملاً', desc: 'لا تُخزَّن الأرقام الـ16 ولا رمز CVV2.' },
+      { title: 'التحقق من الهوية', desc: 'فوق 50,000 دج يحدّ التحقق من الحسابات المزيفة.' },
+      { title: 'أثر لكل عملية', desc: 'الاعتراض يجمّد التحويل ويُحفظ سجل المعاملات.' },
+    ],
+  },
+  contact: {
+    title: 'ابدأ مع فريقنا.',
+    subtitle: 'مشترياً كنت أو بائعاً، اترك معلوماتك ونعاود الاتصال بك.',
+    nameLabel: 'الاسم أو اسم المتجر',
+    phoneLabel: 'رقم هاتف جزائري',
+    wilayaLabel: 'الولاية',
+    wilayaPlaceholder: 'اختر ولايتك',
+    messageLabel: 'رسالتك (اختياري)',
+    consentLabel: 'أوافق على استعمال ديناري لهذه المعلومات للاتصال بي.',
+    submitBtn: 'أرسل الطلب',
+    sendingBtn: 'جارٍ الإرسال…',
+    successMsg: 'تم إرسال طلبك. سيتصل بك فريقنا في الجزائر العاصمة.',
+    validationMissing: 'أدخل الاسم ورقم الهاتف والولاية.',
+    validationConsent: 'ضع علامة الموافقة ليتم الاتصال بك.',
+    networkError: 'لم يُرسل الطلب. تحقق من الاتصال وأعد المحاولة.',
+    honeypotLabel: 'الموقع',
   },
 }
+
+const en: SiteCopy = {
+  nav: {
+    how: 'How it works',
+    sellers: 'Sell',
+    wallet: 'Wallet',
+    pricing: 'Pricing',
+    security: 'Security',
+    track: 'Track a parcel',
+    contact: 'Contact',
+    cta: 'Open an account',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+  },
+  footer: {
+    tagline: 'Buy. Sell. With confidence.',
+    disclaimer: 'Dinari is an Algerian technology platform. It is not a bank or a lender: no loans, no interest.',
+    address: 'Dely Ibrahim, Algiers',
+  },
+  home: {
+    title: 'The seller gets paid once you have your parcel.',
+    subtitle: 'Dinari holds the order money between buyer and seller and releases it after delivery. Nobody has to trust blindly.',
+    ctaBuy: 'See how it protects you',
+    ctaSell: 'I sell online',
+    note: 'In Algerian dinars, with delivery to all 58 wilayas.',
+  },
+  flow: {
+    label: 'Follow a 2,000 DZD order',
+    buyer: 'Buyer',
+    vault: 'Held by Dinari',
+    seller: 'Seller',
+    amount: '2,000 DZD',
+    stages: [
+      { tab: 'Order', title: 'The buyer pays. The seller has nothing yet.', desc: 'The 2,000 DZD is locked at Dinari. The seller sees the order is funded and can ship without worry.' },
+      { tab: 'Delivery', title: 'The parcel moves. The money does not.', desc: 'Buyer and seller follow the same parcel with its reference.' },
+      { tab: 'All good', title: 'Receipt confirmed: the seller is paid.', desc: 'The money reaches their business wallet, minus their plan’s commission. With no dispute, it is also released when the set period ends.' },
+      { tab: 'Problem', title: 'Dispute before confirming and the payout freezes.', desc: 'The money stays with Dinari while the case is reviewed. It does not reach the seller in the meantime.' },
+    ],
+  },
+  problem: {
+    title: 'Buying online in Algeria often comes down to who trusts first.',
+    intro: 'On Instagram, Facebook or TikTok, one side has to take the risk. Dinari takes it away from both.',
+    buyerTitle: 'For the buyer',
+    sellerTitle: 'For the seller',
+    withLabel: 'With Dinari',
+    buyer: [
+      { pain: '“If I pay upfront, will I get anything?”', fix: 'Your money is held until the parcel arrives.' },
+      { pain: '“What if it doesn’t match the photo?”', fix: 'You check it, then confirm or dispute.' },
+      { pain: '“Where is my order? The seller stopped answering.”', fix: 'You track it with its reference and your phone number.' },
+    ],
+    seller: [
+      { pain: '“The customer refuses the parcel and I pay both ways.”', fix: 'A protected order is funded before you ship: the customer has committed.' },
+      { pain: '“My evenings go into collecting names and addresses by DM.”', fix: 'Customers fill in the order form themselves.' },
+      { pain: '“I repeat the delivery price in every chat.”', fix: 'Home or pickup-point rates show automatically by wilaya.' },
+    ],
+  },
+  value: {
+    title: 'One account to pay, sell and track.',
+    items: [
+      { title: 'Dhamen protection', desc: 'Payment is held until delivery. It is the heart of Dinari.', href: '/dhamen', link: 'Understand the protection' },
+      { title: 'A dinar wallet', desc: 'Send and receive by phone number or QR code. Personal money and sales stay apart.', href: '/wallet', link: 'Explore the wallet' },
+      { title: 'Your store', desc: 'One link for your bio: products, ordering and delivery together.', href: '/sellers', link: 'See it for sellers' },
+    ],
+    shotAlt: 'Dinari app home screen: balance, a parcel on its way with escrow active, and services',
+    shotCaption: 'The app, with sample data. Some services shown, such as bill payment, are coming soon.',
+  },
+  sellerTeaser: {
+    title: 'Selling in DMs? Switch to a link.',
+    desc: 'Start with no subscription. Commission applies to the product price only, never to delivery.',
+    cta: 'See what changes',
+    priceCta: 'Work out my earnings',
+  },
+  status: {
+    title: 'What you can use today',
+    live: 'Available',
+    pending: 'Being activated',
+    soon: 'Coming soon',
+    liveItems: ['Dinar wallet, transfers and QR', 'Dhamen protection', 'Stores and 58-wilaya delivery', 'Parcel tracking'],
+    pendingItems: ['CIB and Edahabia cards', 'BaridiMob'],
+    soonItems: ['Bill payment', 'Mobile top-up', 'Google Play and App Store'],
+  },
+  faq: {
+    title: 'Questions people ask',
+    items: [
+      { q: 'When does the seller get the money?', a: 'When you confirm receipt, or when the set period ends with no dispute open. Until then the amount stays held.' },
+      { q: 'What if something is wrong with the parcel?', a: 'Do not confirm. Open a documented dispute and the payout is frozen during review.' },
+      { q: 'Is it free?', a: 'Opening an account costs 0 DZD. The Bidaya seller plan has no subscription: 3.5% of product sales, 0% on delivery.' },
+      { q: 'Can I keep my courier account?', a: 'Yes. Connect your Yalidine or NoEst contract, or use the delivery partners already set up.' },
+      { q: 'Can I pay by CIB or Edahabia?', a: 'Not yet. The integration is ready and awaits activation by banking partners.' },
+      { q: 'Is Dinari a bank?', a: 'No. Dinari is a commerce and wallet technology platform. No credit, no interest.' },
+    ],
+  },
+  final: {
+    title: 'Buy. Sell. With confidence.',
+    desc: 'Leave your details and our Algiers team will help you get started.',
+    primary: 'Open an account',
+    secondary: 'Track a parcel',
+  },
+  dhamen: {
+    title: 'Dhamen: your money waits for the parcel.',
+    subtitle: 'Conditional protection: the seller is only paid once the order’s conditions are met.',
+    stepsTitle: 'What you do, step by step',
+    steps: [
+      { title: 'You order', desc: 'Pick the item and home or pickup-point delivery. The amount is locked and tied to the parcel reference.' },
+      { title: 'You track', desc: 'Enter the reference and your phone number to see where the delivery is.' },
+      { title: 'You check', desc: 'On arrival, make sure the item is as described.' },
+      { title: 'You decide', desc: 'Confirm to pay the seller, or dispute within the period to freeze the payout. If you do nothing, it is released when the period ends.' },
+    ],
+    warnTitle: 'One habit to keep',
+    warn: 'Never confirm receipt before the parcel is in your hands and checked.',
+  },
+  sellers: {
+    title: 'Fewer messages to handle, safer orders.',
+    subtitle: 'Dinari gives you a store, an order form, delivery and protected payment behind one link.',
+    cta: 'Open my store',
+    beforeTitle: 'In DMs today',
+    afterTitle: 'With your Dinari store',
+    rows: [
+      { before: 'You ask for name, phone and commune message by message.', after: 'Customers fill in one clear form, for all 58 wilayas.' },
+      { before: 'You repeat delivery fees all day.', after: 'The rate shows automatically.' },
+      { before: 'Orders are scattered across notebooks and chats.', after: 'Each order has a reference, tracking and a receipt.' },
+      { before: 'You ship without knowing the customer will pay.', after: 'A protected order is funded before you ship.' },
+      { before: 'Your ads lead to an inbox.', after: 'They lead to your product page.' },
+    ],
+    galleryTitle: 'Choose your store’s look',
+    gallerySubtitle: 'Four styles included. Tap one to preview it.',
+    storefrontSlug: 'dinarimob.dz/s/your-brand',
+    orderCta: 'Order securely',
+    deliveryLabel: '58-wilaya delivery, rate calculated',
+  },
+  wallet: {
+    title: 'Your dinars, at your fingertips.',
+    subtitle: 'One account for your own money and your sales, without mixing them.',
+    items: [
+      { title: 'Send and receive', desc: 'By phone number or QR code. Recipient and amount show before you confirm.' },
+      { title: 'Two separate balances', desc: 'Personal for your spending, business for your store’s takings.' },
+      { title: 'Orders in view', desc: 'The parcel on its way and the money still held appear on the home screen.' },
+      { title: '0 DZD to open', desc: 'Above 50,000 DZD, identity verification is required.' },
+    ],
+    cta: 'Open an account',
+  },
+  pricing: {
+    title: 'You only pay on what you sell.',
+    subtitle: 'Commission applies to the product price. Delivery fees go to the carrier, with nothing taken by Dinari.',
+    perMonth: 'DZD a month',
+    free: 'No subscription',
+    commission: 'commission',
+    simTitle: 'Which plan costs you least?',
+    price: 'Average product price',
+    shipping: 'Delivery fee per order',
+    sales: 'Sales per month',
+    perOrder: 'On one order',
+    buyerPays: 'Customer pays',
+    carrier: 'Carrier receives',
+    fee: 'Dinari commission',
+    you: 'You receive',
+    monthly: 'Monthly Dinari cost, subscription included',
+    best: 'Cheapest for you',
+    currency: 'DZD',
+  },
+  security: {
+    title: 'How your money and data are handled',
+    subtitle: 'Rules in plain words, and the list of what is not active yet.',
+    points: [
+      { title: 'Your funds kept apart', desc: 'Balances and held amounts are accounted separately from company expenses.' },
+      { title: 'No full card numbers', desc: 'Neither the 16 digits nor the CVV2 code is stored.' },
+      { title: 'Identity checks', desc: 'Above 50,000 DZD, verification limits fake accounts.' },
+      { title: 'A record of every operation', desc: 'A dispute freezes the payout and the transaction history is kept.' },
+    ],
+  },
+  contact: {
+    title: 'Get started with our team.',
+    subtitle: 'Buyer or seller, leave your details and we will get back to you.',
+    nameLabel: 'Your name or store name',
+    phoneLabel: 'Algerian phone number',
+    wilayaLabel: 'Wilaya',
+    wilayaPlaceholder: 'Choose your wilaya',
+    messageLabel: 'Your message (optional)',
+    consentLabel: 'I agree that Dinari may use these details to contact me.',
+    submitBtn: 'Send request',
+    sendingBtn: 'Sending…',
+    successMsg: 'Request sent. Our Algiers team will contact you.',
+    validationMissing: 'Enter your name, phone number and wilaya.',
+    validationConsent: 'Tick the consent box so we can contact you.',
+    networkError: 'The request was not sent. Check your connection and try again.',
+    honeypotLabel: 'Website',
+  },
+}
+
+export const COPY: Record<Locale, SiteCopy> = { fr, ar, en }

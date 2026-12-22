@@ -54,10 +54,10 @@ const TRACK_COPY: Record<
     submitLoading: 'Checking status...',
     missingErr: 'Please enter both your order reference and phone number.',
     unavailableErr:
-      'Live tracking is available when the Dinari order service is connected. Please verify your reference or reach out to contact@dinari.dz.',
+      'Live tracking is available when the Dinari order service is connected. Please verify your reference or reach out to contact@dinarimob.dz.',
     notFoundErr: 'No matching order was found with those details.',
     networkErr:
-      'Unable to reach the tracking service right now. Please try again or email contact@dinari.dz.',
+      'Unable to reach the tracking service right now. Please try again or email contact@dinarimob.dz.',
     statusLabel: 'Order status',
     trackingLabel: 'Tracking ID',
     trackingPending: 'In preparation',
@@ -80,10 +80,10 @@ const TRACK_COPY: Record<
     submitLoading: 'Recherche en cours...',
     missingErr: 'Veuillez saisir votre numéro de commande et votre numéro de téléphone.',
     unavailableErr:
-      'Service de suivi en direct disponible lorsque le serveur Dinari est connecté. Vérifiez votre référence ou contactez contact@dinari.dz.',
+      'Service de suivi en direct disponible lorsque le serveur Dinari est connecté. Vérifiez votre référence ou contactez contact@dinarimob.dz.',
     notFoundErr: 'Aucune commande trouvée avec ces informations.',
     networkErr:
-      'Impossible de joindre le serveur de suivi pour le moment. Réessayez ou contactez contact@dinari.dz.',
+      'Impossible de joindre le serveur de suivi pour le moment. Réessayez ou contactez contact@dinarimob.dz.',
     statusLabel: 'Statut',
     trackingLabel: 'Numéro de suivi',
     trackingPending: 'En préparation',
@@ -106,10 +106,10 @@ const TRACK_COPY: Record<
     submitLoading: 'جارٍ البحث...',
     missingErr: 'يرجى إدخال رقم الطلب ورقم الهاتف.',
     unavailableErr:
-      'خدمة التتبع المباشر تتطلب اتصال خادم ديناري. تحقق من المرجع أو تواصل عبر contact@dinari.dz.',
+      'خدمة التتبع المباشر تتطلب اتصال خادم ديناري. تحقق من المرجع أو تواصل عبر contact@dinarimob.dz.',
     notFoundErr: 'لم يتم العثور على أي طلب بهذه البيانات.',
     networkErr:
-      'تعذر الاتصال بخادم التتبع حالياً. أعد المحاولة أو تواصل عبر contact@dinari.dz.',
+      'تعذر الاتصال بخادم التتبع حالياً. أعد المحاولة أو تواصل عبر contact@dinarimob.dz.',
     statusLabel: 'حالة الطلب',
     trackingLabel: 'رقم التتبع',
     trackingPending: 'قيد التحضير',
@@ -181,17 +181,17 @@ function TrackPageInner() {
   }, [searchParams])
 
   return (
-    <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen dinari-outly-mesh text-[#0F172A] flex flex-col">
+    <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen bg-mist flex flex-col">
       <SiteNavbar />
 
       <main className="flex-1 pt-28 sm:pt-36 pb-16">
         <div className="site-container max-w-md">
           <div className="bg-white rounded-[24px] border border-[#E2E8F0] shadow-[0_12px_36px_rgba(0,26,59,0.06)] p-6 sm:p-8">
-            <div className="w-12 h-12 rounded-2xl bg-[#0D7377]/10 text-[#0D7377] flex items-center justify-center mb-5">
+            <div className="w-12 h-12 rounded-2xl bg-[#0A5C5E]/10 text-[#0A5C5E] flex items-center justify-center mb-5">
               <Package className="w-6 h-6" />
             </div>
 
-            <h1 className="font-heading text-2xl font-extrabold text-[#001A3B] mb-2">
+            <h1 className="font-heading text-2xl font-extrabold text-[#06283A] mb-2">
               {t.title}
             </h1>
             <p className="text-sm text-[#475569] mb-6 leading-relaxed">
@@ -218,7 +218,7 @@ function TrackPageInner() {
                   value={reference}
                   onChange={(e) => setReference(e.target.value)}
                   placeholder={t.refPlaceholder}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:border-[#0D7377] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:border-[#0A5C5E] focus:bg-white focus:outline-none transition-colors"
                 />
               </div>
 
@@ -235,14 +235,14 @@ function TrackPageInner() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder={t.phonePlaceholder}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:border-[#0D7377] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:border-[#0A5C5E] focus:bg-white focus:outline-none transition-colors"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 px-5 rounded-xl bg-[#0D7377] text-white font-bold text-sm hover:bg-[#0A595C] transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+                className="w-full py-3.5 px-5 rounded-xl bg-[#0A5C5E] text-white font-bold text-sm hover:bg-[#0A595C] transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 <Search className="w-4 h-4" />
                 <span>{loading ? t.submitLoading : t.submitIdle}</span>
@@ -260,20 +260,20 @@ function TrackPageInner() {
               <div className="mt-5 p-4 rounded-2xl bg-[#F4F9FF] border border-[#BBDEFB] space-y-3 text-sm">
                 <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2">
                   <span className="text-xs text-[#475569]">{t.statusLabel}</span>
-                  <span className="font-bold text-[#001A3B]">
+                  <span className="font-bold text-[#06283A]">
                     {result.status_display || result.status}
                   </span>
                 </div>
                 <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2">
                   <span className="text-xs text-[#475569]">{t.trackingLabel}</span>
-                  <span className="font-bold text-[#0D7377]">
+                  <span className="font-bold text-[#0A5C5E]">
                     {result.tracking_number || t.trackingPending}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-[#475569]">{t.carrierLabel}</span>
                   <span className="font-semibold text-[#0F172A] inline-flex items-center gap-1.5">
-                    <Truck className="w-4 h-4 text-[#0D7377]" />
+                    <Truck className="w-4 h-4 text-[#0A5C5E]" />
                     <span>{result.delivery_partner || t.carrierFallback}</span>
                   </span>
                 </div>

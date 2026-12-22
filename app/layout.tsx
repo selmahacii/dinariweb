@@ -1,20 +1,12 @@
-﻿import { Analytics } from '@vercel/analytics/next'
+import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Cairo, Inter, Plus_Jakarta_Sans } from 'next/font/google'
+import { Cairo, Outfit } from 'next/font/google'
 import { LocaleProvider } from '@/components/LocaleProvider'
 import './globals.css'
 
-const inter = Inter({
+const outfit = Outfit({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-jakarta',
+  variable: '--font-outfit',
   display: 'swap',
 })
 
@@ -27,26 +19,17 @@ const cairo = Cairo({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.dinarimob.dz'),
-  title: 'Dinari — Algeria’s Protected Digital Wallet, Escrow & 58-Wilaya Commerce Platform',
+  title: 'Dinari : achetez et vendez en confiance en Algérie',
   description:
-    'Dinari unites DZD digital wallets, instant P2P & QR transfers, Dhamen escrow-protected shopping, and 2-minute merchant storefronts across all 58 Algerian wilayas — with zero commission on delivery fees.',
+    'Dinari garde l’argent de la commande jusqu’à la réception du colis. Paiement protégé, wallet en dinars et boutique en ligne avec livraison vers les 58 wilayas.',
   applicationName: 'Dinari',
   authors: [{ name: 'Dinari' }],
-  keywords: [
-    'Dinari Algeria',
-    'Digital wallet Algeria DZD',
-    'Escrow payment Algeria',
-    'Dhamen buyer protection',
-    'Online storefront 58 wilayas',
-    'Zero commission shipping ecommerce Algeria',
-    'Track Dinari parcel',
-  ],
+  keywords: ['Dinari', 'paiement protégé Algérie', 'acheter en ligne Algérie', 'boutique en ligne 58 wilayas', 'ضامن', 'محفظة دينار'],
   openGraph: {
-    title: 'Dinari — Pay Protected. Sell Everywhere Across Algeria.',
-    description:
-      'Digital DZD wallet, Dhamen escrow protection until parcel delivery confirmation, instant P2P transfers, and 58-wilaya merchant storefronts.',
+    title: 'Dinari : le vendeur est payé quand vous avez votre colis',
+    description: 'Paiement protégé, wallet en dinars et boutiques en ligne pour les 58 wilayas.',
     type: 'website',
-    locale: 'en_DZ',
+    locale: 'fr_DZ',
     siteName: 'Dinari',
     url: 'https://www.dinarimob.dz',
     images: [
@@ -60,9 +43,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dinari — Pay Protected. Sell Everywhere Across Algeria.',
-    description:
-      'Protected DZD wallet, escrow commerce, instant QR transfers, and 58-wilaya storefronts with 0% commission on shipping.',
+    title: 'Dinari : le vendeur est payé quand vous avez votre colis',
+    description: 'Paiement protégé, wallet en dinars et boutiques en ligne pour les 58 wilayas.',
     images: ['/images/dinari-logo.png'],
   },
   icons: {
@@ -79,7 +61,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#FFFFFF',
+  themeColor: '#06283A',
 }
 
 export default function RootLayout({
@@ -89,10 +71,10 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${inter.variable} ${plusJakartaSans.variable} ${cairo.variable} scroll-smooth`}
+      lang="fr"
+      className={`${outfit.variable} ${cairo.variable} scroll-smooth`}
     >
-      <body className="antialiased bg-white text-[#0F172A]">
+      <body className="antialiased bg-white text-ink">
         <LocaleProvider>{children}</LocaleProvider>
         {process.env.NODE_ENV === 'production' && Boolean(process.env.VERCEL) && (
           <Analytics />

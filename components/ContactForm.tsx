@@ -1,83 +1,14 @@
 'use client'
 
 import React, { useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { CheckCircle2, Loader2, Package, Search } from 'lucide-react'
-import { WILAYAS, type Locale } from '@/lib/dinari-data'
+import { Loader2 } from 'lucide-react'
+import { WILAYAS } from '@/lib/dinari-data'
 import { COPY } from '@/lib/dinari-i18n'
+import { useSiteLocale } from '@/components/LocaleProvider'
 
-export function QuickTrackSection({ locale }: { locale: Locale }) {
-  const router = useRouter()
-  const [refVal, setRefVal] = useState('')
-  const [phoneVal, setPhoneVal] = useState('')
-  const t = COPY[locale].trackSection
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    const params = new URLSearchParams()
-    if (refVal.trim()) params.set('reference', refVal.trim())
-    if (phoneVal.trim()) params.set('phone', phoneVal.trim())
-    const query = params.toString()
-    router.push(query ? `/track?${query}` : '/track')
-  }
-
-  return (
-    <section className="py-6 sm:py-8">
-      <div className="site-container max-w-4xl">
-        <div className="rounded-[2rem] bg-white/90 border border-[#E2E8F0] shadow-[0_12px_36px_rgba(0,20,40,0.05)] p-6 sm:p-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6">
-            <div>
-              <div className="inline-flex items-center gap-2.5 mb-2">
-                <div className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-[#0D7377]/10 text-[#0D7377]">
-                  <Package className="w-4 h-4" />
-                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#10B981]">
-                    <span className="absolute inset-0 rounded-full bg-[#10B981] animate-pulse-halo" />
-                  </span>
-                </div>
-                <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-[#001A3B]">
-                  {t.title}
-                </h2>
-              </div>
-              <p className="text-sm text-[#475569]">{t.subtitle}</p>
-            </div>
-          </div>
-
-          <form
-            onSubmit={handleSubmit}
-            className="grid grid-cols-1 sm:grid-cols-12 gap-3"
-          >
-            <input
-              type="text"
-              value={refVal}
-              onChange={(e) => setRefVal(e.target.value)}
-              placeholder={t.refPlaceholder}
-              aria-label={t.refPlaceholder}
-              className="sm:col-span-4 px-4 py-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:border-[#0D7377] focus:bg-white focus:outline-none transition-colors"
-            />
-            <input
-              type="tel"
-              value={phoneVal}
-              onChange={(e) => setPhoneVal(e.target.value)}
-              placeholder={t.phonePlaceholder}
-              aria-label={t.phonePlaceholder}
-              className="sm:col-span-4 px-4 py-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:border-[#0D7377] focus:bg-white focus:outline-none transition-colors"
-            />
-            <button
-              type="submit"
-              className="sm:col-span-4 py-3.5 px-5 rounded-xl bg-[#0D7377] text-white font-bold text-sm hover:bg-[#0A595C] transition-colors flex items-center justify-center gap-2"
-            >
-              <Search className="w-4 h-4" />
-              <span>{t.submitLabel}</span>
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export function ContactFormSection({ locale }: { locale: Locale }) {
-  const t = COPY[locale].contactSection
+export function ContactForm() {
+  const { locale } = useSiteLocale()
+  const t = COPY[locale].contact
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [wilaya, setWilaya] = useState('')
@@ -127,16 +58,7 @@ export function ContactFormSection({ locale }: { locale: Locale }) {
   }
 
   return (
-    <section id="contact" className="py-8 sm:py-10">
-      <div className="site-container max-w-3xl">
-        <div className="rounded-[2rem] bg-white/90 border border-[#E2E8F0] shadow-[0_14px_40px_rgba(0,20,40,0.05)] p-6 sm:p-10">
-          <div className="text-center mb-8">
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#001A3B] mb-2">
-              {t.title}
-            </h2>
-            <p className="text-sm sm:text-base text-[#475569]">{t.subtitle}</p>
-          </div>
-
+        <div>
           {submitted ? (
             <div className="p-6 rounded-2xl bg-[#10B981]/10 border border-[#10B981]/40 text-center space-y-2">
               <div className="w-12 h-12 rounded-full bg-[#10B981] text-[#001428] mx-auto flex items-center justify-center">
@@ -175,7 +97,7 @@ export function ContactFormSection({ locale }: { locale: Locale }) {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-bold text-[#0F172A] mb-1.5"
+                    className="block text-sm font-medium text-ink mb-1.5"
                   >
                     {t.nameLabel}
                   </label>
@@ -185,14 +107,14 @@ export function ContactFormSection({ locale }: { locale: Locale }) {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:border-[#0D7377] focus:bg-white focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-xl border border-line bg-white text-sm focus:border-teal focus:bg-white transition-colors"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-phone"
-                    className="block text-xs font-bold text-[#0F172A] mb-1.5"
+                    className="block text-sm font-medium text-ink mb-1.5"
                   >
                     {t.phoneLabel}
                   </label>
@@ -203,7 +125,7 @@ export function ContactFormSection({ locale }: { locale: Locale }) {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="0550 00 00 00"
-                    className="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:border-[#0D7377] focus:bg-white focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-xl border border-line bg-white text-sm focus:border-teal focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -211,7 +133,7 @@ export function ContactFormSection({ locale }: { locale: Locale }) {
               <div>
                 <label
                   htmlFor="contact-wilaya"
-                  className="block text-xs font-bold text-[#0F172A] mb-1.5"
+                  className="block text-sm font-medium text-ink mb-1.5"
                 >
                   {t.wilayaLabel}
                 </label>
@@ -220,7 +142,7 @@ export function ContactFormSection({ locale }: { locale: Locale }) {
                   required
                   value={wilaya}
                   onChange={(e) => setWilaya(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:border-[#0D7377] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border border-line bg-white text-sm focus:border-teal focus:bg-white transition-colors"
                 >
                   <option value="">{t.wilayaPlaceholder}</option>
                   {WILAYAS.map((w) => (
@@ -235,7 +157,7 @@ export function ContactFormSection({ locale }: { locale: Locale }) {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-bold text-[#0F172A] mb-1.5"
+                  className="block text-sm font-medium text-ink mb-1.5"
                 >
                   {t.messageLabel}
                 </label>
@@ -244,28 +166,28 @@ export function ContactFormSection({ locale }: { locale: Locale }) {
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:border-[#0D7377] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border border-line bg-white text-sm focus:border-teal focus:bg-white transition-colors"
                 />
               </div>
 
-              <label className="flex items-start gap-2.5 text-xs text-[#475569] cursor-pointer select-none">
+              <label className="flex items-start gap-2.5 text-xs text-muted cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={consent}
                   onChange={(e) => setConsent(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 accent-[#0D7377] rounded"
+                  className="mt-0.5 w-4 h-4 accent-teal rounded"
                 />
                 <span>{t.consentLabel}</span>
               </label>
 
               {errorMsg && (
-                <p className="text-xs font-semibold text-red-600">{errorMsg}</p>
+                <p role="alert" className="text-sm font-medium text-red-700">{errorMsg}</p>
               )}
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3.5 px-6 rounded-xl bg-[#0D7377] text-white font-bold text-sm hover:bg-[#0A595C] transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+                className="w-full py-3.5 px-6 rounded-xl bg-teal text-white font-bold text-sm hover:bg-ink transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 {submitting ? (
                   <>
@@ -279,7 +201,5 @@ export function ContactFormSection({ locale }: { locale: Locale }) {
             </form>
           )}
         </div>
-      </div>
-    </section>
   )
 }

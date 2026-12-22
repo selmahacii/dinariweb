@@ -12,13 +12,13 @@ interface LocaleContextValue {
 const STORAGE_KEY = 'dinari-locale'
 
 const LocaleContext = createContext<LocaleContextValue>({
-  locale: 'en',
+  locale: 'fr',
   setLocale: () => {},
   isRtl: false,
 })
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>('en')
+  const [locale, setLocaleState] = useState<Locale>('fr')
 
   useEffect(() => {
     try {
