@@ -106,6 +106,11 @@ const fr = {
     groups: ['Banques et cartes', 'Factures et services', 'Assurances', 'Livraison'],
   },
   trust: {
+    kyc: {
+      title: 'Sans identité vérifiée, aucune opération',
+      text: 'Chaque compte passe la vérification d’identité (KYC) avant de pouvoir envoyer, recevoir, payer ou vendre en dinars. Vous traitez avec des personnes identifiées.',
+      steps: ['Créez votre compte', 'Faites vérifier votre identité', 'Utilisez vos dinars'],
+    },
     title: 'La confiance, ça se dit clairement',
     intro: 'Que vous achetiez, vendiez ou utilisiez simplement votre wallet, voici ce que vous pouvez attendre de nous.',
     cards: [
@@ -188,6 +193,7 @@ const fr = {
   faq: {
     title: 'Les questions qu’on nous pose',
     items: [
+      { q: 'Puis-je utiliser Dinari sans vérifier mon identité ?', a: 'Non. Vous pouvez créer un compte, mais aucune opération en dinars n’est possible tant que votre identité n’est pas confirmée.' },
       { q: 'Quand le vendeur reçoit-il l’argent ?', a: 'Quand vous confirmez la réception, ou à la fin du délai prévu si aucune contestation n’est ouverte. Avant cela, le montant reste gardé.' },
       { q: 'Que faire si le colis pose problème ?', a: 'Ne confirmez pas. Ouvrez une contestation documentée : le versement est gelé pendant l’examen.' },
       { q: 'Est-ce gratuit ?', a: 'Ouvrir un compte coûte 0 DA. La formule vendeur Bidaya n’a pas d’abonnement : 3,5 % du prix des produits vendus, 0 % sur la livraison.' },
@@ -235,7 +241,7 @@ const fr = {
       { title: 'Envoyez de l’argent', desc: 'Avec un numéro de téléphone ou un QR code. Vous voyez le nom et le montant avant de confirmer.' },
       { title: 'Vos ventes à part', desc: 'L’argent de votre boutique ne se mélange pas avec votre argent personnel.' },
       { title: 'Suivez vos achats', desc: 'Voyez où est votre colis et la somme gardée par Dinari jusqu’à ce que vous le receviez.' },
-      { title: 'Ouverture gratuite', desc: 'Aucun frais pour ouvrir un compte. Le solde maximal, de 100 000 à 1 000 000 DA, dépend des justificatifs fournis.' },
+      { title: 'Ouverture gratuite', desc: 'Aucun frais d’ouverture. Les opérations en dinars démarrent une fois votre identité vérifiée. Le solde maximal, de 100 000 à 1 000 000 DA, dépend de vos justificatifs.' },
     ],
     cta: 'Ouvrir un compte',
   },
@@ -395,6 +401,11 @@ const ar: SiteCopy = {
     groups: ['البنوك والبطاقات', 'الفواتير والخدمات', 'التأمينات', 'التوصيل'],
   },
   trust: {
+    kyc: {
+      title: 'لا عمليات دون التحقق من الهوية',
+      text: 'يمر كل حساب بالتحقق من الهوية (KYC) قبل أن يتمكن من الإرسال أو الاستقبال أو الدفع أو البيع بالدينار. أنت تتعامل مع أشخاص معروفين.',
+      steps: ['أنشئ حسابك', 'أكّد هويتك', 'استعمل دنانيرك'],
+    },
     title: 'الثقة تُقال بوضوح',
     intro: 'سواء كنت تشتري أو تبيع أو تستعمل محفظتك فقط، هذا ما يمكنك أن تنتظره منا.',
     cards: [
@@ -461,6 +472,7 @@ const ar: SiteCopy = {
   faq: {
     title: 'أسئلة تُطرح علينا',
     items: [
+      { q: 'هل يمكنني استعمال ديناري دون التحقق من هويتي؟', a: 'لا. يمكنك إنشاء حساب، لكن لا تتم أي عملية بالدينار قبل تأكيد هويتك.' },
       { q: 'متى يقبض البائع المال؟', a: 'عندما تؤكد الاستلام، أو عند انتهاء المهلة إذا لم يُفتح اعتراض. قبل ذلك يبقى المبلغ محفوظاً.' },
       { q: 'ماذا أفعل إذا كان في الطرد مشكلة؟', a: 'لا تؤكد. افتح اعتراضاً موثقاً، فيُجمَّد التحويل أثناء دراسته.' },
       { q: 'هل الخدمة مجانية؟', a: 'فتح الحساب بـ 0 دج. باقة «بداية» للبائعين دون اشتراك: 3.5% من سعر المنتجات المباعة و0% على التوصيل.' },
@@ -508,7 +520,7 @@ const ar: SiteCopy = {
       { title: 'أرسل المال', desc: 'برقم الهاتف أو رمز QR. ترى الاسم والمبلغ قبل التأكيد.' },
       { title: 'مبيعاتك على حدة', desc: 'أموال متجرك لا تختلط بأموالك الشخصية.' },
       { title: 'تابع مشترياتك', desc: 'اعرف أين طردك والمبلغ الذي يحفظه ديناري حتى تستلمه.' },
-      { title: 'فتح الحساب مجاني', desc: 'لا رسوم لفتح الحساب. الحد الأقصى للرصيد، من 100,000 إلى 1,000,000 دج، حسب الوثائق المقدمة.' },
+      { title: 'فتح الحساب مجاني', desc: 'لا رسوم لفتح الحساب. تبدأ العمليات بالدينار بعد التحقق من هويتك. الحد الأقصى للرصيد، من 100,000 إلى 1,000,000 دج، حسب وثائقك.' },
     ],
     cta: 'افتح حساباً',
   },
@@ -666,6 +678,11 @@ const en: SiteCopy = {
     groups: ['Banks and cards', 'Bills and services', 'Insurance', 'Delivery'],
   },
   trust: {
+    kyc: {
+      title: 'No verified identity, no transactions',
+      text: 'Every account passes identity verification (KYC) before it can send, receive, pay or sell in dinars. You deal with identified people.',
+      steps: ['Create your account', 'Get your identity verified', 'Use your dinars'],
+    },
     title: 'Trust means saying things plainly',
     intro: 'Whether you buy, sell or just use your wallet, here is what you can expect from us.',
     cards: [
@@ -732,6 +749,7 @@ const en: SiteCopy = {
   faq: {
     title: 'Questions people ask',
     items: [
+      { q: 'Can I use Dinari without verifying my identity?', a: 'No. You can create an account, but no dinar transaction is possible until your identity is confirmed.' },
       { q: 'When does the seller get the money?', a: 'When you confirm receipt, or when the set period ends with no dispute open. Until then the amount stays held.' },
       { q: 'What if something is wrong with the parcel?', a: 'Do not confirm. Open a documented dispute and the payout is frozen during review.' },
       { q: 'Is it free?', a: 'Opening an account costs 0 DZD. The Bidaya seller plan has no subscription: 3.5% of product sales, 0% on delivery.' },
@@ -779,7 +797,7 @@ const en: SiteCopy = {
       { title: 'Send money', desc: 'Use a phone number or a QR code. You see the name and amount before you confirm.' },
       { title: 'Sales kept apart', desc: 'Your store’s money never mixes with your personal money.' },
       { title: 'Follow your purchases', desc: 'See where your parcel is and how much Dinari is holding until you receive it.' },
-      { title: 'Free to open', desc: 'No fee to open an account. The maximum balance, from 100,000 to 1,000,000 DZD, depends on the documents you provide.' },
+      { title: 'Free to open', desc: 'No opening fee. Dinar transactions start once your identity is verified. The maximum balance, from 100,000 to 1,000,000 DZD, depends on your documents.' },
     ],
     cta: 'Open an account',
   },
