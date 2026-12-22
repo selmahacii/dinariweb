@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import {
   Check, Home, Lock, Package, QrCode, Send, ShoppingBag, Truck, Wifi,
-  Watch, Headphones, Gift, ArrowDownLeft, ArrowUpRight, ReceiptText, type LucideIcon,
+  ArrowDownLeft, ArrowUpRight, ReceiptText, type LucideIcon,
 } from 'lucide-react'
 import { COPY, type SiteCopy } from '@/lib/dinari-i18n'
 import { useSiteLocale } from '@/components/LocaleProvider'
@@ -151,16 +151,20 @@ function QrScreen({ t }: ScreenProps) {
   )
 }
 
+/** Illustrated sample products: [file in /public/products, price]. */
+const PRODUCTS: [string, number][] = [['bag', 2000], ['watch', 6800], ['care', 3400], ['earbuds', 4500]]
+
 function ShopScreen({ t, money, go }: ScreenProps) {
-  const items: [LucideIcon, number, string][] = [[ShoppingBag, 2000, '#0E6670'], [Watch, 6800, '#033D63'], [Gift, 3400, '#4F9863'], [Headphones, 4500, '#8C8F2E']]
+  const items = PRODUCTS
   const [added, setAdded] = useState<number | null>(null)
   return (
     <>
       <p className="font-heading text-lg font-semibold">{t.shop}</p>
       <div className="grid grid-cols-2 gap-2.5">
-        {items.map(([Icon, price, color], i) => (
+        {items.map(([image, price], i) => (
           <div key={price} className="screen-row rounded-2xl bg-white p-2" style={{ animationDelay: `${i * 80}ms` }}>
-            <div className="h-20 rounded-xl flex items-center justify-center text-white" style={{ background: `linear-gradient(140deg, ${color}, #B2B73F)` }}><Icon className="w-8 h-8" /></div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/products/${image}.svg`} alt={t.products[i]} className="h-20 w-full rounded-xl object-cover" />
             <p className="mt-1.5 text-[11px] font-medium truncate">{t.products[i]}</p>
             <p className="text-xs font-semibold tabular-nums">{money(price)}</p>
             <button type="button" onClick={() => setAdded(i)} className={`mt-1.5 w-full rounded-lg py-1.5 text-[11px] font-semibold ${added === i ? 'bg-green text-white' : 'bg-mist'}`}>{added === i ? t.ordered : t.order}</button>
@@ -208,10 +212,15 @@ function ProtectScreen({ t, money }: ScreenProps) {
   return (
     <>
       <div className="flex-1 rounded-3xl bg-white flex flex-col items-center justify-center gap-3 p-4 text-center">
-        <span className="relative w-24 h-24 rounded-full bg-mist text-teal flex items-center justify-center">
-          <span className="ring-pulse absolute inset-0 rounded-full border-2 border-teal" />
-          <Lock className="w-10 h-10" />
+        <span className="relative w-36">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/products/bag.svg" alt={t.products[0]} className="w-full rounded-2xl" />
+          <span className="absolute -bottom-3 -end-3 w-11 h-11 rounded-full bg-teal text-white flex items-center justify-center">
+            <span className="ring-pulse absolute inset-0 rounded-full border-2 border-teal" />
+            <Lock className="w-5 h-5" />
+          </span>
         </span>
+        <p className="text-sm font-semibold">{t.products[0]}</p>
         <p className="text-xs text-muted">{t.held}</p>
         <p className="font-heading text-3xl font-semibold tabular-nums">{money(2000)}</p>
         <p className="text-xs text-muted">{t.protectHint}</p>
