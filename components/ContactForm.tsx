@@ -44,7 +44,25 @@ export function ContactForm() {
           website,
         }),
       })
-      if (!res.ok) {
+      // 400 means the input was refused; anything else falls back to Netlify Forms
+      const sent =
+        res.ok ||
+        (res.status !== 400 &&
+          (
+            await fetch('/__forms.html', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams({
+                'form-name': 'contact',
+                name,
+                phone,
+                wilaya,
+                message,
+                website,
+              }).toString(),
+            })
+          ).ok)
+      if (!sent) {
         setErrorMsg(t.sendError)
         return
       }

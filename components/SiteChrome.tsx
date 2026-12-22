@@ -7,6 +7,7 @@ import { Menu, X } from 'lucide-react'
 import { COPY } from '@/lib/dinari-i18n'
 import { useSiteLocale } from '@/components/LocaleProvider'
 import { DinariLogo } from '@/components/DinariMark'
+import { AccountLink } from '@/components/AccountLink'
 import { SocialLinks } from '@/components/SocialLinks'
 
 function LanguageSwitch() {
@@ -65,9 +66,7 @@ export function SiteNavbar() {
         </nav>
         <div className="flex items-center gap-2">
           <LanguageSwitch />
-          <Link href="/contact" className="hidden sm:inline-flex rounded-lg bg-gold text-ink px-4 py-2 text-sm font-semibold">
-            {t.cta}
-          </Link>
+          <AccountLink className="hidden sm:inline-flex rounded-lg bg-gold text-ink px-4 py-2 text-sm font-semibold" />
           <button
             type="button"
             onClick={() => setOpen(!open)}

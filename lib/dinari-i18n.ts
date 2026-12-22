@@ -122,7 +122,7 @@ const fr = {
     title: 'Vos données, en clair',
     subtitle: 'Ce que ce site collecte, pourquoi, et comment exercer vos droits.',
     sections: [
-      { title: 'Formulaire de contact', text: 'Nom ou nom de boutique, téléphone, wilaya et message. Ces informations servent à vous recontacter, après votre accord. Elles peuvent transiter par un prestataire d’envoi d’e-mails et figurer dans les journaux techniques du serveur.' },
+      { title: 'Formulaire de contact', text: 'Nom ou nom de boutique, téléphone, wilaya et message. Ces informations servent à vous recontacter, après votre accord. Elles sont enregistrées chez notre hébergeur ou transitent par un prestataire d’envoi d’e-mails et figurer dans les journaux techniques du serveur.' },
       { title: 'Suivi de colis', text: 'La référence de commande et le numéro de téléphone sont envoyés au service de commandes Dinari pour afficher l’état de votre livraison.' },
       { title: 'Sur votre appareil', text: 'Le site mémorise la langue choisie dans votre navigateur. Il n’affiche pas de publicité.' },
       { title: 'Hébergement', text: 'Le site est hébergé par Netlify, qui traite des données techniques, comme l’adresse IP, pour afficher les pages et les protéger.' },
@@ -403,7 +403,7 @@ const ar: SiteCopy = {
     title: 'بياناتك بوضوح',
     subtitle: 'ما يجمعه هذا الموقع، ولماذا، وكيف تمارس حقوقك.',
     sections: [
-      { title: 'استمارة الاتصال', text: 'الاسم أو اسم المتجر، الهاتف، الولاية والرسالة. تُستعمل للاتصال بك بعد موافقتك. قد تمر عبر مزوّد لإرسال البريد وقد تظهر في السجلات التقنية للخادم.' },
+      { title: 'استمارة الاتصال', text: 'الاسم أو اسم المتجر، الهاتف، الولاية والرسالة. تُستعمل للاتصال بك بعد موافقتك. تُسجَّل لدى مستضيف الموقع أو تمر عبر مزوّد لإرسال البريد.' },
       { title: 'تتبع الطرود', text: 'يُرسل رقم الطلب ورقم الهاتف إلى خدمة طلبات ديناري لعرض حالة التوصيل.' },
       { title: 'على جهازك', text: 'يحفظ الموقع اللغة المختارة في متصفحك. لا يعرض إعلانات.' },
       { title: 'الاستضافة', text: 'يُستضاف الموقع لدى Netlify التي تعالج بيانات تقنية، مثل عنوان IP، لعرض الصفحات وحمايتها.' },
@@ -666,7 +666,7 @@ const en: SiteCopy = {
     title: 'Your data, in plain words',
     subtitle: 'What this website collects, why, and how to use your rights.',
     sections: [
-      { title: 'Contact form', text: 'Name or store name, phone, wilaya and message. They are used to contact you, with your consent. They may pass through an email delivery provider and appear in the server’s technical logs.' },
+      { title: 'Contact form', text: 'Name or store name, phone, wilaya and message. They are used to contact you, with your consent. They are stored by our host or pass through an email delivery provider.' },
       { title: 'Parcel tracking', text: 'The order reference and phone number are sent to the Dinari order service to show your delivery status.' },
       { title: 'On your device', text: 'The website remembers your chosen language in your browser. It shows no advertising.' },
       { title: 'Hosting', text: 'The website is hosted by Netlify, which processes technical data such as IP addresses to serve and protect the pages.' },

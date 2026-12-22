@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { AccountLink } from '@/components/AccountLink'
 import { ArrowDown, Check, Plus } from 'lucide-react'
 import { COPY } from '@/lib/dinari-i18n'
 import { useSiteLocale } from '@/components/LocaleProvider'
@@ -93,7 +94,7 @@ export default function HomePage() {
           <h2 className="section-title">{t.trust.talkTitle}</h2>
           <p className="mt-4 text-white/85 max-w-xl">{t.trust.talkDesc}</p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Link href="/contact" className="btn btn-gold">{t.nav.cta}</Link>
+            <AccountLink className="btn btn-gold" />
             <a href="mailto:contact@dinarimob.dz" className="btn btn-ghost">{t.trust.write}</a>
           </div>
         </div>

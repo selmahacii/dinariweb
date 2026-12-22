@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { AccountLink } from '@/components/AccountLink'
 import { AlertCircle } from 'lucide-react'
 import { COPY } from '@/lib/dinari-i18n'
 import { useSiteLocale } from '@/components/LocaleProvider'
@@ -49,7 +50,7 @@ export default function DhamenPage() {
 
         <div className="mt-10 flex flex-wrap gap-3">
           <Link href="/track" className="btn btn-ink">{t.nav.track}</Link>
-          <Link href="/contact" className="btn btn-outline">{t.nav.cta}</Link>
+          <AccountLink className="btn btn-outline" />
         </div>
       </section>
     </PageShell>

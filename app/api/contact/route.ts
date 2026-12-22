@@ -73,7 +73,6 @@ async function sendProviderRequest(
 
 async function deliverLead(lead: ContactLead): Promise<{ deliveredVia: string[]; failed: boolean }> {
   const deliveredVia: string[] = []
-  let hadFailure = false
 
   const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim()
   const resendKey = process.env.RESEND_API_KEY?.trim()
@@ -157,23 +156,11 @@ async function deliverLead(lead: ContactLead): Promise<{ deliveredVia: string[];
     const ok = await sendProviderRequest(job.provider, job.url, job.headers, job.payload)
     if (ok) {
       deliveredVia.push(job.provider)
-    } else {
-      hadFailure = true
     }
   }
 
   if (deliveries.length === 0) {
-    // Local / pre-provider mode: emit single-line structured JSON for Workers Logs
-    logEvent('info', 'contact_lead_logged', {
-      wilayaId: lead.wilayaId,
-      wilayaName: lead.wilayaName,
-      name: lead.name,
-      phone: lead.phone,
-      hasMessage: lead.message.length > 0,
-      submittedAt: lead.submittedAt,
-      source: lead.source,
-    })
-    deliveredVia.push('server-log')
+    logEvent('error', 'contact_no_provider', { wilayaId: lead.wilayaId })
   } else {
     logEvent('info', 'contact_lead_delivered', {
       wilayaId: lead.wilayaId,
@@ -181,7 +168,7 @@ async function deliverLead(lead: ContactLead): Promise<{ deliveredVia: string[];
     })
   }
 
-  return { deliveredVia, failed: hadFailure && deliveredVia.length === 0 }
+  return { deliveredVia, failed: deliveredVia.length === 0 }
 }
 
 export async function POST(req: NextRequest) {
