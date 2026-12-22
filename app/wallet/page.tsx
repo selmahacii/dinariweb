@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { COPY } from '@/lib/dinari-i18n'
 import { useSiteLocale } from '@/components/LocaleProvider'
 import { PageShell, PageHero } from '@/components/PageShell'
-import { AppScreenshot } from '@/components/AppScreenshot'
+import { PhoneMockup } from '@/components/PhoneMockup'
 
 export default function WalletPage() {
   const { locale } = useSiteLocale()
@@ -16,7 +16,7 @@ export default function WalletPage() {
       <PageHero title={t.title} subtitle={t.subtitle}>
         <Link href="/contact" className="btn btn-gold">{t.cta}</Link>
       </PageHero>
-      <section className="site-container py-16 sm:py-24 grid gap-12 lg:grid-cols-[1fr_320px] lg:items-center">
+      <section className="site-container py-16 sm:py-24 grid gap-12 lg:grid-cols-[1fr_360px] overflow-x-clip lg:items-center">
         <div className="grid gap-8 sm:grid-cols-2">
           {t.items.map((item) => (
             <div key={item.title} className="border-t-4 border-lime pt-4">
@@ -25,7 +25,7 @@ export default function WalletPage() {
             </div>
           ))}
         </div>
-        <AppScreenshot />
+        <PhoneMockup autoPlay />
       </section>
     </PageShell>
   )

@@ -7,6 +7,7 @@ import { COPY } from '@/lib/dinari-i18n'
 import { useSiteLocale } from '@/components/LocaleProvider'
 import { PageShell, PageHero } from '@/components/PageShell'
 import { ContactForm } from '@/components/ContactForm'
+import { SocialLinks } from '@/components/SocialLinks'
 
 export default function ContactPage() {
   const { locale } = useSiteLocale()
@@ -28,6 +29,7 @@ export default function ContactPage() {
           </span>
           <Link href="/track" className="font-semibold text-teal underline underline-offset-4">{t.nav.track}</Link>
         </div>
+        <SocialLinks className="mt-6 text-ink" />
       </section>
     </PageShell>
   )

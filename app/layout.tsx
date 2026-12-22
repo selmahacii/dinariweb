@@ -19,14 +19,14 @@ const cairo = Cairo({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.dinarimob.dz'),
-  title: 'Dinari : achetez et vendez en confiance en Algérie',
+  title: 'Dinari : wallet, boutiques et paiement protégé en Algérie',
   description:
-    'Dinari garde l’argent de la commande jusqu’à la réception du colis. Paiement protégé, wallet en dinars et boutique en ligne avec livraison vers les 58 wilayas.',
+    'Envoyez de l’argent, payez par QR code, vendez en ligne, suivez vos colis et achetez avec le paiement protégé Dhamen.',
   applicationName: 'Dinari',
   authors: [{ name: 'Dinari' }],
   keywords: ['Dinari', 'paiement protégé Algérie', 'acheter en ligne Algérie', 'boutique en ligne 58 wilayas', 'ضامن', 'محفظة دينار'],
   openGraph: {
-    title: 'Dinari : le vendeur est payé quand vous avez votre colis',
+    title: 'Dinari : vos dinars, vos achats et vos ventes en une application',
     description: 'Paiement protégé, wallet en dinars et boutiques en ligne pour les 58 wilayas.',
     type: 'website',
     locale: 'fr_DZ',
@@ -34,26 +34,22 @@ export const metadata: Metadata = {
     url: 'https://www.dinarimob.dz',
     images: [
       {
-        url: '/images/dinari-logo.png',
-        width: 962,
-        height: 742,
+        url: '/images/dinari-mark.png',
+        width: 480,
+        height: 371,
         alt: 'Dinari Algeria',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dinari : le vendeur est payé quand vous avez votre colis',
+    title: 'Dinari : vos dinars, vos achats et vos ventes en une application',
     description: 'Paiement protégé, wallet en dinars et boutiques en ligne pour les 58 wilayas.',
-    images: ['/images/dinari-logo.png'],
+    images: ['/images/dinari-mark.png'],
   },
   icons: {
-    icon: [
-      { url: '/images/dinari-logo.png' },
-      { url: '/favicon.png' },
-    ],
-    apple: '/images/dinari-logo.png',
-    shortcut: '/images/dinari-logo.png',
+    icon: [{ url: '/favicon.png' }, { url: '/icon.png' }],
+    apple: '/apple-icon.png',
   },
 }
 
@@ -61,7 +57,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#06283A',
+  themeColor: '#052F4D',
 }
 
 export default function RootLayout({

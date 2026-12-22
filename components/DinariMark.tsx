@@ -1,10 +1,14 @@
+/** The official Dinari mark (public/images/dinari-mark.png). */
 export function DinariMark({ className = '' }: { className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/images/dinari-mark.png" alt="" width={480} height={371} className={className} />
+}
+
+export function DinariLogo({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="40 40 352 200" className={className} fill="#FFD61F" aria-hidden="true">
-      <path d="M82 58Q88 40 106 40H176L128 140H40Z" />
-      <path d="M258 58Q264 40 282 40H352L304 140H216Z" />
-      <path d="M128 140H216L174 222Q168 240 150 240H80Z" />
-      <path d="M304 140H392L350 222Q344 240 326 240H256Z" />
-    </svg>
+    <span className={`inline-flex items-center gap-[0.35em] font-heading font-semibold leading-none ${className}`} dir="ltr">
+      <DinariMark className="h-[0.95em] w-auto" />
+      Dinari
+    </span>
   )
 }

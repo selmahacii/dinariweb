@@ -6,7 +6,8 @@ import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import { COPY } from '@/lib/dinari-i18n'
 import { useSiteLocale } from '@/components/LocaleProvider'
-import { DinariMark } from '@/components/DinariMark'
+import { DinariLogo } from '@/components/DinariMark'
+import { SocialLinks } from '@/components/SocialLinks'
 
 function LanguageSwitch() {
   const { locale, setLocale } = useSiteLocale()
@@ -37,9 +38,9 @@ export function SiteNavbar() {
   useEffect(() => setOpen(false), [pathname])
 
   const links = [
+    { href: '/#services', label: t.services },
     { href: '/dhamen', label: t.how },
     { href: '/sellers', label: t.sellers },
-    { href: '/wallet', label: t.wallet },
     { href: '/pricing', label: t.pricing },
     { href: '/track', label: t.track },
   ]
@@ -47,9 +48,8 @@ export function SiteNavbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-ink text-white">
       <div className="site-container h-16 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 font-heading text-xl font-semibold">
-          <DinariMark className="h-5 w-auto" />
-          Dinari
+        <Link href="/" aria-label="Dinari" className="text-2xl">
+          <DinariLogo />
         </Link>
         <nav className="hidden lg:flex items-center gap-6 text-sm">
           {links.map((link) => (
@@ -109,12 +109,10 @@ export function SiteFooter() {
     <footer className="bg-ink text-white">
       <div className="site-container py-12 flex flex-col md:flex-row justify-between gap-8">
         <div className="max-w-sm">
-          <div className="flex items-center gap-2.5 font-heading text-xl font-semibold">
-            <DinariMark className="h-5 w-auto" />
-            Dinari
-          </div>
+          <DinariLogo className="text-3xl" />
           <p className="mt-2 font-medium">{t.footer.tagline}</p>
           <p className="mt-4 text-sm text-white/70">{t.footer.disclaimer}</p>
+          <SocialLinks className="mt-5" />
         </div>
         <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm self-start">
           {links.map((link) => (
