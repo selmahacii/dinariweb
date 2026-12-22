@@ -16,7 +16,7 @@ export default function SellersPage() {
   return (
     <PageShell>
       <PageHero title={t.sellers.title} subtitle={t.sellers.subtitle}>
-        <Link href="/contact" className="btn btn-gold">{t.sellers.cta}</Link>
+        <Link href="/attente" className="btn btn-gold">{t.sellers.cta}</Link>
         <Link href="/pricing" className="btn btn-ghost">{t.nav.pricing}</Link>
       </PageHero>
 

@@ -14,5 +14,19 @@
   <input type="text" name="consentAt">
   <input type="text" name="policy">
 </form>
+<!-- Fallback for components/WaitlistForm.tsx when the spreadsheet cannot be reached. -->
+<form name="waitlist" method="POST" data-netlify="true" netlify-honeypot="website" hidden>
+  <input type="hidden" name="form-name" value="waitlist">
+  <input type="text" name="name">
+  <input type="text" name="phone">
+  <input type="text" name="wilaya">
+  <input type="text" name="profile">
+  <input type="text" name="activity">
+  <input type="text" name="instagram">
+  <input type="text" name="source">
+  <input type="text" name="website">
+  <input type="text" name="consentAt">
+  <input type="text" name="policy">
+</form>
 </body>
 </html>

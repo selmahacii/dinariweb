@@ -53,7 +53,7 @@ export default function PricingPage() {
             )
           })}
         </div>
-        <Link href="/contact" className="btn btn-ink mt-12">{t.sellers.cta}</Link>
+        <Link href="/attente" className="btn btn-ink mt-12">{t.sellers.cta}</Link>
       </section>
     </PageShell>
   )
