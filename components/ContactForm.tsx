@@ -121,6 +121,7 @@ export function ContactForm() {
                   <input
                     id="contact-name"
                     type="text"
+                    autoComplete="name"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -138,6 +139,8 @@ export function ContactForm() {
                   <input
                     id="contact-phone"
                     type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}

@@ -20,7 +20,7 @@ export default function HomePage() {
   return (
     <PageShell>
       <section className="dinari-brand text-white overflow-x-clip">
-        <div className="site-container pt-28 pb-16 sm:pt-32 sm:pb-24 grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+        <div className="site-container pt-24 pb-12 sm:pt-32 sm:pb-24 grid gap-12 lg:gap-14 lg:grid-cols-[1.15fr_1fr] lg:items-center">
           <div>
             <h1 className="font-heading text-4xl sm:text-[3.4rem] font-semibold leading-[1.1] text-balance">{t.home.title}</h1>
             <p className="mt-5 text-lg text-white/85 max-w-xl leading-relaxed">{t.home.subtitle}</p>
@@ -41,7 +41,7 @@ export default function HomePage() {
 
       <Partners />
 
-      <section className="site-container py-16 sm:py-24">
+      <section className="site-container py-12 sm:py-24">
         <h2 className="section-title">{t.problem.title}</h2>
         <p className="mt-3 text-lg text-muted max-w-2xl">{t.problem.intro}</p>
         <div className="mt-10 hidden md:grid grid-cols-2 gap-10 pb-3 font-heading text-lg font-semibold">
@@ -62,7 +62,7 @@ export default function HomePage() {
       </section>
 
       <section className="dinari-brand text-white">
-        <div className="site-container py-16 sm:py-24 grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div className="site-container py-12 sm:py-24 grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
             <h2 className="section-title">{t.dhamen.title}</h2>
             <p className="mt-4 text-lg text-white/85 max-w-lg">{t.dhamen.subtitle}</p>
@@ -74,7 +74,7 @@ export default function HomePage() {
 
       <TrustSection />
 
-      <section className="site-container py-16 sm:py-24 max-w-3xl">
+      <section className="site-container py-12 sm:py-24 max-w-3xl">
         <h2 className="section-title">{t.faq.title}</h2>
         <div className="mt-6 divide-y divide-line border-y border-line">
           {t.faq.items.map((item) => (
@@ -90,7 +90,7 @@ export default function HomePage() {
       </section>
 
       <section className="dinari-brand text-white">
-        <div className="site-container py-16 sm:py-20 text-center flex flex-col items-center">
+        <div className="site-container py-12 sm:py-20 text-center flex flex-col items-center">
           <h2 className="section-title">{t.trust.talkTitle}</h2>
           <p className="mt-4 text-white/85 max-w-xl">{t.trust.talkDesc}</p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">

@@ -21,7 +21,7 @@ function LanguageSwitch() {
           lang={code}
           onClick={() => setLocale(code)}
           aria-pressed={locale === code}
-          className={`min-w-9 rounded-md px-2 py-1 ${locale === code ? 'bg-gold text-ink' : 'text-white/80 hover:text-white'}`}
+          className={`min-w-10 min-h-10 lg:min-w-9 lg:min-h-0 rounded-md px-2 py-1 ${locale === code ? 'bg-gold text-ink' : 'text-white/80 hover:text-white'}`}
         >
           {code === 'ar' ? 'ع' : code.toUpperCase()}
         </button>
@@ -72,19 +72,20 @@ export function SiteNavbar() {
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-label={open ? t.closeMenu : t.openMenu}
-            className="lg:hidden p-2"
+            className="lg:hidden p-2.5 -me-2.5"
           >
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="lg:hidden site-container flex flex-col gap-1 pb-4">
+        <nav className="lg:hidden site-container flex max-h-[calc(100dvh-4rem)] flex-col overflow-y-auto pb-5">
           {[...links, { href: '/security', label: t.security }, { href: '/contact', label: t.contact }].map((link) => (
-            <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="py-2.5 text-white/90">
+            <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="border-b border-white/10 py-3 text-base text-white/90">
               {link.label}
             </Link>
           ))}
+          <AccountLink className="btn btn-gold mt-4 shrink-0" />
         </nav>
       )}
     </header>
@@ -114,9 +115,9 @@ export function SiteFooter() {
           <p className="mt-4 text-sm text-white/70">{t.footer.disclaimer}</p>
           <SocialLinks className="mt-5" />
         </div>
-        <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm self-start">
+        <nav className="grid grid-cols-2 gap-x-10 md:gap-y-2 text-sm self-start">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="text-white/80 hover:text-white">
+            <Link key={link.href} href={link.href} className="py-3 md:py-0 text-white/80 hover:text-white">
               {link.label}
             </Link>
           ))}
@@ -124,7 +125,7 @@ export function SiteFooter() {
       </div>
       <div className="site-container border-t border-white/15 py-5 flex flex-wrap justify-between gap-2 text-sm text-white/70">
         <span>© 2026 Dinari, {t.footer.address}</span>
-        <a href="mailto:contact@dinarimob.dz">contact@dinarimob.dz</a>
+        <a href="mailto:contact@dinarimob.dz" className="py-2 md:py-0">contact@dinarimob.dz</a>
       </div>
     </footer>
   )

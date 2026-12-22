@@ -232,6 +232,8 @@ function TrackPageInner() {
                 <input
                   id="track-phone"
                   type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder={t.phonePlaceholder}

@@ -19,7 +19,7 @@ export function TrustSection() {
 
   return (
     <section className="bg-mist">
-      <div className="site-container py-16 sm:py-24">
+      <div className="site-container py-12 sm:py-24">
         <h2 className="section-title">{t.title}</h2>
         <p className="mt-3 text-lg text-muted max-w-2xl">{t.intro}</p>
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
@@ -39,7 +39,7 @@ export function TrustSection() {
                     </li>
                   ))}
                 </ul>
-                <Link href={links[i].href} className="mt-6 self-start font-semibold text-teal underline underline-offset-4">
+                <Link href={links[i].href} className="mt-4 self-start py-2 font-semibold text-teal underline underline-offset-4">
                   {links[i].label}
                 </Link>
               </div>

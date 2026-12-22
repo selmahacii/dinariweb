@@ -206,3 +206,14 @@ textarea:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* phones */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (max-width: 767px) {
+  /* under 16px iOS zooms the page when a field is focused */
+  input, select, textarea { font-size: 16px !important; }
+  /* a flatter phone is easier to read and tap */
+  .phone-stage { --ry: -6deg; --rx: 3deg; }
+}
