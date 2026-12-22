@@ -14,10 +14,11 @@ const GROUPS: [string, string][][] = [
     ['citibank', 'Citibank'],
   ],
   [
+    ['sonelgaz', 'Sonelgaz'],
     ['ade', 'ADE'],
     ['algerie-telecom', 'Algérie Télécom'],
     ['aadl', 'AADL'],
-    ['air-algerie', 'Air Algérie'],
+    ['air-algerie.svg', 'Air Algérie'],
   ],
   [
     ['caat', 'CAAT'],
@@ -42,7 +43,7 @@ export function Partners() {
               {logos.map(([file, name]) => (
                 <li key={file} className="h-28 rounded-2xl border border-line bg-white p-4 flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/partners/${file}.png`} alt={name} loading="lazy" className="max-h-full max-w-full object-contain" />
+                  <img src={`/partners/${file.includes('.') ? file : `${file}.png`}`} alt={name} loading="lazy" className="max-h-full max-w-full object-contain" />
                 </li>
               ))}
             </ul>

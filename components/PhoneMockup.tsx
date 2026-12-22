@@ -222,7 +222,7 @@ function ProtectScreen({ t, money }: ScreenProps) {
 }
 
 function BillsScreen({ t, money }: ScreenProps) {
-  const bills: [string, number][] = [['ade', 1850], ['algerie-telecom', 2600], ['aadl', 7500], ['air-algerie', 12400], ['caat', 4200]]
+  const bills: [string, number][] = [['sonelgaz.png', 3500], ['ade.png', 1850], ['algerie-telecom.png', 2600], ['aadl.png', 7500], ['air-algerie.svg', 12400], ['caat.png', 4200]]
   const [paid, setPaid] = useState<number | null>(null)
   if (paid !== null) {
     return <Success label={`${t.paid} : ${t.billItems[paid]}, ${money(bills[paid][1])}`} action={t.backToBills} onAction={() => setPaid(null)} />
@@ -230,12 +230,12 @@ function BillsScreen({ t, money }: ScreenProps) {
   return (
     <>
       <p className="font-heading text-lg font-semibold">{t.bills}</p>
-      <ul className="space-y-2">
+      <ul className="space-y-1.5">
         {bills.map(([logo, amount], i) => (
-          <li key={logo} className="screen-row flex items-center gap-2.5 rounded-2xl bg-white p-2" style={{ animationDelay: `${i * 80}ms` }}>
-            <span className="w-12 h-11 flex items-center justify-center">
+          <li key={logo} className="screen-row flex items-center gap-2.5 rounded-2xl bg-white p-1.5" style={{ animationDelay: `${i * 80}ms` }}>
+            <span className="w-12 h-9 flex items-center justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/partners/${logo}.png`} alt="" className="max-h-full max-w-full object-contain" />
+              <img src={`/partners/${logo}`} alt="" className="max-h-full max-w-full object-contain" />
             </span>
             <span className="flex-1 min-w-0">
               <span className="block text-xs font-semibold truncate">{t.billItems[i]}</span>
