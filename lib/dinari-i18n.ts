@@ -147,16 +147,16 @@ const fr = {
     linkedin: 'LinkedIn',
   },
   flow: {
-    label: 'Suivez une commande de 2 000 DA',
+    label: 'Suivez une commande de 2 000 DA',
     buyer: 'Acheteur',
     vault: 'Gardé par Dinari',
     seller: 'Vendeur',
-    amount: '2 000 DA',
+    amount: '2 000 DA',
     stages: [
       {
         tab: 'Commande',
         title: 'L’acheteur paie, le vendeur ne touche encore rien.',
-        desc: 'Les 2 000 DA sont bloqués chez Dinari. Le vendeur voit que la commande est financée et peut expédier sereinement.',
+        desc: 'Les 2 000 DA sont bloqués chez Dinari. Le vendeur voit que la commande est financée et peut expédier sereinement.',
       },
       {
         tab: 'Livraison',
@@ -166,7 +166,7 @@ const fr = {
       {
         tab: 'Tout est bon',
         title: 'Réception confirmée : le vendeur est payé.',
-        desc: 'Les 2 000 DA rejoignent son wallet professionnel, moins la commission de sa formule. Sans contestation, le versement se fait aussi à la fin du délai prévu.',
+        desc: 'Les 2 000 DA rejoignent son wallet professionnel, moins la commission de sa formule. Sans contestation, le versement se fait aussi à la fin du délai prévu.',
       },
       {
         tab: 'Problème',
@@ -241,7 +241,7 @@ const fr = {
       { title: 'Envoyez de l’argent', desc: 'Avec un numéro de téléphone ou un QR code. Vous voyez le nom et le montant avant de confirmer.' },
       { title: 'Vos ventes à part', desc: 'L’argent de votre boutique ne se mélange pas avec votre argent personnel.' },
       { title: 'Suivez vos achats', desc: 'Voyez où est votre colis et la somme gardée par Dinari jusqu’à ce que vous le receviez.' },
-      { title: 'Ouverture gratuite', desc: 'Aucun frais d’ouverture. Les opérations en dinars démarrent une fois votre identité vérifiée. Le solde maximal, de 100 000 à 1 000 000 DA, dépend de vos justificatifs.' },
+      { title: 'Ouverture gratuite', desc: 'Aucun frais d’ouverture. Les opérations en dinars démarrent une fois votre identité vérifiée. Le solde maximal, de 100 000 à 1 000 000 DA, dépend de vos justificatifs.' },
     ],
     cta: 'Ouvrir un compte',
   },
@@ -282,7 +282,7 @@ const fr = {
     points: [
       { title: 'Vos fonds à part', desc: 'Les soldes et les montants gardés sont comptabilisés séparément des dépenses de l’entreprise.' },
       { title: 'Pas de numéro de carte complet', desc: 'Ni les 16 chiffres ni le code CVV2 ne sont stockés.' },
-      { title: 'Vérification d’identité', desc: 'Solde jusqu’à 100 000 DA avec une identification de base, 500 000 DA avec pièce d’identité et justificatif de revenus, 1 000 000 DA avec en plus un entretien vidéo.' },
+      { title: 'Vérification d’identité', desc: 'Aucune opération sans identité vérifiée. Solde jusqu’à 100 000 DA avec une identification de base, 500 000 DA avec pièce d’identité et justificatif de revenus, 1 000 000 DA avec en plus un entretien vidéo.' },
       { title: 'Une trace de chaque opération', desc: 'Une contestation gèle le versement et l’historique des transactions est conservé.' },
     ],
   },
@@ -573,7 +573,7 @@ const ar: SiteCopy = {
     points: [
       { title: 'أموالك منفصلة', desc: 'تُحسب الأرصدة والمبالغ المحفوظة بمعزل عن مصاريف الشركة.' },
       { title: 'لا رقم بطاقة كاملاً', desc: 'لا تُخزَّن الأرقام الـ16 ولا رمز CVV2.' },
-      { title: 'التحقق من الهوية', desc: 'رصيد حتى 100,000 دج بتعريف أساسي، و500,000 دج ببطاقة الهوية وإثبات الدخل، و1,000,000 دج مع مقابلة بالفيديو.' },
+      { title: 'التحقق من الهوية', desc: 'لا عمليات دون التحقق من الهوية. رصيد حتى 100,000 دج بتعريف أساسي، و500,000 دج ببطاقة الهوية وإثبات الدخل، و1,000,000 دج مع مقابلة بالفيديو.' },
       { title: 'أثر لكل عملية', desc: 'الاعتراض يجمّد التحويل ويُحفظ سجل المعاملات.' },
     ],
   },
@@ -862,7 +862,7 @@ const en: SiteCopy = {
     points: [
       { title: 'Your funds kept apart', desc: 'Balances and held amounts are accounted separately from company expenses.' },
       { title: 'No full card numbers', desc: 'Neither the 16 digits nor the CVV2 code is stored.' },
-      { title: 'Identity checks', desc: 'Balance up to 100,000 DZD with basic identification, 500,000 DZD with an ID document and proof of income, 1,000,000 DZD with a video interview too.' },
+      { title: 'Identity checks', desc: 'No transaction without a verified identity. Balance up to 100,000 DZD with basic identification, 500,000 DZD with an ID document and proof of income, 1,000,000 DZD with a video interview too.' },
       { title: 'A record of every operation', desc: 'A dispute freezes the payout and the transaction history is kept.' },
     ],
   },

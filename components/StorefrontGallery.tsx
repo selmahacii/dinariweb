@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { MapPin, ShoppingBag } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import { STOREFRONT_THEMES } from '@/lib/dinari-data'
 import { COPY } from '@/lib/dinari-i18n'
 import { useSiteLocale } from '@/components/LocaleProvider'
@@ -41,7 +41,8 @@ export function StorefrontGallery() {
           </div>
           <div className="p-6 space-y-4">
             <div className="h-32 rounded-2xl flex items-center justify-center text-white" style={{ backgroundColor: theme.accentHex }}>
-              <ShoppingBag className="w-10 h-10" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/products/bag.svg" alt="" className="h-full w-full object-contain" />
             </div>
             <div>
               <p className="font-medium">{theme.productTitle[locale]}</p>

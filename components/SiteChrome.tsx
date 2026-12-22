@@ -109,7 +109,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-ink text-white">
       <div className="site-container py-12 flex flex-col md:flex-row justify-between gap-8">
-        <div className="max-w-sm">
+        <div className="max-w-md">
           <DinariLogo className="text-3xl" />
           <p className="mt-2 font-medium">{t.footer.tagline}</p>
           <p className="mt-4 text-sm text-white/70">{t.footer.disclaimer}</p>
