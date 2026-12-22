@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 import {
-  Check, Droplet, Flame, Home, Lock, Package, QrCode, Send, ShoppingBag, Smartphone, Truck, Wifi,
+  Check, Home, Lock, Package, QrCode, Send, ShoppingBag, Truck, Wifi,
   Watch, Headphones, Gift, ArrowDownLeft, ArrowUpRight, ReceiptText, type LucideIcon,
 } from 'lucide-react'
 import { COPY, type SiteCopy } from '@/lib/dinari-i18n'
@@ -11,7 +11,7 @@ import { DinariMark } from '@/components/DinariMark'
 
 export type Screen = 'home' | 'send' | 'qr' | 'shop' | 'delivery' | 'protect' | 'bills'
 
-type ScreenProps = { t: SiteCopy['phone']; money: (n: number) => string; go: (s: Screen) => void; soon: string }
+type ScreenProps = { t: SiteCopy['phone']; money: (n: number) => string; go: (s: Screen) => void }
 
 function useCountUp(target: number) {
   const [value, setValue] = useState(target)
@@ -221,22 +221,29 @@ function ProtectScreen({ t, money }: ScreenProps) {
   )
 }
 
-function BillsScreen({ t, soon }: ScreenProps) {
-  const icons = [Flame, Droplet, Wifi, Smartphone]
+function BillsScreen({ t, money }: ScreenProps) {
+  const bills: [string, number][] = [['ade', 1850], ['algerie-telecom', 2600], ['aadl', 7500], ['air-algerie', 12400], ['caat', 4200]]
+  const [paid, setPaid] = useState<number | null>(null)
+  if (paid !== null) {
+    return <Success label={`${t.paid} : ${t.billItems[paid]}, ${money(bills[paid][1])}`} action={t.backToBills} onAction={() => setPaid(null)} />
+  }
   return (
     <>
       <p className="font-heading text-lg font-semibold">{t.bills}</p>
-      <ul className="space-y-2.5">
-        {t.billItems.map((label, i) => {
-          const Icon = icons[i]
-          return (
-            <li key={label} className="screen-row flex items-center gap-3 rounded-2xl bg-white p-3" style={{ animationDelay: `${i * 90}ms` }}>
-              <span className="w-10 h-10 rounded-xl bg-mist text-teal flex items-center justify-center"><Icon className="w-5 h-5" /></span>
-              <span className="flex-1 text-xs font-semibold">{label}</span>
-              <span className="rounded-md bg-gold/40 px-2 py-0.5 text-[10px] font-semibold">{soon}</span>
-            </li>
-          )
-        })}
+      <ul className="space-y-2">
+        {bills.map(([logo, amount], i) => (
+          <li key={logo} className="screen-row flex items-center gap-2.5 rounded-2xl bg-white p-2" style={{ animationDelay: `${i * 80}ms` }}>
+            <span className="w-12 h-11 flex items-center justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/partners/${logo}.png`} alt="" className="max-h-full max-w-full object-contain" />
+            </span>
+            <span className="flex-1 min-w-0">
+              <span className="block text-xs font-semibold truncate">{t.billItems[i]}</span>
+              <span className="block text-[11px] text-muted tabular-nums">{money(amount)}</span>
+            </span>
+            <button type="button" onClick={() => setPaid(i)} className="rounded-lg bg-gold px-3 py-1.5 text-[11px] font-semibold active:scale-90 transition-transform">{t.pay}</button>
+          </li>
+        ))}
       </ul>
     </>
   )
@@ -261,7 +268,6 @@ export function PhoneMockup({
 }) {
   const { locale } = useSiteLocale()
   const t = COPY[locale].phone
-  const soon = COPY[locale].services.soon
   const [internal, setInternal] = useState<Screen>('home')
   const screen = controlled ?? internal
   const [touched, setTouched] = useState(false)
@@ -323,7 +329,7 @@ export function PhoneMockup({
                 <span className="w-9 h-9 rounded-xl bg-ink flex items-center justify-center"><DinariMark className="w-6 h-auto" /></span>
               </div>
               <div key={screen} className="screen-enter flex-1 min-h-0 flex flex-col gap-3 px-4 pb-3 overflow-hidden">
-                <View t={t} money={money} go={go} soon={soon} />
+                <View t={t} money={money} go={go} />
               </div>
               <nav className="grid grid-cols-5 bg-white px-1 pt-2 pb-4">
                 {tabs.map(([id, label, Icon]) => (

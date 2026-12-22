@@ -8,6 +8,7 @@ import { useSiteLocale } from '@/components/LocaleProvider'
 import { PageShell } from '@/components/PageShell'
 import { PhoneMockup } from '@/components/PhoneMockup'
 import { ServiceExplorer } from '@/components/ServiceExplorer'
+import { Partners } from '@/components/Partners'
 import { MoneyFlow } from '@/components/MoneyFlow'
 import { SocialLinks } from '@/components/SocialLinks'
 import { DinariLogo } from '@/components/DinariMark'
@@ -42,6 +43,8 @@ export default function HomePage() {
       </section>
 
       <ServiceExplorer />
+
+      <Partners />
 
       <section className="site-container py-16 sm:py-24">
         <h2 className="section-title">{t.problem.title}</h2>

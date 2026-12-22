@@ -40,7 +40,6 @@ export function ServiceExplorer() {
                     <span>
                       <span className="block font-heading font-semibold leading-snug lg:text-lg">
                         {item.title}
-                        {'soon' in item && item.soon && <span className="ms-2 inline-block rounded-md bg-gold/40 px-2 py-0.5 align-middle text-xs">{t.soon}</span>}
                       </span>
                       <span className="hidden lg:block text-sm text-muted">{item.desc}</span>
                     </span>
