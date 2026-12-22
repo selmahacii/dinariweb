@@ -23,7 +23,7 @@ const GROUPS: [string, string][][] = [
   [
     ['caat', 'CAAT'],
     ['caarama', 'Caarama'],
-    ['amana', 'Amana'],
+    ['amana.svg', 'Amana'],
   ],
 ]
 
