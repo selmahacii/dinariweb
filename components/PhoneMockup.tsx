@@ -347,11 +347,11 @@ export function PhoneMockup({
 
       {floating && (
         <>
-          <div aria-hidden="true" className="notif notif-a -start-6 sm:-start-16 top-24">
+          <div aria-hidden="true" className="notif notif-a max-sm:!hidden lg:max-xl:!hidden -start-36 top-16">
             <span className="w-8 h-8 rounded-lg bg-green text-white flex items-center justify-center"><ArrowDownLeft className="w-4 h-4" /></span>
             <span><b className="block">{t.notifPaid}</b><span dir="ltr">+{money(4500)}</span></span>
           </div>
-          <div aria-hidden="true" className="notif notif-b -end-6 sm:-end-14 bottom-28">
+          <div aria-hidden="true" className="notif notif-b max-sm:!hidden lg:max-xl:!hidden -end-28 bottom-36">
             <span className="w-8 h-8 rounded-lg bg-teal text-white flex items-center justify-center"><Truck className="w-4 h-4" /></span>
             <span><b className="block">{t.notifShip}</b>{t.parcel}</span>
           </div>

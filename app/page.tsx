@@ -11,24 +11,17 @@ import { ServiceExplorer } from '@/components/ServiceExplorer'
 import { Partners } from '@/components/Partners'
 import { TrustSection } from '@/components/TrustSection'
 import { MoneyFlow } from '@/components/MoneyFlow'
-import { SocialLinks } from '@/components/SocialLinks'
-import { DinariLogo } from '@/components/DinariMark'
 
 export default function HomePage() {
   const { locale } = useSiteLocale()
   const t = COPY[locale]
-  const audiences = [
-    { ...t.value.buyers, href: '/dhamen' },
-    { ...t.value.sellers, href: '/sellers' },
-  ]
 
   return (
     <PageShell>
       <section className="dinari-brand text-white overflow-x-clip">
         <div className="site-container pt-28 pb-16 sm:pt-32 sm:pb-24 grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:items-center">
           <div>
-            <DinariLogo className="text-5xl sm:text-6xl" />
-            <h1 className="mt-8 font-heading text-4xl sm:text-[3.4rem] font-semibold leading-[1.1] text-balance">{t.home.title}</h1>
+            <h1 className="font-heading text-4xl sm:text-[3.4rem] font-semibold leading-[1.1] text-balance">{t.home.title}</h1>
             <p className="mt-5 text-lg text-white/85 max-w-xl leading-relaxed">{t.home.subtitle}</p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <a href="#services" className="btn btn-gold gap-2">
@@ -80,27 +73,7 @@ export default function HomePage() {
 
       <TrustSection />
 
-      <section className="site-container py-16 sm:py-24">
-        <h2 className="section-title">{t.value.title}</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {audiences.map((a) => (
-            <div key={a.href} className="rounded-3xl bg-mist p-7 sm:p-10 flex flex-col">
-              <h3 className="font-heading text-2xl font-semibold">{a.title}</h3>
-              <ul className="mt-5 space-y-3 flex-1">
-                {a.items.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <Check className="w-5 h-5 mt-0.5 shrink-0 text-teal" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <Link href={a.href} className="btn btn-ink mt-8 self-start">{a.cta}</Link>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="site-container pb-16 sm:pb-24 max-w-3xl">
+      <section className="site-container py-16 sm:py-24 max-w-3xl">
         <h2 className="section-title">{t.faq.title}</h2>
         <div className="mt-6 divide-y divide-line border-y border-line">
           {t.faq.items.map((item) => (
@@ -117,12 +90,12 @@ export default function HomePage() {
 
       <section className="dinari-brand text-white">
         <div className="site-container py-16 sm:py-20 text-center flex flex-col items-center">
-          <DinariLogo className="text-4xl" />
-          <h2 className="mt-6 font-heading text-3xl sm:text-5xl font-semibold">{t.final.title}</h2>
-          <p className="mt-4 text-white/85">{t.final.desc}</p>
-          <Link href="/contact" className="btn btn-gold mt-8">{t.final.primary}</Link>
-          <p className="mt-10 mb-3 font-medium">{t.social.title}</p>
-          <SocialLinks className="justify-center" />
+          <h2 className="section-title">{t.trust.talkTitle}</h2>
+          <p className="mt-4 text-white/85 max-w-xl">{t.trust.talkDesc}</p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <Link href="/contact" className="btn btn-gold">{t.nav.cta}</Link>
+            <a href="mailto:contact@dinarimob.dz" className="btn btn-ghost">{t.trust.write}</a>
+          </div>
         </div>
       </section>
     </PageShell>

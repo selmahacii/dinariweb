@@ -11,7 +11,7 @@ const ICONS = { home: Home, send: Send, qr: QrCode, shop: ShoppingBag, delivery:
 export function ServiceExplorer() {
   const { locale } = useSiteLocale()
   const t = COPY[locale].services
-  const [screen, setScreen] = useState<Screen>('home')
+  const [screen, setScreen] = useState<Screen>('send')
 
   return (
     <section id="services" className="bg-mist scroll-mt-16 overflow-x-clip">

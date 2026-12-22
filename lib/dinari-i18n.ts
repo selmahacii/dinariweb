@@ -55,17 +55,8 @@ const fr = {
     ],
   },
   value: {
-    title: 'Ce que vous y gagnez',
-    buyers: {
-      title: 'Vous achetez',
-      items: ['Vous ne payez plus à l’aveugle', 'Vous vérifiez avant que le vendeur soit payé', 'Vous envoyez et recevez sans liquide'],
-      cta: 'Comprendre la protection',
-    },
-    sellers: {
-      title: 'Vous vendez',
-      items: ['Une boutique sans abonnement pour démarrer', 'Des commandes complètes et financées', '0 % de commission sur la livraison'],
-      cta: 'Voir pour les vendeurs',
-    },
+    buyers: { cta: 'Comprendre la protection' },
+    sellers: { cta: 'Voir pour les vendeurs' },
   },
   phone: {
     hello: 'Bonjour, Amine',
@@ -126,7 +117,6 @@ const fr = {
     talkTitle: 'Une question ? Parlez-nous.',
     talkDesc: 'Écrivez-nous ou laissez vos coordonnées, notre équipe à Alger vous recontacte.',
     write: 'Nous écrire',
-    form: 'Être recontacté',
   },
   privacy: {
     title: 'Vos données, en clair',
@@ -140,7 +130,6 @@ const fr = {
     ],
   },
   social: {
-    title: 'Suivez Dinari',
     instagram: 'Instagram',
     linkedin: 'LinkedIn',
   },
@@ -198,12 +187,6 @@ const fr = {
       { q: 'Puis-je payer par CIB ou Edahabia ?', a: 'Oui, les cartes CIB et Edahabia sont prises en charge.' },
       { q: 'Dinari est-il une banque ?', a: 'Non. Dinari est une plateforme technologique de commerce et de wallet. Aucun crédit, aucun intérêt.' },
     ],
-  },
-  final: {
-    title: 'Achetez. Vendez. En confiance.',
-    desc: 'Laissez-nous vos coordonnées, notre équipe à Alger vous accompagne pour démarrer.',
-    primary: 'Ouvrir un compte',
-    secondary: 'Suivre un colis',
   },
   dhamen: {
     title: 'Dhamen : votre argent attend le colis.',
@@ -353,17 +336,8 @@ const ar: SiteCopy = {
     ],
   },
   value: {
-    title: 'ما الذي تكسبه',
-    buyers: {
-      title: 'أنت تشتري',
-      items: ['لا دفع أعمى بعد اليوم', 'تعاين قبل أن يقبض البائع', 'ترسل وتستقبل دون نقد'],
-      cta: 'افهم الحماية',
-    },
-    sellers: {
-      title: 'أنت تبيع',
-      items: ['متجر دون اشتراك للانطلاق', 'طلبات كاملة ومموَّلة', '0% عمولة على التوصيل'],
-      cta: 'للبائعين',
-    },
+    buyers: { cta: 'افهم الحماية' },
+    sellers: { cta: 'للبائعين' },
   },
   phone: {
     hello: 'مرحباً أمين',
@@ -424,7 +398,6 @@ const ar: SiteCopy = {
     talkTitle: 'عندك سؤال؟ تواصل معنا.',
     talkDesc: 'راسلنا أو اترك معلوماتك، وفريقنا في الجزائر العاصمة يعاود الاتصال بك.',
     write: 'راسلنا',
-    form: 'اطلب اتصالاً',
   },
   privacy: {
     title: 'بياناتك بوضوح',
@@ -438,7 +411,6 @@ const ar: SiteCopy = {
     ],
   },
   social: {
-    title: 'تابع ديناري',
     instagram: 'إنستغرام',
     linkedin: 'لينكدإن',
   },
@@ -480,12 +452,6 @@ const ar: SiteCopy = {
       { q: 'هل يمكن الدفع ببطاقة CIB أو الذهبية؟', a: 'نعم، بطاقات CIB والذهبية مقبولة.' },
       { q: 'هل ديناري بنك؟', a: 'لا. ديناري منصة تكنولوجية للتجارة والمحفظة. لا قروض ولا فوائد.' },
     ],
-  },
-  final: {
-    title: 'اشترِ. بِع. بكل ثقة.',
-    desc: 'اترك لنا معلوماتك، وفريقنا في الجزائر العاصمة يرافقك للانطلاق.',
-    primary: 'افتح حساباً',
-    secondary: 'تتبع طرد',
   },
   dhamen: {
     title: 'ضامن: مالك ينتظر الطرد.',
@@ -633,17 +599,8 @@ const en: SiteCopy = {
     ],
   },
   value: {
-    title: 'What you get out of it',
-    buyers: {
-      title: 'You buy',
-      items: ['No more paying blind', 'You check before the seller is paid', 'You send and receive without cash'],
-      cta: 'Understand the protection',
-    },
-    sellers: {
-      title: 'You sell',
-      items: ['A store with no subscription to start', 'Complete, funded orders', '0% commission on delivery'],
-      cta: 'See it for sellers',
-    },
+    buyers: { cta: 'Understand the protection' },
+    sellers: { cta: 'See it for sellers' },
   },
   phone: {
     hello: 'Hello, Amine',
@@ -704,7 +661,6 @@ const en: SiteCopy = {
     talkTitle: 'A question? Talk to us.',
     talkDesc: 'Write to us or leave your details and our Algiers team will get back to you.',
     write: 'Email us',
-    form: 'Request a call back',
   },
   privacy: {
     title: 'Your data, in plain words',
@@ -718,7 +674,6 @@ const en: SiteCopy = {
     ],
   },
   social: {
-    title: 'Follow Dinari',
     instagram: 'Instagram',
     linkedin: 'LinkedIn',
   },
@@ -760,12 +715,6 @@ const en: SiteCopy = {
       { q: 'Can I pay by CIB or Edahabia?', a: 'Yes, CIB and Edahabia cards are supported.' },
       { q: 'Is Dinari a bank?', a: 'No. Dinari is a commerce and wallet technology platform. No credit, no interest.' },
     ],
-  },
-  final: {
-    title: 'Buy. Sell. With confidence.',
-    desc: 'Leave your details and our Algiers team will help you get started.',
-    primary: 'Open an account',
-    secondary: 'Track a parcel',
   },
   dhamen: {
     title: 'Dhamen: your money waits for the parcel.',
