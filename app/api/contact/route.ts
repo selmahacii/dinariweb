@@ -1,5 +1,6 @@
 ﻿import { NextRequest, NextResponse } from 'next/server'
 import { WILAYAS } from '@/lib/dinari-data'
+import { PRIVACY_VERSION, RIGHTS_REQUESTS } from '@/lib/privacy'
 
 const WILAYA_MAP = new Map(WILAYAS.map((w) => [w.id, w.name]))
 
@@ -9,6 +10,9 @@ interface ContactLead {
   wilayaId: number
   wilayaName: string
   message: string
+  request: string
+  consentAt: string
+  policy: string
   submittedAt: string
   source: 'dinari-showcase'
 }
@@ -87,6 +91,8 @@ async function deliverLead(lead: ContactLead): Promise<{ deliveredVia: string[];
     `Wilaya: ${String(lead.wilayaId).padStart(2, '0')} - ${lead.wilayaName}`,
     `Message: ${lead.message || '(none)'}`,
     `Submitted At: ${lead.submittedAt}`,
+    `Data rights request: ${lead.request || '(no)'}`,
+    `Consent: yes, ${lead.consentAt}, privacy version ${lead.policy}`,
   ].join('\n')
 
   const htmlBody = `
@@ -96,6 +102,8 @@ async function deliverLead(lead: ContactLead): Promise<{ deliveredVia: string[];
       <p><strong>Phone:</strong> ${escapeHtml(lead.phone)}</p>
       <p><strong>Wilaya:</strong> ${String(lead.wilayaId).padStart(2, '0')} — ${escapeHtml(lead.wilayaName)}</p>
       <p><strong>Message:</strong> ${escapeHtml(lead.message || '—')}</p>
+      <p><strong>Data rights request:</strong> ${escapeHtml(lead.request || '—')}</p>
+      <p><strong>Consent:</strong> ${escapeHtml(lead.consentAt)} (privacy ${escapeHtml(lead.policy)})</p>
       <hr style="border:none;border-top:1px solid #E2E8F0;margin:16px 0;" />
       <p style="font-size:12px;color:#64748B;">Sent from www.dinarimob.dz at ${escapeHtml(lead.submittedAt)}</p>
     </div>
@@ -202,7 +210,9 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const wilayaName = WILAYA_MAP.get(wilayaId)
+    const request = RIGHTS_REQUESTS.find((r) => r === body.request) || ''
+    // a data rights request does not need a wilaya
+    const wilayaName = WILAYA_MAP.get(wilayaId) || (request ? '-' : '')
     if (!wilayaName) {
       return NextResponse.json(
         { error: 'Please select a valid wilaya (1 to 58).' },
@@ -230,6 +240,9 @@ export async function POST(req: NextRequest) {
       wilayaId,
       wilayaName,
       message,
+      request,
+      consentAt: new Date().toISOString(),
+      policy: PRIVACY_VERSION,
       submittedAt: new Date().toISOString(),
       source: 'dinari-showcase',
     }

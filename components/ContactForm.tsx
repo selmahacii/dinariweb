@@ -1,14 +1,18 @@
 'use client'
 
 import React, { useState } from 'react'
+import Link from 'next/link'
 import { Loader2 } from 'lucide-react'
 import { WILAYAS } from '@/lib/dinari-data'
+import { PRIVACY_VERSION, RIGHTS_REQUESTS } from '@/lib/privacy'
 import { COPY } from '@/lib/dinari-i18n'
 import { useSiteLocale } from '@/components/LocaleProvider'
 
-export function ContactForm() {
+export function ContactForm({ rights = false }: { rights?: boolean }) {
   const { locale } = useSiteLocale()
   const t = COPY[locale].contact
+  const p = COPY[locale].privacy
+  const [request, setRequest] = useState<string>(RIGHTS_REQUESTS[0])
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [wilaya, setWilaya] = useState('')
@@ -22,7 +26,7 @@ export function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setErrorMsg(null)
-    if (!name.trim() || !phone.trim() || !wilaya) {
+    if (!name.trim() || !phone.trim() || (!rights && !wilaya)) {
       setErrorMsg(t.validationMissing)
       return
     }
@@ -31,6 +35,11 @@ export function ContactForm() {
       return
     }
     setSubmitting(true)
+    const extra = {
+      request: rights ? request : '',
+      consentAt: new Date().toISOString(),
+      policy: PRIVACY_VERSION,
+    }
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -42,6 +51,7 @@ export function ContactForm() {
           message,
           consent,
           website,
+          ...extra,
         }),
       })
       // 400 means the input was refused; anything else falls back to Netlify Forms
@@ -59,6 +69,7 @@ export function ContactForm() {
                 wilaya,
                 message,
                 website,
+                ...extra,
               }).toString(),
             })
           ).ok)
@@ -150,6 +161,23 @@ export function ContactForm() {
                 </div>
               </div>
 
+              {rights ? (
+                <div>
+                  <label htmlFor="contact-request" className="block text-sm font-medium text-ink mb-1.5">
+                    {p.requestLabel}
+                  </label>
+                  <select
+                    id="contact-request"
+                    value={request}
+                    onChange={(e) => setRequest(e.target.value)}
+                    className="w-full px-4 py-3 rounded-xl border border-line bg-white text-sm focus:border-teal transition-colors"
+                  >
+                    {RIGHTS_REQUESTS.map((value, i) => (
+                      <option key={value} value={value}>{p.requests[i]}</option>
+                    ))}
+                  </select>
+                </div>
+              ) : (
               <div>
                 <label
                   htmlFor="contact-wilaya"
@@ -173,6 +201,7 @@ export function ContactForm() {
                   ))}
                 </select>
               </div>
+              )}
 
               <div>
                 <label
@@ -197,7 +226,10 @@ export function ContactForm() {
                   onChange={(e) => setConsent(e.target.checked)}
                   className="mt-0.5 w-4 h-4 accent-teal rounded"
                 />
-                <span>{t.consentLabel}</span>
+                <span>
+                  {t.consentLabel}{' '}
+                  <Link href="/privacy" className="text-teal underline underline-offset-2">{COPY[locale].trust.privacyLink}</Link>
+                </span>
               </label>
 
               {errorMsg && (
