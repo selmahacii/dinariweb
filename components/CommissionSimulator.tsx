@@ -11,20 +11,23 @@ export function CommissionSimulator() {
   const [price, setPrice] = useState(3000)
   const [shipping, setShipping] = useState(600)
   const [sales, setSales] = useState(30)
+  const [products, setProducts] = useState(5)
   const [chosen, setChosen] = useState<PlanId | null>(null)
 
   const format = (n: number) =>
     `${new Intl.NumberFormat(locale === 'fr' ? 'fr-FR' : 'en-US').format(Math.round(n))} ${t.currency}`
 
-  const costs = PRICING_TIERS.map((tier) => ({
+  // only the plans that can hold this many products
+  const costs = PRICING_TIERS.filter((tier) => tier.products === null || products <= tier.products).map((tier) => ({
     tier,
-    total: tier.monthlyDzd + (price * sales * tier.ratePercent) / 100,
+    total: tier.monthlyDzd + tier.serviceFeeDzd + (price * sales * tier.ratePercent) / 100,
   }))
   const best = costs.reduce((a, b) => (b.total < a.total ? b : a))
   const active = costs.find((c) => c.tier.id === chosen) ?? best
   const fee = (price * active.tier.ratePercent) / 100
 
   const sliders = [
+    { id: 'sim-products', label: t.count, value: products, set: setProducts, min: 1, max: 50, step: 1, text: String(products) },
     { id: 'sim-price', label: t.price, value: price, set: setPrice, min: 500, max: 50000, step: 100, text: format(price) },
     { id: 'sim-shipping', label: t.shipping, value: shipping, set: setShipping, min: 0, max: 2000, step: 50, text: format(shipping) },
     { id: 'sim-sales', label: t.sales, value: sales, set: setSales, min: 1, max: 500, step: 1, text: String(sales) },

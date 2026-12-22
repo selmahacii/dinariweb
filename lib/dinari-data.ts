@@ -1,7 +1,5 @@
 export type Locale = 'fr' | 'ar' | 'en'
 
-export type PlanId = 'bidaya' | 'elmahir' | 'errais' | 'eddhamen'
-
 export interface WilayaItem {
   id: number
   name: string
@@ -69,180 +67,26 @@ export const WILAYAS: WilayaItem[] = [
   { id: 58, name: 'El Meniaa', arName: 'المنيعة' },
 ]
 
+export type PlanId = 'batolis' | 'bronze' | 'silver' | 'golden'
+
 export interface PricingTier {
   id: PlanId
   name: string
-  ratePercent: number
   monthlyDzd: number
-  badge?: Record<Locale, string>
-  tagline: Record<Locale, string>
-  summary: Record<Locale, string>
-  breakEven?: Record<Locale, string>
-  extraFeatures: Record<Locale, string[]>
-  featured?: boolean
-  goldBorder?: boolean
+  /** Charged with the monthly price when it is debited. */
+  serviceFeeDzd: number
+  ratePercent: number
+  /** null means unlimited */
+  products: number | null
+  stores: number | null
+  landingPages: number | null
 }
 
 export const PRICING_TIERS: PricingTier[] = [
-  {
-    id: 'bidaya',
-    name: 'Bidaya',
-    ratePercent: 3.5,
-    monthlyDzd: 0,
-    tagline: {
-      fr: 'Pour démarrer sans engagement',
-      ar: 'للانطلاق بدون التزام شهري',
-      en: 'Launch online with zero fixed fees',
-    },
-    summary: {
-      fr: '1 page produit partageable avec protection Dhamen & livraison 58 wilayas.',
-      ar: 'صفحة منتج للمشاركة مع حماية ضامن والتوصيل لـ 58 ولاية.',
-      en: '1 shareable checkout link with Dhamen escrow & 58-wilaya shipping.',
-    },
-    extraFeatures: {
-      fr: [
-        'Vitrine gratuite et permanente sans abonnement',
-        'Suivi clair des commandes et reçus infalsifiables',
-        'Zéro commission sur les frais de livraison',
-      ],
-      ar: [
-        'واجهة مجانية ودائمة بدون اشتراك شهري',
-        'متابعة واضحة للطلبات وإيصالات غير قابلة للتعديل',
-        'صفر عمولة على مصاريف التوصيل',
-      ],
-      en: [
-        'Permanent zero-subscription starter storefront',
-        'Immutable order ledger & tamper-evident receipts',
-        '0% commission ever charged on delivery fees',
-      ],
-    },
-  },
-  {
-    id: 'elmahir',
-    name: 'El Mahir',
-    ratePercent: 2.5,
-    monthlyDzd: 990,
-    featured: true,
-    badge: {
-      fr: 'Le plus choisi',
-      ar: 'الأكثر اختياراً',
-      en: 'Most popular',
-    },
-    tagline: {
-      fr: 'Pour les boutiques actives',
-      ar: 'للمتاجر النشطة عبر الإنترنت',
-      en: 'Built for active merchants & creators',
-    },
-    summary: {
-      fr: 'Boutique complète + 3 pages promo, badge Vendeur Vérifié et suivi hebdo.',
-      ar: 'متجر كامل + 3 صفحات عروض، شارة بائع موثّق ومتابعة أسبوعية.',
-      en: 'Full online storefront + 3 promo pages, Verified Seller badge & weekly stats.',
-    },
-    breakEven: {
-      fr: 'Astuce claire : devient plus avantageux que l’offre gratuite dès 99 000 DA de ventes par mois.',
-      ar: 'نصيحة واضحة: يصبح أوفر من العرض المجاني ابتداءً من 99,000 دج مبيعات شهرياً.',
-      en: 'Break-even insight: outperforms Bidaya once monthly merchandise sales pass 99,000 DZD.',
-    },
-    extraFeatures: {
-      fr: [
-        'Lien boutique propre à mettre en bio Instagram ou TikTok',
-        'Commission réduite à 2,5 % hors livraison',
-        'Statistiques hebdomadaires des vues et commandes',
-      ],
-      ar: [
-        'رابط متجر احترافي لوضعه في بايو إنستغرام أو تيك توك',
-        'عمولة مخفضة إلى 2.5% خارج مصاريف التوصيل',
-        'إحصائيات أسبوعية للمشاهدات والطلبات',
-      ],
-      en: [
-        'Clean branded URL for Instagram, Facebook & TikTok bios',
-        'Lowered 2.5% platform rate (excluding shipping)',
-        'Weekly traffic, conversion & order dashboards',
-      ],
-    },
-  },
-  {
-    id: 'errais',
-    name: 'Er Rais',
-    ratePercent: 1.5,
-    monthlyDzd: 3900,
-    tagline: {
-      fr: 'Pour les marques qui font du volume',
-      ar: 'للعلامات التجارية ذات الحجم الكبير',
-      en: 'Engineered for high-volume e-commerce brands',
-    },
-    summary: {
-      fr: 'Boutique + 10 pages promo, articles illimités, import Excel, factures PDF & stats wilayas.',
-      ar: 'متجر + 10 صفحات عروض، منتجات غير محدودة، استيراد Excel وفواتير PDF.',
-      en: 'Storefront + 10 campaign pages, unlimited SKUs, pro PDF invoices & wilaya stats.',
-    },
-    breakEven: {
-      fr: 'Astuce claire : devient plus avantageux dès 291 000 DA de ventes par mois.',
-      ar: 'نصيحة واضحة: يصبح الأكثر توفيرًا ابتداءً من 291,000 دج مبيعات شهرياً.',
-      en: 'Break-even insight: saves more from 291,000 DZD/month in merchandise volume.',
-    },
-    extraFeatures: {
-      fr: [
-        'Import catalogue rapide par fichier Excel / CSV',
-        'Retrait du logo Dinari sur votre boutique publique',
-        'Suivi des campagnes publicitaires Facebook & Instagram',
-      ],
-      ar: [
-        'استيراد سريع للمنتجات عبر ملف Excel / CSV',
-        'إزالة شعار ديناري من واجهة متجرك العامة',
-        'تتبع نتائج إعلانات فيسبوك وإنستغرام بدقة',
-      ],
-      en: [
-        'Bulk catalog onboarding via Excel / CSV upload',
-        'Full white-label storefront (remove Dinari footer badge)',
-        'Meta & social ad conversion tracking support',
-      ],
-    },
-  },
-  {
-    id: 'eddhamen',
-    name: 'Ed Dhamen',
-    ratePercent: 0,
-    monthlyDzd: 9900,
-    goldBorder: true,
-    badge: {
-      fr: '0 % commission',
-      ar: '0% عمولة',
-      en: '0% commission',
-    },
-    tagline: {
-      fr: 'Zéro commission, liberté totale',
-      ar: 'صفر عمولة، حرية كاملة',
-      en: 'Zero sales fee, 100% unit margin',
-    },
-    summary: {
-      fr: 'Boutiques & pages illimitées, support prioritaire et 100 % du prix produit pour vous.',
-      ar: 'متاجر وصفحات غير محدودة، دعم أولوي و100% من سعر المنتج لك.',
-      en: 'Unlimited stores & campaign pages, priority support & 100% of every product sale.',
-    },
-    breakEven: {
-      fr: 'Astuce claire : devient le plus rentable dès 400 000 DA de ventes par mois.',
-      ar: 'نصيحة واضحة: الأكثر ربحية ابتداءً من 400,000 دج مبيعات شهرياً.',
-      en: 'Break-even insight: unmatched unit economics starting at 400,000 DZD/month.',
-    },
-    extraFeatures: {
-      fr: [
-        'Vous gardez 100 % du prix de chaque article vendu',
-        'Pages promo et vitrines illimitées',
-        'Accompagnement prioritaire par notre équipe',
-      ],
-      ar: [
-        'تحتفظ بكامل سعر كل منتج يتم بيعه (100%)',
-        'متاجر وصفحات عروض بدون حد أقصى',
-        'مرافقة ودعم بأولوية قصوى من فريقنا',
-      ],
-      en: [
-        'Retain 100% of every completed merchandise sale',
-        'Unlimited storefronts and promo funnel pages',
-        'Priority merchant onboarding & operations support',
-      ],
-    },
-  },
+  { id: 'batolis', name: 'Batolis', monthlyDzd: 0, serviceFeeDzd: 0, ratePercent: 2, products: 5, stores: 0, landingPages: 1 },
+  { id: 'bronze', name: 'Bronze', monthlyDzd: 1490, serviceFeeDzd: 10, ratePercent: 0, products: 10, stores: 1, landingPages: 3 },
+  { id: 'silver', name: 'Silver', monthlyDzd: 4900, serviceFeeDzd: 10, ratePercent: 0, products: 15, stores: 1, landingPages: 10 },
+  { id: 'golden', name: 'Golden', monthlyDzd: 12900, serviceFeeDzd: 10, ratePercent: 0, products: null, stores: null, landingPages: null },
 ]
 
 export interface StoreThemeOption {
