@@ -44,9 +44,8 @@ export function ContactForm() {
           website,
         }),
       })
-      const data = (await res.json()) as { ok?: boolean; error?: string } | null
       if (!res.ok) {
-        setErrorMsg(data?.error || t.networkError)
+        setErrorMsg(t.sendError)
         return
       }
       setSubmitted(true)

@@ -9,6 +9,7 @@ import { PageShell } from '@/components/PageShell'
 import { PhoneMockup } from '@/components/PhoneMockup'
 import { ServiceExplorer } from '@/components/ServiceExplorer'
 import { Partners } from '@/components/Partners'
+import { TrustSection } from '@/components/TrustSection'
 import { MoneyFlow } from '@/components/MoneyFlow'
 import { SocialLinks } from '@/components/SocialLinks'
 import { DinariLogo } from '@/components/DinariMark'
@@ -76,6 +77,8 @@ export default function HomePage() {
           <MoneyFlow />
         </div>
       </section>
+
+      <TrustSection />
 
       <section className="site-container py-16 sm:py-24">
         <h2 className="section-title">{t.value.title}</h2>

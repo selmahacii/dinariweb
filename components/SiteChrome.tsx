@@ -101,6 +101,7 @@ export function SiteFooter() {
     { href: '/wallet', label: t.nav.wallet },
     { href: '/pricing', label: t.nav.pricing },
     { href: '/security', label: t.nav.security },
+    { href: '/privacy', label: t.privacy.title },
     { href: '/track', label: t.nav.track },
     { href: '/contact', label: t.nav.contact },
   ]

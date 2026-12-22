@@ -18,6 +18,7 @@ export default function ContactPage() {
       <PageHero title={t.contact.title} subtitle={t.contact.subtitle} />
       <section className="site-container max-w-2xl py-12 sm:py-16">
         <ContactForm />
+        <Link href="/privacy" className="mt-4 inline-block text-sm text-teal underline underline-offset-4">{t.trust.privacyLink}</Link>
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <a href="mailto:contact@dinarimob.dz" className="inline-flex items-center gap-2 font-medium">
             <Mail className="w-4 h-4 text-teal" />
