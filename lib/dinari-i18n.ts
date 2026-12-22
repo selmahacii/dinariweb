@@ -101,9 +101,9 @@ const fr = {
     label: 'Aperçu interactif de l’application Dinari',
   },
   partners: {
-    title: 'Les organismes avec qui nous travaillons',
-    intro: 'Banques, cartes, services du quotidien et assurances, réunis dans Dinari.',
-    groups: ['Banques et cartes', 'Factures et services', 'Assurances'],
+    title: 'Toutes vos banques et factures, au même endroit',
+    intro: 'Banques, factures, assurances et livraison : les organismes avec qui Dinari travaille.',
+    groups: ['Banques et cartes', 'Factures et services', 'Assurances', 'Livraison'],
   },
   trust: {
     title: 'La confiance, ça se dit clairement',
@@ -390,9 +390,9 @@ const ar: SiteCopy = {
     label: 'معاينة تفاعلية لتطبيق ديناري',
   },
   partners: {
-    title: 'الهيئات التي نعمل معها',
-    intro: 'بنوك وبطاقات وخدمات يومية وتأمينات، مجتمعة في ديناري.',
-    groups: ['البنوك والبطاقات', 'الفواتير والخدمات', 'التأمينات'],
+    title: 'كل بنوكك وفواتيرك في مكان واحد',
+    intro: 'البنوك والفواتير والتأمينات والتوصيل: الهيئات التي يعمل معها ديناري.',
+    groups: ['البنوك والبطاقات', 'الفواتير والخدمات', 'التأمينات', 'التوصيل'],
   },
   trust: {
     title: 'الثقة تُقال بوضوح',
@@ -661,9 +661,9 @@ const en: SiteCopy = {
     label: 'Interactive preview of the Dinari app',
   },
   partners: {
-    title: 'Who we work with',
-    intro: 'Banks, cards, everyday services and insurers, together in Dinari.',
-    groups: ['Banks and cards', 'Bills and services', 'Insurance'],
+    title: 'All your banks and bills in one place',
+    intro: 'Banks, bills, insurance and delivery: the organisations Dinari works with.',
+    groups: ['Banks and cards', 'Bills and services', 'Insurance', 'Delivery'],
   },
   trust: {
     title: 'Trust means saying things plainly',
