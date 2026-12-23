@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 @theme inline {
-  --font-sans: var(--font-outfit), var(--font-cairo), system-ui, sans-serif;
-  --font-heading: var(--font-outfit), var(--font-cairo), system-ui, sans-serif;
+  --font-sans: var(--font-kumbh), var(--font-alexandria), system-ui, sans-serif;
+  --font-heading: var(--font-kumbh), var(--font-alexandria), system-ui, sans-serif;
   --color-ink: #052F4D;
   --color-teal: #0E6670;
   --color-lime: #B2B73F;
@@ -31,7 +31,7 @@ body {
 }
 
 [dir="rtl"] {
-  font-family: var(--font-cairo), var(--font-inter), sans-serif;
+  font-family: var(--font-alexandria), var(--font-inter), sans-serif;
 }
 
 h1, h2, h3, h4, .font-heading {
@@ -44,7 +44,7 @@ h1, h2, h3, h4, .font-heading {
 [dir="rtl"] h3,
 [dir="rtl"] h4,
 [dir="rtl"] .font-heading {
-  font-family: var(--font-cairo), var(--font-jakarta), sans-serif;
+  font-family: var(--font-alexandria), var(--font-jakarta), sans-serif;
   letter-spacing: 0;
 }
 
@@ -216,4 +216,10 @@ textarea:focus-visible {
   input, select, textarea { font-size: 16px !important; }
   /* a flatter phone is easier to read and tap */
   .phone-stage { --ry: -6deg; --rx: 3deg; }
+}
+
+/* Alexandria is taller than Latin faces: give Arabic headings room */
+[dir="rtl"] h1,
+[dir="rtl"] h2 {
+  line-height: 1.4 !important;
 }

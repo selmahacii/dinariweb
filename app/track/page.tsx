@@ -64,7 +64,7 @@ const TRACK_COPY: Record<
     carrierLabel: 'Carrier',
     carrierFallback: 'Dinari Logistics Network',
     shieldNote:
-      'Dhamen Escrow Protection: your payment stays safely held until you confirm parcel delivery.',
+      'Protected payment (pilot): not received, not paid out.',
     suspenseFallback: 'Loading order tracker...',
   },
   fr: {
@@ -90,7 +90,7 @@ const TRACK_COPY: Record<
     carrierLabel: 'Transporteur',
     carrierFallback: 'Réseau Dinari',
     shieldNote:
-      'Protection Dhamen : votre paiement reste en lieu sûr jusqu’à votre confirmation de réception.',
+      'Paiement protégé (pilote) : pas reçu, pas versé.',
     suspenseFallback: 'Chargement du suivi...',
   },
   ar: {
@@ -116,7 +116,7 @@ const TRACK_COPY: Record<
     carrierLabel: 'شركة التوصيل',
     carrierFallback: 'شبكة توصيل ديناري',
     shieldNote:
-      'حماية ضامن: أموالك تبقى محفوظة بأمان حتى تؤكد استلام الطرد بنفسك.',
+      'الدفع المحمي (تجريبي): لا استلام، لا دفع.',
     suspenseFallback: 'جارٍ تحميل صفحة التتبع...',
   },
 }

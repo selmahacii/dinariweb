@@ -201,7 +201,7 @@ function DeliveryScreen({ t, go }: ScreenProps) {
           </li>
         ))}
       </ol>
-      <button type="button" onClick={() => go('protect')} className="mt-auto rounded-2xl bg-ink py-3 text-sm font-semibold text-white">Dhamen</button>
+      <button type="button" onClick={() => go('protect')} className="mt-auto rounded-2xl bg-ink py-3 text-sm font-semibold text-white">{t.held}</button>
     </>
   )
 }

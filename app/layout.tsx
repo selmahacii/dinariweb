@@ -1,33 +1,33 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Cairo, Outfit } from 'next/font/google'
+import { Alexandria, Kumbh_Sans } from 'next/font/google'
 import { LocaleProvider } from '@/components/LocaleProvider'
 import './globals.css'
 
-const outfit = Outfit({
+const kumbh = Kumbh_Sans({
   subsets: ['latin'],
-  variable: '--font-outfit',
+  variable: '--font-kumbh',
   display: 'swap',
 })
 
-const cairo = Cairo({
+const alexandria = Alexandria({
   subsets: ['arabic', 'latin'],
   weight: ['500', '600', '700', '800'],
-  variable: '--font-cairo',
+  variable: '--font-alexandria',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.dinarimob.dz'),
-  title: 'Dinari : wallet, boutiques et paiement protégé en Algérie',
+  title: 'Dinari : boutiques, commandes et suivi en Algérie',
   description:
-    'Envoyez de l’argent, payez par QR code, vendez en ligne, suivez vos colis et achetez avec le paiement protégé Dhamen.',
+    'Vendez en ligne, suivez vos commandes et vos colis. Paiement protégé en ouverture pilote. Wallet, QR et factures bientôt.',
   applicationName: 'Dinari',
   authors: [{ name: 'Dinari' }],
-  keywords: ['Dinari', 'paiement protégé Algérie', 'acheter en ligne Algérie', 'boutique en ligne 58 wilayas', 'ضامن', 'محفظة دينار'],
+  keywords: ['Dinari', 'paiement protégé Algérie', 'acheter en ligne Algérie', 'boutique en ligne 58 wilayas', 'الدفع المحمي', 'محفظة دينار'],
   openGraph: {
-    title: 'Dinari : vos dinars, vos achats et vos ventes en une application',
-    description: 'Paiement protégé, wallet en dinars et boutiques en ligne pour les 58 wilayas.',
+    title: 'Dinari : vendez, achetez et suivez en confiance',
+    description: 'Boutiques en ligne et suivi de commandes. Paiement protégé en ouverture pilote.',
     type: 'website',
     locale: 'fr_DZ',
     siteName: 'Dinari',
@@ -43,8 +43,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dinari : vos dinars, vos achats et vos ventes en une application',
-    description: 'Paiement protégé, wallet en dinars et boutiques en ligne pour les 58 wilayas.',
+    title: 'Dinari : vendez, achetez et suivez en confiance',
+    description: 'Boutiques en ligne et suivi de commandes. Paiement protégé en ouverture pilote.',
     images: ['/images/dinari-mark.png'],
   },
   icons: {
@@ -68,7 +68,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${outfit.variable} ${cairo.variable} scroll-smooth`}
+      className={`${kumbh.variable} ${alexandria.variable} scroll-smooth`}
     >
       <body className="antialiased bg-white text-ink">
         <LocaleProvider>{children}</LocaleProvider>
