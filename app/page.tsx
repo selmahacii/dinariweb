@@ -3,13 +3,13 @@
 import React from 'react'
 import Link from 'next/link'
 import { AccountLink } from '@/components/AccountLink'
-import { ArrowDown, Check, Plus } from 'lucide-react'
+import { ArrowDown, Check, Plus, ShieldCheck } from 'lucide-react'
 import { COPY } from '@/lib/dinari-i18n'
 import { useSiteLocale } from '@/components/LocaleProvider'
 import { PageShell } from '@/components/PageShell'
 import { PhoneMockup } from '@/components/PhoneMockup'
 import { ServiceExplorer } from '@/components/ServiceExplorer'
-import { Partners } from '@/components/Partners'
+import { StatusBoard } from '@/components/StatusBoard'
 import { TrustSection } from '@/components/TrustSection'
 import { MoneyFlow } from '@/components/MoneyFlow'
 
@@ -25,11 +25,11 @@ export default function HomePage() {
             <h1 className="font-heading text-4xl sm:text-[3.4rem] font-semibold leading-[1.1] text-balance">{t.home.title}</h1>
             <p className="mt-5 text-lg text-white/85 max-w-xl leading-relaxed">{t.home.subtitle}</p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <a href="#services" className="btn btn-gold gap-2">
+              <AccountLink className="btn btn-gold" />
+              <a href="#services" className="btn btn-ghost gap-2">
                 {t.home.ctaServices}
                 <ArrowDown className="w-4 h-4" />
               </a>
-              <Link href="/sellers" className="btn btn-ghost">{t.home.ctaSell}</Link>
             </div>
             <p className="mt-6 text-sm text-white/75">{t.home.note}</p>
           </div>
@@ -37,9 +37,20 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="bg-ink text-white border-t border-white/10" aria-label={t.footer.tagline}>
+        <ul className="site-container py-6 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          {t.home.trustBar.map((item) => (
+            <li key={item} className="flex items-start gap-3 text-sm leading-snug">
+              <ShieldCheck className="w-5 h-5 shrink-0 text-gold" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <ServiceExplorer />
 
-      <Partners />
+      <StatusBoard />
 
       <section className="site-container py-12 sm:py-24">
         <h2 className="section-title">{t.problem.title}</h2>
