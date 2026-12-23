@@ -20,7 +20,8 @@ function useCountUp(target: number) {
     let frame = 0
     const start = performance.now()
     const tick = (now: number) => {
-      const p = Math.min((now - start) / 900, 1)
+      // now (horodatage rAF) peut précéder start : sans borne basse, p < 0 donnait un solde négatif
+      const p = Math.min(Math.max((now - start) / 900, 0), 1)
       setValue(Math.round(target * (1 - Math.pow(1 - p, 3))))
       if (p < 1) frame = requestAnimationFrame(tick)
     }
