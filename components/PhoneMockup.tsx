@@ -20,8 +20,7 @@ function useCountUp(target: number) {
     let frame = 0
     const start = performance.now()
     const tick = (now: number) => {
-      // now (horodatage rAF) peut précéder start : sans borne basse, p < 0 donnait un solde négatif
-      const p = Math.min(Math.max((now - start) / 900, 0), 1)
+      const p = Math.min((now - start) / 900, 1)
       setValue(Math.round(target * (1 - Math.pow(1 - p, 3))))
       if (p < 1) frame = requestAnimationFrame(tick)
     }
@@ -138,7 +137,7 @@ function QrScreen({ t }: ScreenProps) {
       </div>
       <div className={`flex-1 rounded-3xl flex flex-col items-center justify-center gap-4 ${mine ? 'bg-white' : 'bg-[#0B2233] text-white'}`}>
         <div className="relative w-44 h-44 p-3">
-          {!mine && <span className="scan-line absolute inset-x-1 h-0.5 bg-gold shadow-[0_0_14px_3px_#FDCE26]" />}
+          {!mine && <span className="scan-line absolute inset-x-1 h-0.5 bg-gold shadow-[0_0_14px_3px_#FFD81F]" />}
           {!mine && ['top-0 left-0 border-t-4 border-l-4', 'top-0 right-0 border-t-4 border-r-4', 'bottom-0 left-0 border-b-4 border-l-4', 'bottom-0 right-0 border-b-4 border-r-4'].map((c) => (
             <span key={c} className={`absolute w-7 h-7 border-gold rounded-sm ${c}`} />
           ))}
