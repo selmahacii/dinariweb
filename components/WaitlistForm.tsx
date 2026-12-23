@@ -17,7 +17,8 @@ export const WAITLIST_COPY = {
     profile: 'Vous êtes', profiles: ['Vendeur', 'Acheteur', 'Les deux'],
     activity: 'Que vendez-vous ? (facultatif)', instagram: 'Compte Instagram (facultatif)',
     send: 'Rejoindre la liste', sending: 'Envoi', done: 'C’est noté. Vous êtes sur la liste.',
-    badPhone: 'Entrez un numéro mobile algérien (05, 06 ou 07).', note: 'Gratuit. Aucun paiement demandé.',
+    badPhone: 'Entrez un numéro mobile algérien (05, 06 ou 07).',
+    failed: 'L’inscription en ligne est momentanément indisponible. Envoyez-la par WhatsApp, elle est déjà remplie.', whatsapp: 'Envoyer par WhatsApp', note: 'Gratuit. Aucun paiement demandé.',
   },
   ar: {
     title: 'احجز مكانك في قائمة الانتظار',
@@ -26,7 +27,8 @@ export const WAITLIST_COPY = {
     profile: 'أنت', profiles: ['بائع', 'مشترٍ', 'كلاهما'],
     activity: 'ماذا تبيع؟ (اختياري)', instagram: 'حساب إنستغرام (اختياري)',
     send: 'انضم إلى القائمة', sending: 'جارٍ الإرسال', done: 'تم. أنت الآن في القائمة.',
-    badPhone: 'أدخل رقم هاتف محمول جزائري (05 أو 06 أو 07).', note: 'مجانا. لا يُطلب أي دفع.',
+    badPhone: 'أدخل رقم هاتف محمول جزائري (05 أو 06 أو 07).',
+    failed: 'التسجيل عبر الموقع غير متاح مؤقتا. أرسله عبر واتساب، وهو معبأ مسبقا.', whatsapp: 'أرسل عبر واتساب', note: 'مجانا. لا يُطلب أي دفع.',
   },
   en: {
     title: 'Take your place on the waiting list',
@@ -35,7 +37,8 @@ export const WAITLIST_COPY = {
     profile: 'You are', profiles: ['A seller', 'A buyer', 'Both'],
     activity: 'What do you sell? (optional)', instagram: 'Instagram account (optional)',
     send: 'Join the list', sending: 'Sending', done: 'Done. You are on the list.',
-    badPhone: 'Enter an Algerian mobile number (05, 06 or 07).', note: 'Free. No payment asked.',
+    badPhone: 'Enter an Algerian mobile number (05, 06 or 07).',
+    failed: 'Online signup is unavailable for the moment. Send it by WhatsApp, already filled in.', whatsapp: 'Send by WhatsApp', note: 'Free. No payment asked.',
   },
 } as const
 
@@ -51,6 +54,7 @@ export function WaitlistForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle')
   const [error, setError] = useState<string | null>(null)
 
+  const [whatsapp, setWhatsapp] = useState('')
   const bind = (key: keyof typeof form) => ({
     id: `wl-${key}`,
     value: form[key],
@@ -64,8 +68,17 @@ export function WaitlistForm() {
     if (!isAlgerianMobile(form.phone)) return setError(t.badPhone)
     if (!consent) return setError(contact.validationConsent)
     setState('sending')
+    setWhatsapp('')
     // the link in bio and stories carry ?src=... so each request says where it came from
     const source = new URLSearchParams(window.location.search).get('src') || 'site'
+    // nothing may be lost: if the request cannot be recorded, offer it prefilled on WhatsApp
+    const fail = () => {
+      setState('idle')
+      setError(t.failed)
+      setWhatsapp(`https://wa.me/213794461481?text=${encodeURIComponent(
+        `Liste d’attente Dinari\n${form.name}\n${form.phone}\nWilaya ${form.wilaya}\n${form.profile}\n${form.activity}\n${form.instagram}`,
+      )}`)
+    }
     try {
       const res = await fetch('/api/waitlist', {
         method: 'POST',
@@ -85,14 +98,10 @@ export function WaitlistForm() {
               }).toString(),
             })
           ).ok)
-      if (!sent) {
-        setState('idle')
-        return setError(contact.sendError)
-      }
+      if (!sent) return fail()
       setState('done')
     } catch {
-      setState('idle')
-      setError(contact.networkError)
+      fail()
     }
   }
 
@@ -148,6 +157,9 @@ export function WaitlistForm() {
         </span>
       </label>
       {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
+      {whatsapp && (
+        <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="block w-full py-4 rounded-xl border-2 border-teal text-teal font-bold text-center">{t.whatsapp}</a>
+      )}
       <button type="submit" disabled={state === 'sending'} className="w-full py-4 rounded-xl bg-teal text-white font-bold hover:bg-ink transition-colors flex items-center justify-center gap-2 disabled:opacity-60">
         {state === 'sending' && <Loader2 className="w-4 h-4 animate-spin" />}
         {state === 'sending' ? t.sending : t.send}
