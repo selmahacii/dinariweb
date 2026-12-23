@@ -3,11 +3,11 @@
 @theme inline {
   --font-sans: var(--font-kumbh), var(--font-alexandria), system-ui, sans-serif;
   --font-heading: var(--font-kumbh), var(--font-alexandria), system-ui, sans-serif;
-  --color-ink: #052F4D;
-  --color-teal: #0E6670;
+  --color-ink: #012456;
+  --color-teal: #008080;
   --color-lime: #B2B73F;
   --color-green: #3F8556;
-  --color-gold: #FFD81F;
+  --color-gold: #FDCE26;
   --color-mist: #EDF5F3;
   --color-muted: #4B6470;
   --color-line: #D8E5E4;
@@ -21,7 +21,7 @@ html {
 body {
   margin: 0;
   background-color: #FFFFFF;
-  color: #052F4D;
+  color: #012456;
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
@@ -62,7 +62,7 @@ h1, h2, h3, h4, .font-heading {
 
 /* Gradient sampled from the Dinari banner: deep blue, teal, green, olive */
 .dinari-brand {
-  background: linear-gradient(62deg, #033D63 0%, #07556C 28%, #17666A 52%, #3F8556 78%, #8E9F45 100%);
+  background: linear-gradient(28deg, #012456 0%, #0A5A6E 48%, #3E8A64 76%, #FDCE26 115%);
 }
 
 .section-title {
@@ -85,14 +85,14 @@ h1, h2, h3, h4, .font-heading {
     font-weight: 600;
     text-align: center;
   }
-  .btn-gold { background: #FFD81F; color: #052F4D; }
+  .btn-gold { background: #FDCE26; color: #012456; }
   .btn-gold:hover { background: #FFE35C; }
   .btn-ghost { border-color: rgba(255, 255, 255, 0.45); color: #FFFFFF; }
   .btn-ghost:hover { border-color: #FFFFFF; }
-  .btn-ink { background: #052F4D; color: #FFFFFF; }
-  .btn-ink:hover { background: #0E6670; }
+  .btn-ink { background: #012456; color: #FFFFFF; }
+  .btn-ink:hover { background: #008080; }
   .btn-outline { border-color: #D8E5E4; }
-  .btn-outline:hover { border-color: #0E6670; }
+  .btn-outline:hover { border-color: #008080; }
 }
 
 /* 3D phone */
@@ -129,7 +129,7 @@ h1, h2, h3, h4, .font-heading {
   padding: 0.6rem 0.8rem;
   border-radius: 0.9rem;
   background: #FFFFFF;
-  color: #052F4D;
+  color: #012456;
   font-size: 0.75rem;
   line-height: 1.35;
   box-shadow: 0 18px 40px rgba(2, 25, 42, 0.3);
@@ -169,7 +169,7 @@ input[type="range"].dinari-range::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #0E6670;
+  background: #008080;
   border: 3px solid #FFFFFF;
   box-shadow: 0 2px 8px rgba(0, 20, 40, 0.25);
   cursor: pointer;
@@ -179,7 +179,7 @@ input[type="range"].dinari-range::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #0E6670;
+  background: #008080;
   border: 3px solid #FFFFFF;
   box-shadow: 0 2px 8px rgba(0, 20, 40, 0.25);
   cursor: pointer;
